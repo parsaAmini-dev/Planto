@@ -1,26 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_host"
     app:startDestination="@id/mainFragment">
 
     <fragment
         android:id="@+id/mainFragment"
         android:name="ir.androidir.todoapp.ui.main.MainFragment"
-        android:label="MainFragment" >
+        android:label="MainFragment"
+        tools:layout="@layout/fragment_main">
         <action
             android:id="@+id/action_task_fragment"
             app:destination="@id/taskFragment" />
         <action
             android:id="@+id/action_add_task"
             app:destination="@id/addTaskBottomSheet" />
+        <action
+            android:id="@+id/action_mainFragment_to_suggestionFragment"
+            app:destination="@id/suggestionFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_categoryFragment"
+            app:destination="@id/categoryFragment" />
     </fragment>
     <fragment
         android:id="@+id/taskFragment"
         android:name="ir.androidir.todoapp.ui.task.TaskFragment"
-        android:label="TaskFragment" />
+        android:label="TaskFragment"
+        tools:layout="@layout/fragment_task">
+        <action
+            android:id="@+id/action_taskFragment_to_pickCategoryBottomSheet"
+            app:destination="@id/pickCategoryBottomSheet" />
+    </fragment>
     <dialog
         android:id="@+id/addTaskBottomSheet"
         android:name="ir.androidir.todoapp.ui.task.add.AddTaskBottomSheet"
-        android:label="AddTaskBottomSheet" />
+        android:label="AddTaskBottomSheet"
+        tools:layout="@layout/fragment_add_task">
+        <action
+            android:id="@+id/action_addTaskBottomSheet_to_suggestionFragment"
+            app:destination="@id/suggestionFragment" />
+        <action
+            android:id="@+id/action_addTaskBottomSheet_to_pickCategoryBottomSheet"
+            app:destination="@id/pickCategoryBottomSheet" />
+    </dialog>
+    <fragment
+        android:id="@+id/categoryFragment"
+        android:name="ir.androidir.todoapp.ui.category.CategoryFragment"
+        android:label="CategoryFragment"
+        tools:layout="@layout/fragment_category"/>
+    <fragment
+        android:id="@+id/suggestionFragment"
+        android:name="ir.androidir.todoapp.ui.suggestions.SuggestionFragment"
+        android:label="SuggestionFragment"
+        tools:layout="@layout/fragment_suggestions"/>
+    <dialog
+        android:id="@+id/pickCategoryBottomSheet"
+        android:name="ir.androidir.todoapp.ui.category.PickCategoryBottomSheet"
+        android:label="PickCategoryBottomSheet"
+        tools:layout="@layout/fragment_pick_category">
+        <action
+            android:id="@+id/action_pickCategoryBottomSheet_to_categoryFragment"
+            app:destination="@id/categoryFragment" />
+    </dialog>
 </navigation>

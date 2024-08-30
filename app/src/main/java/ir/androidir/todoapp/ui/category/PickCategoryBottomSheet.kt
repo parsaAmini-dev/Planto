@@ -1,4 +1,6 @@
 package ir.androidir.todoapp.ui.category
 
-class PickCategoryBottomSheet {
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+
+class PickCategoryBottomSheet : BottomSheetDialogFragment() {
 }
