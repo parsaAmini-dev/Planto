@@ -31,6 +31,9 @@
         <action
             android:id="@+id/action_taskFragment_to_pickCategoryBottomSheet"
             app:destination="@id/pickCategoryBottomSheet" />
+        <action
+            android:id="@+id/action_taskFragment_to_noteFragment"
+            app:destination="@id/noteFragment" />
     </fragment>
     <dialog
         android:id="@+id/addTaskBottomSheet"
@@ -63,4 +66,9 @@
             android:id="@+id/action_pickCategoryBottomSheet_to_categoryFragment"
             app:destination="@id/categoryFragment" />
     </dialog>
+    <fragment
+        tools:layout="@layout/fragment_note"
+        android:id="@+id/noteFragment"
+        android:name="ir.androidir.todoapp.ui.note.NoteFragment"
+        android:label="NoteFragment" />
 </navigation>
