@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToDoApp</string>
+    <string name="due_date">Due Date</string>
+    <string name="none">None</string>
+    <string name="alarm_and_timer">Alarm And Timer</string>
+    <string name="note">Note</string>
+    <string name="task_hint">Task…</string>
+    <string name="category">Category</string>
+    <string name="input_task">Input Task…</string>
+    <string name="no_category">No Category</string>
+    <string name="suggestions">Suggestions</string>
+    <string name="categories">Categories</string>
+    <string name="add_category">Add Category</string>
+</resources>

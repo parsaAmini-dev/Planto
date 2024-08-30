@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_host"
+    app:startDestination="@id/mainFragment">
+
+    <fragment
+        android:id="@+id/mainFragment"
+        android:name="ir.androidir.todoapp.ui.main.MainFragment"
+        android:label="MainFragment" >
+        <action
+            android:id="@+id/action_task_fragment"
+            app:destination="@id/taskFragment" />
+        <action
+            android:id="@+id/action_add_task"
+            app:destination="@id/addTaskBottomSheet" />
+    </fragment>
+    <fragment
+        android:id="@+id/taskFragment"
+        android:name="ir.androidir.todoapp.ui.task.TaskFragment"
+        android:label="TaskFragment" />
+    <dialog
+        android:id="@+id/addTaskBottomSheet"
+        android:name="ir.androidir.todoapp.ui.task.add.AddTaskBottomSheet"
+        android:label="AddTaskBottomSheet" />
+</navigation>

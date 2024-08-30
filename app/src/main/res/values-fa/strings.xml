@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="PersianAppTheme" parent="AppTheme">
+        <item name="android:fontFamily">@font/rubik_persian</item>
+    </style>
+
+    <string name="app_name">ToDoApp</string>
+    <string name="due_date">زمان انجام</string>
+    <string name="none">هیچی</string>
+    <string name="alarm_and_timer">زمانبندی و هشدار</string>
+    <string name="note">یادداشت</string>
+    <string name="task_hint">کار جدید…</string>
+    <string name="category">دسته بندی</string>
+    <string name="input_task">کار جدید را وارد کنید</string>
+    <string name="no_category">بدون دسته بندی</string>
+    <string name="suggestions">پیشنهاد ها</string>
+
+</resources>
