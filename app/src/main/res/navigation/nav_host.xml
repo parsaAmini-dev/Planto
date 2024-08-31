@@ -37,7 +37,7 @@
     </fragment>
     <dialog
         android:id="@+id/addTaskBottomSheet"
-        android:name="ir.androidir.todoapp.ui.task.add.AddTaskBottomSheet"
+        android:name="ir.androidir.todoapp.ui.task.AddTaskBottomSheet"
         android:label="AddTaskBottomSheet"
         tools:layout="@layout/fragment_add_task">
         <action
