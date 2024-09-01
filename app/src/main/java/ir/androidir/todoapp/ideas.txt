@@ -1,0 +1,1 @@
+Null Handler for items that might be null
