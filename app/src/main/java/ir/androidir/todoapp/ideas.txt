@@ -1,1 +1,5 @@
-Null Handler for items that might be null
+Null Handler for data that might be null
+
+
+What To Do :
+di

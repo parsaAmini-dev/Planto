@@ -4,6 +4,9 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
+import ir.androidir.todoapp.data.local.localDatabase.converter.DateConverter
+import ir.androidir.todoapp.data.local.localDatabase.converter.TaskIdsConverter
 import ir.androidir.todoapp.data.local.localDatabase.dao.CategoryDao
 import ir.androidir.todoapp.data.local.localDatabase.dao.NoteDao
 import ir.androidir.todoapp.data.local.localDatabase.dao.TaskDao
@@ -21,6 +24,7 @@ import ir.androidir.todoapp.utils.DATABASE_NAME
         CategoryModel::class
     ]
 )
+@TypeConverters(TaskIdsConverter::class,DateConverter::class)
 abstract class MyDataBase : RoomDatabase() {
 
     abstract val noteDao: NoteDao

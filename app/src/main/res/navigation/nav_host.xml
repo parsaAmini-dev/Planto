@@ -54,7 +54,7 @@
         tools:layout="@layout/fragment_category"/>
     <fragment
         android:id="@+id/suggestionFragment"
-        android:name="ir.androidir.todoapp.ui.suggestions.SuggestionFragment"
+        android:name="ir.androidir.todoapp.ui.suggestion.SuggestionFragment"
         android:label="SuggestionFragment"
         tools:layout="@layout/fragment_suggestions"/>
     <dialog

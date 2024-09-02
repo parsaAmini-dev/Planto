@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey
 @Entity(foreignKeys = [ForeignKey(
     entity = TaskModel::class,
     parentColumns = arrayOf("id"),
-    childColumns = arrayOf("tasks"),
+    childColumns = arrayOf("taskIds"),
     onDelete = ForeignKey.SET_NULL
 )])
 data class CategoryModel(
