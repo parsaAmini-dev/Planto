@@ -1,7 +1,7 @@
 package ir.androidir.todoapp.data.local.localDatasource
 
-import ir.androidir.todoapp.data.local.localDatabase.dao.NoteDao
-import ir.androidir.todoapp.data.local.localDatabase.model.NoteModel
+import ir.androidir.todoapp.data.local.database.dao.NoteDao
+import ir.androidir.todoapp.data.local.database.model.NoteModel
 import kotlinx.coroutines.flow.Flow
 
 class NoteLocalDataSource(private val dao: NoteDao) : INoteLocalDataSource {

@@ -1,6 +1,6 @@
-package ir.androidir.todoapp.data.local.localDatabase.mapper
+package ir.androidir.todoapp.data.local.database.mapper
 
-import ir.androidir.todoapp.data.local.localDatabase.model.CategoryModel
+import ir.androidir.todoapp.data.local.database.model.CategoryModel
 import ir.androidir.todoapp.data.repository.CategoryRepository
 import ir.androidir.todoapp.domain.uimodel.UiCategory
 import kotlinx.coroutines.flow.lastOrNull

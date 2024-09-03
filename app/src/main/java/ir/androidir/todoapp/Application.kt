@@ -1,7 +1,7 @@
 package ir.androidir.todoapp
 
 import android.app.Application
-import ir.androidir.todoapp.data.local.localDatabase.MyDataBase
+import ir.androidir.todoapp.data.local.database.AppDataBase
 import ir.androidir.todoapp.data.local.localDatasource.CategoryLocalDataSource
 import ir.androidir.todoapp.data.local.localDatasource.ICategoryLocalDataSource
 import ir.androidir.todoapp.data.local.localDatasource.INoteLocalDataSource
@@ -14,7 +14,8 @@ import ir.androidir.todoapp.data.repository.INoteRepository
 import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.data.repository.NoteRepository
 import ir.androidir.todoapp.data.repository.TaskRepository
-import ir.androidir.todoapp.data.local.localDatabase.dao.DaoProvider
+import ir.androidir.todoapp.di.databaseservice.DatabaseServiceImpl
+import ir.androidir.todoapp.di.databaseservice.IDatabaseService
 import ir.androidir.todoapp.domain.manager.CategoryManager
 import ir.androidir.todoapp.domain.manager.ICategoryManager
 import ir.androidir.todoapp.domain.manager.INoteManager
@@ -36,8 +37,8 @@ class Application : Application() {
         super.onCreate()
 
         val myModules = module {
-            single { MyDataBase.getDataBase(this@Application) }
-            single { DaoProvider(get()) }
+            single { AppDataBase.getDataBase(this@Application) }
+            single<IDatabaseService> { DatabaseServiceImpl(get()) }
             single<ICategoryLocalDataSource> { CategoryLocalDataSource(get()) }
             single<INoteLocalDataSource> { NoteLocalDataSource(get()) }
             single<ITaskLocalDataSource> { TaskLocalDataSource(get()) }

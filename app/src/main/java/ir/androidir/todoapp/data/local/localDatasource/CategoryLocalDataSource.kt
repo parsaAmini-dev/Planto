@@ -1,7 +1,7 @@
 package ir.androidir.todoapp.data.local.localDatasource
 
-import ir.androidir.todoapp.data.local.localDatabase.dao.CategoryDao
-import ir.androidir.todoapp.data.local.localDatabase.model.CategoryModel
+import ir.androidir.todoapp.data.local.database.dao.CategoryDao
+import ir.androidir.todoapp.data.local.database.model.CategoryModel
 import kotlinx.coroutines.flow.Flow
 
 

@@ -1,11 +1,9 @@
-package ir.androidir.todoapp.data.local.localDatabase.dao
+package ir.androidir.todoapp.data.local.database.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
-import androidx.room.Query
 import androidx.room.Update
-import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface BaseDao<T> {

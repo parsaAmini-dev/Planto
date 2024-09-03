@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.data.local.localDatabase.model
+package ir.androidir.todoapp.data.local.database.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

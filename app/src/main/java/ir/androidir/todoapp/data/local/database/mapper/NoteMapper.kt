@@ -1,6 +1,6 @@
-package ir.androidir.todoapp.data.local.localDatabase.mapper
+package ir.androidir.todoapp.data.local.database.mapper
 
-import ir.androidir.todoapp.data.local.localDatabase.model.NoteModel
+import ir.androidir.todoapp.data.local.database.model.NoteModel
 import ir.androidir.todoapp.data.repository.NoteRepository
 import ir.androidir.todoapp.domain.uimodel.UiNote
 import ir.androidir.todoapp.domain.uimodel.UiTask

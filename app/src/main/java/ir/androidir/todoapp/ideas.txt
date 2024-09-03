@@ -1,5 +1,0 @@
-Null Handler for data that might be null
-
-
-What To Do :
-di

@@ -1,7 +1,7 @@
 package ir.androidir.todoapp.data.local.localDatasource
 
-import ir.androidir.todoapp.data.local.localDatabase.dao.TaskDao
-import ir.androidir.todoapp.data.local.localDatabase.model.TaskModel
+import ir.androidir.todoapp.data.local.database.dao.TaskDao
+import ir.androidir.todoapp.data.local.database.model.TaskModel
 import kotlinx.coroutines.flow.Flow
 
 class TaskLocalDataSource(private val dao: TaskDao) :ITaskLocalDataSource {

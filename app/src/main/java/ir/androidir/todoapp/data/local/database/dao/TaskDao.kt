@@ -1,8 +1,8 @@
-package ir.androidir.todoapp.data.local.localDatabase.dao
+package ir.androidir.todoapp.data.local.database.dao
 
 import androidx.room.Dao
 import androidx.room.Query
-import ir.androidir.todoapp.data.local.localDatabase.model.TaskModel
+import ir.androidir.todoapp.data.local.database.model.TaskModel
 import kotlinx.coroutines.flow.Flow
 
 @Dao

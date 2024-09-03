@@ -1,6 +1,6 @@
 package ir.androidir.todoapp.domain.manager
 
-import ir.androidir.todoapp.data.local.localDatabase.model.CategoryModel
+import ir.androidir.todoapp.data.local.database.model.CategoryModel
 import ir.androidir.todoapp.data.repository.CategoryRepository
 import kotlinx.coroutines.flow.Flow
 

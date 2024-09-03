@@ -1,6 +1,6 @@
 package ir.androidir.todoapp.data.repository
 
-import ir.androidir.todoapp.data.local.localDatabase.model.NoteModel
+import ir.androidir.todoapp.data.local.database.model.NoteModel
 import ir.androidir.todoapp.data.local.localDatasource.INoteLocalDataSource
 import kotlinx.coroutines.flow.Flow
 
