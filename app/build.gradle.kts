@@ -51,15 +51,25 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
+    //Room =>
     implementation(libs.room)
     kapt(libs.androidx.room.compiler)
 
+    //Koin =>
     implementation(libs.koin.android)
 
+    //Lifecycle =>
     implementation(libs.androidx.lifecycle.extensions)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
 
+    //Navigation =>
     implementation(libs.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
+
+    //Paging =>
+    implementation(libs.androidx.paging.runtime.ktx)
+
+    //DataStore =>
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
 }

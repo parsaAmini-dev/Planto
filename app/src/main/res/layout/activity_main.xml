@@ -4,29 +4,26 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.main.MainActivity">
+    tools:context=".ui.runtime.MainActivity">
 
-    <androidx.appcompat.widget.LinearLayoutCompat
+    <include
+        android:visibility="gone"
+        android:id="@+id/loading"
+        layout="@layout/loading_layout" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragmentContainerView"
+        android:name="androidx.navigation.fragment.NavHostFragment"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
-
-        <androidx.fragment.app.FragmentContainerView
-            android:id="@+id/fragmentContainerView"
-            android:name="androidx.navigation.fragment.NavHostFragment"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:defaultNavHost="true"
-            app:navGraph="@navigation/nav_host" />
-
-    </androidx.appcompat.widget.LinearLayoutCompat>
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/main_nav_host" />
 
 
     <com.google.android.material.navigation.NavigationView
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
-        android:layout_gravity="start"/>
-
+        android:layout_gravity="start" />
 
 
 </androidx.drawerlayout.widget.DrawerLayout>

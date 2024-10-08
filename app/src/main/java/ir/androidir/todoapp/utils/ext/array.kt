@@ -1,4 +1,37 @@
 package ir.androidir.todoapp.utils.ext
 
-fun <T>List<T>.toArrayList(): ArrayList<T> = ArrayList(this)
-fun <T>ArrayList<T>.toList(): List<T> = List(this.size) { this[it] }
+import ir.androidir.todoapp.data.local.database.mapper.CategoryMapper.toUi
+import ir.androidir.todoapp.data.local.database.mapper.NoteMapper.toUi
+import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
+import ir.androidir.todoapp.data.local.database.model.CategoryModel
+import ir.androidir.todoapp.data.local.database.model.NoteModel
+import ir.androidir.todoapp.data.local.database.model.TaskModel
+import ir.androidir.todoapp.domain.model.UiCategory
+import ir.androidir.todoapp.domain.model.UiNote
+import ir.androidir.todoapp.domain.model.UiTask
+
+fun <T> List<T>.toArrayList(): ArrayList<T> = ArrayList(this)
+
+fun <T> ArrayList<T>.toList(): List<T> = List(this.size) { this[it] }
+
+fun List<TaskModel>.toUiTaskList(): List<UiTask> {
+    val list = mutableListOf<UiTask>()
+    this.forEach { list.add(it.toUi()) }
+    return list
+}
+
+fun List<CategoryModel>.toUiCategoryList(): List<UiCategory> {
+    val list = mutableListOf<UiCategory>()
+    this.forEach { list.add(it.toUi()) }
+    return list
+}
+
+fun List<NoteModel>.toUiNoteList(): List<UiNote> {
+    val list = mutableListOf<UiNote>()
+    this.forEach { list.add(it.toUi()) }
+    return list
+}
+
+fun List<UiTask>.sortTasks(): List<UiTask> = this.sortedBy {
+    it.isMarked
+}.reversed().toArrayList()

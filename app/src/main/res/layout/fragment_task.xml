@@ -66,7 +66,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/divider1">
 
                 <androidx.appcompat.widget.AppCompatImageButton
-                    android:id="@+id/appCompatImageButton"
+                    android:id="@+id/imgDelete"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@null"
@@ -82,9 +82,9 @@
                     android:text="@string/category"
                     android:textColor="@color/md_theme_onSurface"
                     android:textSize="16sp"
-                    app:layout_constraintBottom_toBottomOf="@+id/appCompatImageButton"
-                    app:layout_constraintStart_toEndOf="@+id/appCompatImageButton"
-                    app:layout_constraintTop_toTopOf="@+id/appCompatImageButton" />
+                    app:layout_constraintBottom_toBottomOf="@+id/imgDelete"
+                    app:layout_constraintStart_toEndOf="@+id/imgDelete"
+                    app:layout_constraintTop_toTopOf="@+id/imgDelete" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="wrap_content"

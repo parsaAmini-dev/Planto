@@ -5,7 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import ir.androidir.todoapp.data.local.database.converter.DateConverter
+import ir.androidir.todoapp.data.local.database.converter.SimpleDateConverter
 import ir.androidir.todoapp.data.local.database.converter.TaskIdsConverter
 import ir.androidir.todoapp.data.local.database.dao.CategoryDao
 import ir.androidir.todoapp.data.local.database.dao.NoteDao
@@ -13,11 +13,11 @@ import ir.androidir.todoapp.data.local.database.dao.TaskDao
 import ir.androidir.todoapp.data.local.database.model.CategoryModel
 import ir.androidir.todoapp.data.local.database.model.NoteModel
 import ir.androidir.todoapp.data.local.database.model.TaskModel
-import ir.androidir.todoapp.utils.DATABASE_NAME
 import ir.androidir.todoapp.utils.NullDataBaseException
+import ir.androidir.todoapp.utils.constatns.DATABASE_NAME
 
 @Database(
-    version = 1,
+    version = 2,
     exportSchema = false,
     entities = [
         NoteModel::class,
@@ -25,7 +25,7 @@ import ir.androidir.todoapp.utils.NullDataBaseException
         CategoryModel::class
     ]
 )
-@TypeConverters(TaskIdsConverter::class,DateConverter::class)
+@TypeConverters(TaskIdsConverter::class,SimpleDateConverter::class)
 abstract class AppDataBase : RoomDatabase() {
 
     abstract val noteDao: NoteDao
@@ -41,7 +41,7 @@ abstract class AppDataBase : RoomDatabase() {
                     context.applicationContext,
                     AppDataBase::class.java,
                     DATABASE_NAME
-                ).build()
+                ).fallbackToDestructiveMigration().build()
             }
 
             return mDataBase ?: throw NullDataBaseException

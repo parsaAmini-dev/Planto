@@ -1,5 +1,7 @@
 <resources>
     <!--    Theme created by M3 theme builder   -->
+    <color name="checked_box">#68C5C6C8</color>
+
     <color name="md_theme_primary">#99CCFA</color>
     <color name="md_theme_onPrimary">#003351</color>
     <color name="md_theme_primaryContainer">#084B72</color>

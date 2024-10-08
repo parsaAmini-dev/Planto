@@ -13,4 +13,19 @@
     <string name="categories">Categories</string>
     <string name="add_category">Add Category</string>
     <string name="alarm">Alarm</string>
+    <string name="all">All</string>
+    <string name="doing">Doing</string>
+    <string name="done">Done</string>
+    <string name="today">Today</string>
+    <string name="future">Future</string>
+    <string name="previous">Previous</string>
+    <string name="all_tasks">All Tasks</string>
+    <string name="doing_tasks">Doing Tasks</string>
+    <string name="done_tasks">Done Tasks</string>
+    <string name="see_all">See All</string>
+    <string name="this_month_tasks">This Month Tasks</string>
+    <string name="ok">Ok</string>
+    <string name="task_added">Task added!</string>
+    <string name="delete_task">Delete Task?</string>
+    <string name="are_you_sure">Are you sure?</string>
 </resources>

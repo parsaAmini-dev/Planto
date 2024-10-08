@@ -23,13 +23,13 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/materialCardView4"
+        android:id="@+id/layoutCategory"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
         app:cardBackgroundColor="@color/md_theme_surfaceVariant"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="6dp"
         app:contentPadding="4dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="@+id/textInputLayout"
@@ -37,26 +37,30 @@
         app:strokeWidth="0dp">
 
         <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/txtCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
             android:layout_marginEnd="4dp"
-            android:text="@string/no_category"
-            android:textSize="12sp" />
+            android:text="@string/all"
+            android:maxEms="10"
+            android:lines="1"
+            android:ellipsize="end"
+            android:textStyle="bold" />
 
     </com.google.android.material.card.MaterialCardView>
 
 
     <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/shapeableImageView"
+        android:id="@+id/imgDate"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="32dp"
         android:clickable="true"
         android:focusable="true"
-        app:layout_constraintBottom_toBottomOf="@+id/materialCardView4"
-        app:layout_constraintStart_toEndOf="@+id/materialCardView4"
-        app:layout_constraintTop_toTopOf="@+id/materialCardView4"
+        app:layout_constraintBottom_toBottomOf="@+id/layoutCategory"
+        app:layout_constraintStart_toEndOf="@+id/layoutCategory"
+        app:layout_constraintTop_toTopOf="@+id/layoutCategory"
         app:srcCompat="@drawable/ic_calender"
         app:tint="@color/md_theme_onPrimaryFixedVariant" />
 
@@ -64,22 +68,22 @@
         android:id="@+id/materialDivider2"
         android:layout_width="1dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="@id/materialCardView4"
-        app:layout_constraintEnd_toStartOf="@+id/shapeableImageView"
-        app:layout_constraintStart_toEndOf="@+id/materialCardView4"
-        app:layout_constraintTop_toTopOf="@id/materialCardView4" />
+        app:layout_constraintBottom_toBottomOf="@id/layoutCategory"
+        app:layout_constraintEnd_toStartOf="@+id/imgDate"
+        app:layout_constraintStart_toEndOf="@+id/layoutCategory"
+        app:layout_constraintTop_toTopOf="@id/layoutCategory" />
 
     <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/shapeableImageView2"
+        android:id="@+id/imgSuggetion"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="32dp"
         android:clickable="true"
 
         android:focusable="true"
-        app:layout_constraintBottom_toBottomOf="@+id/shapeableImageView"
-        app:layout_constraintStart_toEndOf="@+id/shapeableImageView"
-        app:layout_constraintTop_toTopOf="@+id/shapeableImageView"
+        app:layout_constraintBottom_toBottomOf="@+id/imgDate"
+        app:layout_constraintStart_toEndOf="@+id/imgDate"
+        app:layout_constraintTop_toTopOf="@+id/imgDate"
         app:srcCompat="@drawable/ic_suggestions"
         app:tint="@color/md_theme_onSecondaryContainer" />
 
@@ -88,18 +92,19 @@
         android:id="@+id/materialDivider3"
         android:layout_width="1dp"
         android:layout_height="0dp"
-        app:layout_constraintBottom_toBottomOf="@+id/materialCardView4"
-        app:layout_constraintEnd_toStartOf="@+id/shapeableImageView2"
-        app:layout_constraintStart_toEndOf="@+id/shapeableImageView"
-        app:layout_constraintTop_toTopOf="@+id/materialCardView4" />
+        app:layout_constraintBottom_toBottomOf="@+id/layoutCategory"
+        app:layout_constraintEnd_toStartOf="@+id/imgSuggetion"
+        app:layout_constraintStart_toEndOf="@+id/imgDate"
+        app:layout_constraintTop_toTopOf="@+id/layoutCategory" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:importantForAccessibility="no"
         android:src="@drawable/ic_add"
-        app:elevation="2dp"
-        app:fabCustomSize="40dp"
+        app:elevation="0dp"
+        app:fabCustomSize="48dp"
         app:layout_constraintBottom_toBottomOf="@+id/textInputLayout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/textInputLayout"

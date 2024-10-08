@@ -6,10 +6,10 @@ import ir.androidir.todoapp.data.local.database.model.NoteModel
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface NoteDao :BaseDao<NoteModel> {
+interface NoteDao : BaseDao<NoteModel> {
     @Query("SELECT * FROM NoteModel")
-    fun selectAll(): Flow<List<NoteModel>>
+    fun selectAll(): List<NoteModel>
 
     @Query("SELECT * FROM NoteModel WHERE id = :id")
-    fun selectItem(id: Int?): Flow<NoteModel>
+    fun selectItem(id: Int?): NoteModel
 }

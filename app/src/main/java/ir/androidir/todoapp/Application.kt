@@ -14,16 +14,14 @@ import ir.androidir.todoapp.data.repository.INoteRepository
 import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.data.repository.NoteRepository
 import ir.androidir.todoapp.data.repository.TaskRepository
+import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.di.databaseservice.DatabaseServiceImpl
 import ir.androidir.todoapp.di.databaseservice.IDatabaseService
-import ir.androidir.todoapp.domain.manager.CategoryManager
-import ir.androidir.todoapp.domain.manager.ICategoryManager
-import ir.androidir.todoapp.domain.manager.INoteManager
-import ir.androidir.todoapp.domain.manager.ITaskManager
-import ir.androidir.todoapp.domain.manager.NoteManager
-import ir.androidir.todoapp.domain.manager.TaskManager
+import ir.androidir.todoapp.di.dialogService.DialogServiceImpl
+import ir.androidir.todoapp.di.dialogService.IDialogService
+import ir.androidir.todoapp.ui.adapter.builder.TaskAdapterBuilder
 import ir.androidir.todoapp.ui.category.CategoryViewModel
-import ir.androidir.todoapp.ui.main.MainViewModel
+import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.note.NoteViewModel
 import ir.androidir.todoapp.ui.suggestion.SuggestionsViewModel
 import ir.androidir.todoapp.ui.task.TaskViewModel
@@ -45,12 +43,12 @@ class Application : Application() {
             single<ICategoryRepository> { CategoryRepository(get()) }
             single<INoteRepository> { NoteRepository(get()) }
             single<ITaskRepository> { TaskRepository(get()) }
-            single<ICategoryManager> { CategoryManager(get()) }
-            single<INoteManager> { NoteManager(get()) }
-            single<ITaskManager> { TaskManager(get()) }
-            viewModel { MainViewModel(get()) }
-            viewModel { TaskViewModel(get()) }
-            viewModel { CategoryViewModel(get()) }
+            single { TaskRadioManager }
+            single { TaskAdapterBuilder }
+            single { PagingProvider }
+            single<IDialogService> { DialogServiceImpl(get()) }
+            viewModel { TaskViewModel(get(),get()) }
+            viewModel { CategoryViewModel(get(),get()) }
             viewModel { NoteViewModel(get()) }
             viewModel { SuggestionsViewModel() }
         }

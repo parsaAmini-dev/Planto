@@ -1,7 +1,61 @@
 package ir.androidir.todoapp.ui.task
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import ir.androidir.todoapp.domain.manager.TaskManager
+import androidx.lifecycle.viewModelScope
+import androidx.paging.PagingData
+import ir.androidir.todoapp.data.local.database.model.TaskModel
+import ir.androidir.todoapp.data.repository.ITaskRepository
+import ir.androidir.todoapp.di.paging.PagingProvider
+import ir.androidir.todoapp.di.paging.taskPager
+import ir.androidir.todoapp.domain.enums.RadioState
+import ir.androidir.todoapp.domain.enums.RadioState.All
+import ir.androidir.todoapp.domain.enums.TaskTime
+import ir.androidir.todoapp.domain.info.TaskInfo
+import ir.androidir.todoapp.domain.model.UiTask
+import ir.androidir.todoapp.utils.ext.launchOnIO
+import kotlinx.coroutines.flow.Flow
 
-class TaskViewModel(private val taskManager: TaskManager) :ViewModel() {
+class TaskViewModel(
+    private val taskRepository: ITaskRepository,
+    private val pagingProvider: PagingProvider
+) : ViewModel() {
+    val visibleRecyclers: LiveData<Map<TaskTime, Boolean>> get() = taskRepository.visibleRecyclers
+    val doneVisibility: LiveData<Boolean> get() = taskRepository.isDoneVisible
+    var radioState = All
+
+    private val _refreshTrigger = MutableLiveData(false)
+    val refreshTrigger: LiveData<Boolean> = _refreshTrigger
+
+    var recyclerItems: Flow<PagingData<UiTask>> =
+        taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
+
+    init {
+        _refreshTrigger.observeForever { shouldRefresh ->
+            if (shouldRefresh) {
+                // update paging items so new items be showed
+                viewModelScope.launchOnIO { setRecyclerVisibilities() }
+                recyclerItems =
+                    taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
+                _refreshTrigger.value = false // Reset trigger
+            }
+        }
+    }
+
+    suspend fun markTask(item: UiTask) = taskRepository.markTask(item.id ?: 0, item.isMarked)
+
+    suspend fun checkTask(item: UiTask) = taskRepository.checkTask(item.id ?: 0, item.isDone)
+
+    /**Add new item and invalidate pagingSource to refresh data list**/
+    suspend fun addItem(taskItem: TaskModel) = taskRepository.add(taskItem)
+
+    fun triggerRefresh() = _refreshTrigger.postValue(true)
+
+    suspend fun deleteItem(id: Int?) = taskRepository.delete(id)
+
+    private suspend fun setRecyclerVisibilities(state: RadioState = radioState) =
+        taskRepository.setRecyclerTaskTimes(state = state)
+
+    suspend fun getTaskInfo(): TaskInfo = taskRepository.getTaskInfo()
 }

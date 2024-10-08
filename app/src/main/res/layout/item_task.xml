@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="2dp"
@@ -16,50 +15,58 @@
         android:layout_marginBottom="4dp">
 
         <com.google.android.material.checkbox.MaterialCheckBox
-            android:id="@+id/materialCheckBox"
+            android:id="@+id/checkBoxDone"
+            style="@style/RadioButton"
+            app:buttonIconTint="@color/md_theme_inverseOnSurface"
+            android:checked="true"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
-            android:checked="true"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+
         <com.google.android.material.textview.MaterialTextView
             android:id="@+id/txtName"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:ellipsize="end"
             android:text="Name"
+            android:maxLines="1"
             android:textSize="16sp"
-            app:layout_constraintStart_toEndOf="@+id/materialCheckBox"
-            app:layout_constraintTop_toTopOf="@+id/materialCheckBox" />
+            app:layout_constraintEnd_toStartOf="@+id/imgBookmark"
+            app:layout_constraintStart_toEndOf="@+id/checkBoxDone"
+            app:layout_constraintTop_toTopOf="@+id/checkBoxDone" />
 
 
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/txtCategory"
+            android:id="@+id/cardCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/materialCheckBox"
-            app:layout_constraintTop_toBottomOf="@id/txtName"
-            app:layout_constraintVertical_bias="0.0"
-            app:strokeWidth="0dp"
             android:layout_marginStart="8dp"
             android:layout_marginTop="8dp"
-            app:cardCornerRadius="4dp"
             app:cardBackgroundColor="@color/md_theme_surfaceContainerHigh_highContrast"
-            app:cardElevation="1dp">
+            app:cardCornerRadius="4dp"
+            app:cardElevation="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/checkBoxDone"
+            app:layout_constraintTop_toBottomOf="@id/txtName"
+            app:layout_constraintVertical_bias="0.0"
+            app:strokeWidth="0dp">
 
             <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/txtCategory"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingStart="6dp"
                 android:paddingTop="2dp"
                 android:paddingEnd="6dp"
                 android:paddingBottom="2dp"
-                android:text="All"
+                android:text="@string/all"
                 android:textColor="@color/md_theme_onSurfaceVariant_highContrast"
                 android:textSize="12sp" />
 
@@ -71,9 +78,10 @@
             android:layout_width="1dp"
             android:layout_height="0dp"
             android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="@+id/txtCategory"
-            app:layout_constraintStart_toEndOf="@+id/txtCategory"
-            app:layout_constraintTop_toTopOf="@+id/txtCategory"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/cardCategory"
+            app:layout_constraintStart_toEndOf="@+id/cardCategory"
+            app:layout_constraintTop_toTopOf="@+id/cardCategory"
             app:layout_constraintVertical_bias="1.0" />
 
         <com.google.android.material.imageview.ShapeableImageView
@@ -81,9 +89,10 @@
             android:layout_width="16dp"
             android:layout_height="16dp"
             android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="@+id/txtCategory"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/cardCategory"
             app:layout_constraintStart_toEndOf="@+id/dividerCategory"
-            app:layout_constraintTop_toTopOf="@+id/txtCategory"
+            app:layout_constraintTop_toTopOf="@+id/cardCategory"
             app:srcCompat="@drawable/ic_note"
             app:tint="@color/md_theme_primaryContainer_highContrast" />
 
@@ -92,12 +101,14 @@
             android:layout_width="1dp"
             android:layout_height="0dp"
             android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="@+id/txtCategory"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/cardCategory"
             app:layout_constraintStart_toEndOf="@+id/imgNote"
-            app:layout_constraintTop_toTopOf="@+id/txtCategory"
+            app:layout_constraintTop_toTopOf="@+id/cardCategory"
             app:layout_constraintVertical_bias="1.0" />
 
         <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/txtDueDate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
@@ -110,19 +121,17 @@
             app:layout_constraintTop_toTopOf="@+id/imgNote" />
 
         <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/appCompatImageButton2"
+            android:id="@+id/imgBookmark"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_gravity="end"
             android:background="@null"
             android:src="@drawable/ic_bookmark"
-            android:tint="@color/md_theme_inverseSurface"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/appCompatImageButton"
+            app:layout_constraintEnd_toStartOf="@+id/imgDelete"
             app:layout_constraintTop_toTopOf="parent" />
 
         <androidx.appcompat.widget.AppCompatImageButton
-            android:id="@+id/appCompatImageButton"
+            android:id="@+id/imgDelete"
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="@null"

@@ -1,7 +1,7 @@
-<resources>
+<resources xmlns:app="http://schemas.android.com/apk/res-auto">
     <!--    Theme created by M3 theme builder   -->
     <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
-        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textColor">@color/md_theme_onSurface</item>
         <item name="android:fontFamily">@font/open_sans_english</item>
 
         <item name="colorPrimary">@color/md_theme_primary</item>
@@ -50,5 +50,9 @@
         <item name="colorSurfaceContainer">@color/md_theme_surfaceContainer</item>
         <item name="colorSurfaceContainerHigh">@color/md_theme_surfaceContainerHigh</item>
         <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHighest</item>
+    </style>
+
+    <style name="RadioButton" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="buttonTint">@color/checked_box</item>
     </style>
 </resources>

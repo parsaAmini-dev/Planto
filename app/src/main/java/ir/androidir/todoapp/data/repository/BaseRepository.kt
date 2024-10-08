@@ -1,11 +1,10 @@
 package ir.androidir.todoapp.data.repository
 
-import kotlinx.coroutines.flow.Flow
-
-interface BaseRepository<T> {
-    suspend fun getAll(): Flow<List<T>>
-    suspend fun getItem(id: Int?): Flow<T>
-    suspend fun add(model: T)
+// T => Ui   I => Model
+interface BaseRepository<T, I> {
+    suspend fun getAll(): List<T>
+    suspend fun getItem(id: Int?): I
+    suspend fun add(model: I)
     suspend fun update(model: T)
-    suspend fun delete(model: T)
+    suspend fun delete(id:Int?)
 }

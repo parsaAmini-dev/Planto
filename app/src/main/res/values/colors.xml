@@ -1,7 +1,9 @@
 <resources>
     <!--    Theme created by M3 theme builder   -->
     <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
     <color name="faded_red">#DABA1A1A</color>
+    <color name="checked_box">#862D3135</color>
 
     <color name="md_theme_primary">#2C638B</color>
     <color name="md_theme_onPrimary">#FFFFFF</color>

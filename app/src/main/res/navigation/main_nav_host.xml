@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_host"
+    app:startDestination="@id/tasksFragment">
+
+    <fragment
+        android:id="@+id/tasksFragment"
+        android:name="ir.androidir.todoapp.ui.task.TasksFragment"
+        android:label="MainFragment"
+        tools:layout="@layout/fragment_tasks">
+        <action
+            android:id="@+id/action_task_fragment"
+            app:destination="@id/taskFragment" />
+        <action
+            android:id="@+id/action_add_task"
+            app:destination="@id/addTaskBottomSheet" />
+        <action
+            android:id="@+id/action_mainFragment_to_suggestionFragment"
+            app:destination="@id/suggestionFragment" />
+        <action
+            android:id="@+id/action_mainFragment_to_categoryFragment"
+            app:destination="@id/categoryFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/taskFragment"
+        android:name="ir.androidir.todoapp.ui.task.TaskFragment"
+        android:label="TaskFragment"
+        tools:layout="@layout/fragment_task">
+
+        <action
+            android:id="@+id/action_taskFragment_to_noteFragment"
+            app:destination="@id/noteFragment" />
+    </fragment>
+    <dialog
+        android:id="@+id/addTaskBottomSheet"
+        android:name="ir.androidir.todoapp.ui.task.AddTaskBottomSheet"
+        android:label="AddTaskBottomSheet"
+        tools:layout="@layout/fragment_add_task">
+        <action
+            android:id="@+id/action_addTaskBottomSheet_to_suggestionFragment"
+            app:destination="@id/suggestionFragment" />
+        <action
+            android:id="@+id/action_addTaskBottomSheet_to_categoryFragment"
+            app:destination="@id/categoryFragment" />
+
+    </dialog>
+    <fragment
+        android:id="@+id/categoryFragment"
+        android:name="ir.androidir.todoapp.ui.category.CategoryFragment"
+        android:label="CategoryFragment"
+        tools:layout="@layout/fragment_category"/>
+    <fragment
+        android:id="@+id/suggestionFragment"
+        android:name="ir.androidir.todoapp.ui.suggestion.SuggestionFragment"
+        android:label="SuggestionFragment"
+        tools:layout="@layout/fragment_suggestions"/>
+
+
+    <fragment
+        tools:layout="@layout/fragment_note"
+        android:id="@+id/noteFragment"
+        android:name="ir.androidir.todoapp.ui.note.NoteFragment"
+        android:label="NoteFragment" />
+</navigation>

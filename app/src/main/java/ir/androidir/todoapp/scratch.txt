@@ -1,1 +1,4 @@
 What To Do :
+task states(like done,doing)
+task time line(past,present,future)
+make all layouts coordinator
