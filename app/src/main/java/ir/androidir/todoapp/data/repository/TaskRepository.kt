@@ -6,28 +6,35 @@ import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.local.localDatasource.ITaskLocalDataSource
 import ir.androidir.todoapp.domain.enums.RadioState
+import ir.androidir.todoapp.domain.enums.RadioState.All
+import ir.androidir.todoapp.domain.enums.RadioState.Doing
 import ir.androidir.todoapp.domain.enums.RadioState.Done
-import ir.androidir.todoapp.domain.enums.TaskTime
+import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.info.TaskInfo
+import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.domain.response.TaskResponse
 import ir.androidir.todoapp.utils.ext.debugLog
-import ir.androidir.todoapp.utils.ext.isNotNull
+import ir.androidir.todoapp.utils.ext.filterCategory
+import ir.androidir.todoapp.utils.ext.isNull
 import ir.androidir.todoapp.utils.ext.sortTasks
 import ir.androidir.todoapp.utils.ext.toUiTaskList
-import ir.androidir.todoapp.utils.simpleDate.toTaskTime
+import ir.androidir.todoapp.utils.simpleDate.isAfter
+import ir.androidir.todoapp.utils.simpleDate.isBefore
+import ir.androidir.todoapp.utils.simpleDate.now
 
 class TaskRepository(
     private val dataSource: ITaskLocalDataSource
 ) : ITaskRepository {
     override val visibleRecyclers = MutableLiveData(
         mapOf(
-            TaskTime.Present to false,
-            TaskTime.Past to false,
-            TaskTime.Future to false
+            TaskLayouts.Today to false,
+            TaskLayouts.Past to false,
+            TaskLayouts.Future to false,
+            TaskLayouts.DoneTasks to false,
         )
     )
-    override val isDoneVisible: MutableLiveData<Boolean> = MutableLiveData(false)
+    override var filterCategory: UiCategory? = null
 
     override suspend fun getAllTasks(
         page: Int,
@@ -36,67 +43,10 @@ class TaskRepository(
     ): TaskResponse {
         val offset = (page - 1) * pageSize
         val items = dataSource.getAllTasks(page, offset)
+            .map { it.toUi() }.filterCategory(filterCategory)
         val hasNextPage = (offset + items.size) < items.size
 
-        setRecyclerTaskTimes(items.toUiTaskList(), state)
-
-        return TaskResponse(items.toUiTaskList().sortTasks(), hasNextPage)
-    }
-
-    override suspend fun markTask(id: Int, value: Boolean) = dataSource.markTask(id, value)
-    override suspend fun checkTask(id: Int, value: Boolean) = dataSource.checkTask(id, value)
-
-    override suspend fun getAll(): List<UiTask> =
-        dataSource.getAll().map { it.toUi() }
-
-    override suspend fun getItem(id: Int?): TaskModel = dataSource.getItem(id)
-    override suspend fun add(model: TaskModel) = dataSource.add(model)
-    override suspend fun update(model: UiTask) = dataSource.update(model.toEntity(this))
-    override suspend fun delete(id: Int?) = dataSource.delete(id)
-
-    // set true value for recycler layouts if items in that task time is available
-    override suspend fun setRecyclerTaskTimes(list: List<UiTask>?, state: RadioState) {
-        val dataList: List<UiTask> = if (list.isNotNull()) list!!
-        else getAll()
-
-        var today = false  //Today
-        var past = false  //Previous
-        var future = false  //Future
-
-        var done = false //Done tasks
-
-        dataList.forEach {
-            when (it.date.toTaskTime()) {
-                TaskTime.Present -> if (!it.isDone) today = true
-                TaskTime.Past -> if (!it.isDone) past = true
-                TaskTime.Future -> if (!it.isDone) future = true
-            }
-        }
-
-        // set done tasks recycler view visibility
-        dataList.forEach {
-            if (it.isDone)
-                done = true
-        }
-
-
-        // set visibility based on given radio state
-        today = if (today) state != Done else false
-        past = if (past) state != Done else false
-        future = if (future) state != Done else false
-
-
-        // post values for recycler views visibility
-
-        isDoneVisible.postValue(done)
-
-        visibleRecyclers.postValue(
-            mapOf(
-                TaskTime.Present to today,
-                TaskTime.Past to past,
-                TaskTime.Future to future,
-            )
-        )
+        return TaskResponse(items.sortTasks(), hasNextPage)
     }
 
     override suspend fun getTaskInfo(): TaskInfo {
@@ -113,4 +63,65 @@ class TaskRepository(
         }
         return TaskInfo(allCount, doingCount, doneCount)
     }
+
+    override suspend fun setVisibleRecyclers(
+        data: List<UiTask>?,
+        radioState: RadioState
+    ) {
+        val allData = if (data.isNull()) getAll() else data!!
+        val map = mutableMapOf<TaskLayouts, Boolean>()
+
+        when (radioState) {
+            Doing -> {
+                val filteredData = allData.filter { !it.isDone }
+                var today = false
+                var past = false
+                var future = false
+
+                filteredData.forEach {
+                    if (it.date.isNow()) today = true
+                    else if (it.date.isBefore(now)) past = true
+                    else if (it.date.isAfter(now)) future = true
+                }
+
+                map[TaskLayouts.Today] = today
+                map[TaskLayouts.Past] = past
+                map[TaskLayouts.Future] = future
+                map[TaskLayouts.DoneTasks] = false
+            }
+
+            Done -> map[TaskLayouts.DoneTasks] = allData.any { it.isDone }
+            All -> {
+                var today = false
+                var past = false
+                var future = false
+                var done = false
+
+                allData.forEach {
+                    if (it.isDone) done = true
+                    else {
+                        if (it.date.isNow()) today = true
+                        else if (it.date.isBefore(now)) past = true
+                        else if (it.date.isAfter(now)) future = true
+                    }
+                }
+
+                map[TaskLayouts.Today] = today
+                map[TaskLayouts.Past] = past
+                map[TaskLayouts.Future] = future
+                map[TaskLayouts.DoneTasks] = done
+            }
+        }
+
+        visibleRecyclers.postValue(map)
+    }
+
+    override suspend fun markTask(id: Int, value: Boolean) = dataSource.markTask(id, value)
+    override suspend fun checkTask(id: Int, value: Boolean) = dataSource.checkTask(id, value)
+    override suspend fun getAll(): List<UiTask> =
+        dataSource.getAll().map { it.toUi() }.filterCategory(filterCategory)
+    override suspend fun getItem(id: Int?): TaskModel = dataSource.getItem(id)
+    override suspend fun add(model: TaskModel) = dataSource.add(model)
+    override suspend fun update(model: UiTask) = dataSource.update(model.toEntity(this))
+    override suspend fun delete(id: Int?) = dataSource.delete(id)
 }

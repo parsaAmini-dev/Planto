@@ -3,9 +3,9 @@ package ir.androidir.todoapp.databinding
 import android.annotation.SuppressLint
 import android.graphics.Paint
 import ir.androidir.todoapp.R
-import ir.androidir.todoapp.utils.ext.isGone
-import ir.androidir.todoapp.utils.ext.setColorCompat
-import ir.androidir.todoapp.utils.ext.setTextColorCompat
+import ir.androidir.todoapp.utils.ext.views.isGone
+import ir.androidir.todoapp.utils.ext.views.setColorCompat
+import ir.androidir.todoapp.utils.ext.views.setTextColorCompat
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 
 private val uncheckedMarkedColor = R.color.md_theme_primary

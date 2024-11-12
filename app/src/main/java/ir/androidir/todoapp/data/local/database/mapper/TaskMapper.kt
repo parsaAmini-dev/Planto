@@ -12,6 +12,7 @@ object TaskMapper {
             this.isDone,
             this.title,
             this.categoryName,
+            this.categoryId,
             this.date,
             this.alarm != null,
             this.noteId != null,

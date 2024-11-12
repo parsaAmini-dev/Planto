@@ -7,9 +7,11 @@ import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.utils.constatns.STARTING_KEY
 import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.errorLog
+import ir.androidir.todoapp.utils.ext.toArrayList
 
 class CategoryPagingSource(
-    private val categoryRepository: ICategoryRepository
+    private val categoryRepository: ICategoryRepository,
+    private val allBtnEnabled: Boolean = true
 ) :
     PagingSource<Int, UiCategory>() {
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, UiCategory> {
@@ -19,7 +21,10 @@ class CategoryPagingSource(
             val entities =
                 categoryRepository.getAllCategories(params.loadSize, page * params.loadSize)
 
-            debugLog("eee $entities")
+            if (allBtnEnabled)
+                entities.items.toArrayList().apply { add(0,UiCategory(0,"All")) }
+                    .also { entities.items = it }
+
             LoadResult.Page(
                 data = entities.items,
                 prevKey = if (page > 0) page - 1 else null,

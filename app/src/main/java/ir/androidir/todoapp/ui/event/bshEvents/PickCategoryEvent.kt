@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.event
+package ir.androidir.todoapp.ui.event.bshEvents
 
 import ir.androidir.todoapp.domain.model.UiCategory
 

@@ -12,11 +12,12 @@ import ir.androidir.todoapp.domain.enums.RadioState.All
 import ir.androidir.todoapp.domain.enums.RadioState.Companion.getOpposites
 import ir.androidir.todoapp.domain.enums.RadioState.Doing
 import ir.androidir.todoapp.domain.enums.RadioState.Done
+import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.isNotNull
-import ir.androidir.todoapp.utils.ext.setTextColorCompat
+import ir.androidir.todoapp.utils.ext.views.setTextColorCompat
 
 object TaskRadioManager {
-    var checkedItem = All
+    private var checkedItem = All
         set(value) {
             field = value
             _onItemChangeListener.value = value
@@ -30,8 +31,8 @@ object TaskRadioManager {
     private val backgroundChecked = R.drawable.radio_button_checked
     private val backgroundUnchecked = R.drawable.radio_button_unchecked
 
-    private val layouts: Map<RadioState, Array<View>> by lazy {
-        if (layout.isNotNull())
+    private val layouts: Map<RadioState, Array<View>>
+        get() = if (layout.isNotNull())
             mapOf(
                 Pair(
                     Doing,
@@ -46,30 +47,29 @@ object TaskRadioManager {
                     arrayOf(layout!!.layoutAll, layout!!.txtAll, layout!!.txtAllCount)
                 ),
             ) else mapOf()
-    }
 
-    fun setUpRadio(radio: IncludeTaskRadioBinding) {
-        layout = radio
-    }
+    fun setUpRadio(radio: IncludeTaskRadioBinding) { layout = radio }
 
     fun onItemChanged(state: RadioState) {
         // uncheck other items
         val oppositeOptions = state.getOpposites()
         oppositeOptions.forEach { uncheckItem(it) }
 
+
         // check clicked item
         checkItem(state)
+        checkedItem = state
     }
 
-    private fun checkItem(state: RadioState) {
+    fun checkItem(state: RadioState) {
         val background = layouts[state]!![0] as ConstraintLayout
         val txt1 = layouts[state]!![1] as TextView
         val txt2 = layouts[state]!![2] as TextView
 
+
         background.setBackgroundResource(backgroundChecked)
         txt1.setTextColorCompat(txtChecked)
         txt2.setTextColorCompat(txtChecked)
-        checkedItem = state
     }
 
     private fun uncheckItem(state: RadioState) {

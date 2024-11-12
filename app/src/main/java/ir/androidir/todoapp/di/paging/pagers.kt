@@ -24,10 +24,7 @@ val taskPager: (
             pageSize = PAGE_SIZE, enablePlaceholders = false
         ),
             pagingSourceFactory = {
-                provider.provideTaskPagingSource(
-                    repo,
-                    state
-                )
+                provider.provideTaskPagingSource(repo, state)
             }).flow.cachedIn(scope)
     }
 

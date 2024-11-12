@@ -7,18 +7,18 @@ import androidx.lifecycle.lifecycleScope
 import ir.androidir.todoapp.databinding.DialogPickCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.adapter.CategoryAdapter
-import ir.androidir.todoapp.ui.event.PickCategoryEvent
+import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
+import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.utils.ext.launchOnIO
-import ir.androidir.todoapp.utils.ext.setMyAdapter
+import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 import kotlinx.coroutines.flow.collectLatest
 
 class DialogPickCategory(
     private val viewModel: CategoryViewModel,
     private val event: PickCategoryEvent,
     context: Context
-) :
-    AlertDialog(context), CategoryEvent {
+) : AlertDialog(context), CategoryEvent {
     private val binding = DialogPickCategoryBinding.inflate(layoutInflater)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,6 +45,4 @@ class DialogPickCategory(
         event.onPickCategory(item)
         dismiss()
     }
-
-    override fun onDelete(id: Int?) {}
 }

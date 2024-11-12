@@ -12,34 +12,32 @@ import ir.androidir.todoapp.databinding.setCheckedState
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.utils.callback.TaskCallback
-import ir.androidir.todoapp.utils.ext.getString
-import ir.androidir.todoapp.utils.ext.isGone
+import ir.androidir.todoapp.utils.ext.views.getString
+import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.simpleDate.toDateString
 
 class TaskAdapter(
     private val taskEvent: TaskEvent
 ) : PagingDataAdapter<UiTask, TaskAdapter.TaskViewHolder>(TaskCallback) {
-
     inner class TaskViewHolder(private val binding: ItemTaskBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bindData(item: UiTask) {
+        fun bindData(item: UiTask,position: Int) {
             // init views =>
             binding.checkBoxDone.isChecked = item.isDone
             binding.txtName.text = item.title
             binding.txtCategory.text = item.category ?: getString(R.string.all)
             binding.isNoteAvailable(item.note)
-            binding.isMarked(item.isMarked,item.isDone)
+            binding.isMarked(item.isMarked, item.isDone)
             binding.setCheckedState(item.isDone, item.isMarked)
 
             binding.txtDueDate.text = item.date.toDateString()
             binding.txtDueDate.isGone(item.date.isNow())
 
-
-            setEvents(item)
+            setEvents(item,position)
         }
 
-        private fun setEvents(item: UiTask) {
+        private fun setEvents(item: UiTask,position: Int) {
             itemView.setOnClickListener { taskEvent.onClicked(item) }
             itemView.setOnLongClickListener {
                 taskEvent.onDelete(item.id)
@@ -48,10 +46,10 @@ class TaskAdapter(
             binding.imgDelete.setOnClickListener { taskEvent.onDelete(item.id) }
             binding.imgBookmark.setOnClickListener {
                 item.isMarked = (!item.isMarked)
-                binding.isMarked(item.isMarked,item.isDone)
+                binding.isMarked(item.isMarked, item.isDone)
 
                 // item will be updated
-                taskEvent.onBookmarkClicked(item)
+                taskEvent.onBookmarkClicked(item,position)
             }
             binding.checkBoxDone.setOnCheckedChangeListener { _, isChecked ->
                 item.isDone = isChecked
@@ -63,8 +61,10 @@ class TaskAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TaskViewHolder =
-        TaskViewHolder(ItemTaskBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        TaskViewHolder(
+            ItemTaskBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        )
 
     override fun onBindViewHolder(holder: TaskViewHolder, position: Int) =
-        holder.bindData(getItem(position)!!)
+        holder.bindData(getItem(position)!!,position)
 }

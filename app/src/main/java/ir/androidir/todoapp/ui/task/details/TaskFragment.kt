@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.task
+package ir.androidir.todoapp.ui.task.details
 
 import android.os.Bundle
 import android.view.LayoutInflater

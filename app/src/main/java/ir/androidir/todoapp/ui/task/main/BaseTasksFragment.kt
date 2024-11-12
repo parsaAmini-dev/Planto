@@ -1,0 +1,177 @@
+package ir.androidir.todoapp.ui.task.main
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import ir.androidir.todoapp.R
+import ir.androidir.todoapp.databinding.IncludeCategoryBinding
+import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
+import ir.androidir.todoapp.databinding.TaskLayoutTopBinding
+import ir.androidir.todoapp.databinding.TaskRecyclersBinding
+import ir.androidir.todoapp.databinding.setUpRadio
+import ir.androidir.todoapp.databinding.setUpReviewBoxes
+import ir.androidir.todoapp.di.dialogService.IDialogService
+import ir.androidir.todoapp.domain.enums.RadioState
+import ir.androidir.todoapp.domain.enums.TaskLayouts
+import ir.androidir.todoapp.domain.model.UiTask
+import ir.androidir.todoapp.ui.adapter.layoutsAdadpter.TasksLayoutAdapter
+import ir.androidir.todoapp.ui.component.TaskRadioManager
+import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
+import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
+import ir.androidir.todoapp.ui.task.TaskViewModel
+import ir.androidir.todoapp.utils.ext.launchOnIO
+import ir.androidir.todoapp.utils.ext.launchOnMain
+import ir.androidir.todoapp.utils.ext.views.setMyAdapter
+import ir.androidir.todoapp.utils.taskHeadersList
+import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.activityViewModel
+
+/**This class is the base of all classes that shows a list of tasks.**/
+abstract class BaseTasksFragment : Fragment(), TaskEvent {
+    /**Note: binding in this class is only for task recycler views**/
+    private lateinit var recyclersBinding: TaskRecyclersBinding
+    val viewModel: TaskViewModel by activityViewModel()
+    private val dialogService: IDialogService by inject()
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): View {
+        val views = createView(inflater, container, savedInstanceState)
+        recyclersBinding = views.second
+        return views.first
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+
+        observeRefreshTrigger()
+        clickEvents()
+        initAdapters()
+
+        viewCreated(view, savedInstanceState)
+    }
+
+    private fun observeRefreshTrigger() = viewModel.refreshTrigger.observeForever {
+        if (it) onObserveRefreshTrigger()      // If statement prevent recycler views to be loaded twice
+    }
+
+    private fun initAdapters() {
+        lifecycleScope.launchOnIO {
+            viewModel.triggerRefresh()
+            viewModel.setRecyclersVisibility()
+            launchOnMain {
+                viewModel.visibleRecyclers.observe(viewLifecycleOwner) {
+                    val (availableLayouts, size) = calculateRecyclersSize(it)
+
+                    val adapter = TasksLayoutAdapter(
+                        taskHeadersList(requireContext(), availableLayouts),
+                        viewModel,
+                        lifecycleScope,
+                        lifecycle,
+                        this@BaseTasksFragment,
+                        size,
+                        availableLayouts
+                    )
+
+                    recyclersBinding.root.setMyAdapter(adapter)
+                }
+
+                // Set adapter state after fragment refreshed.
+                if (viewModel.needsToRefresh) {
+                    viewModel.needsToRefresh = false
+                    viewModel.changeAdapterState(RadioState.All)
+                }
+            }
+        }
+
+        onAdaptersInit()
+    }
+
+    private fun calculateRecyclersSize(taskLayouts: Map<TaskLayouts, Boolean>): Pair<MutableList<TaskLayouts>, Int> {
+        var size = 0
+        taskLayouts.forEach { map -> if (map.value) size++ }
+        val availableLayouts = mutableListOf<TaskLayouts>().apply {
+            taskLayouts.forEach { map -> if (map.value) this.add(map.key) }
+        }
+        return Pair(availableLayouts, size)
+    }
+
+    override fun onBookmarkClicked(item: UiTask, position: Int) {
+        lifecycleScope.launchOnIO {
+            viewModel.markTask(item)
+            viewModel.triggerRefresh()
+        }
+        bookmarkEvent(item)
+    }
+
+    override fun onCheckClicked(item: UiTask) {
+        lifecycleScope.launchOnIO {
+            viewModel.checkTask(item)
+            viewModel.triggerRefresh()
+            checkEvent(item)
+        }
+    }
+
+    override fun onClicked(item: UiTask) {
+        clickOnTaskEvent(item)
+    }
+
+    override fun onDelete(id: Int?) = dialogService.showDeleteDialog(requireContext()) {
+        lifecycleScope.launchOnIO {
+            viewModel.deleteItem(id)
+            viewModel.triggerRefresh()
+        }
+    }.also { deleteEvent(id) }
+
+    /**events for the child classes **/
+    open fun viewCreated(view: View, savedInstanceState: Bundle?) {}
+    abstract fun createView(
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+    ): Pair<View, TaskRecyclersBinding>
+
+    /**All fragments extending this class must write all of their click events(such as buttons,fab...)in this function**/
+    open fun clickEvents() {}
+    open fun onObserveRefreshTrigger() {
+        initAdapters()
+    }
+
+    open fun onAdaptersInit() {}
+    open fun bookmarkEvent(item: UiTask) {}
+    open fun checkEvent(item: UiTask) {}
+    open fun clickOnTaskEvent(item: UiTask) {}
+    open fun deleteEvent(id: Int?) {}
+    open fun initTaskRadio(radio: IncludeTaskRadioBinding, radioManager: TaskRadioManager) {
+        radio.setUpRadio(radioManager)
+
+        radioManager.onItemChangeListener.observe(requireActivity()) {
+            // recyclerItems will be updated
+            viewModel.changeAdapterState(it)
+        }
+    }
+
+    open fun setUpCategoryFilter(
+        categoryInclude: IncludeCategoryBinding,
+        radio: IncludeTaskRadioBinding,
+        pickCategoryEvent: FilterCategoryEvent
+    ) {
+        categoryInclude.root.setOnClickListener {
+            findNavController().navigate(R.id.filterCategoryBottomSheet)
+        }
+
+        pickCategoryEvent.pickCategoryClicked.observe(viewLifecycleOwner) {
+            viewModel.categoryFilter = it
+            viewModel.triggerRefresh()
+            setReviewBoxesCount(radio)
+        }
+    }
+
+    /**set the number of tasks in each radio state.**/
+    open fun setReviewBoxesCount(taskRadioInclude :IncludeTaskRadioBinding) = lifecycleScope.launchOnIO {
+        taskRadioInclude.setUpReviewBoxes(viewModel.getTaskInfo(), lifecycleScope)
+    }
+}

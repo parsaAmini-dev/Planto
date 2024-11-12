@@ -4,7 +4,8 @@ import android.content.Context
 import androidx.appcompat.app.AlertDialog
 import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.category.DialogPickCategory
-import ir.androidir.todoapp.ui.event.PickCategoryEvent
+import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
+import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.utils.ext.buildSimpleDialog
 
 class DialogServiceImpl(private val categoryViewModel: CategoryViewModel) : IDialogService {

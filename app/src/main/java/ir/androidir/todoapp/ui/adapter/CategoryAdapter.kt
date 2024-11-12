@@ -8,8 +8,7 @@ import ir.androidir.todoapp.databinding.ItemCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
 import ir.androidir.todoapp.utils.callback.CategoryDiffCallback
-import ir.androidir.todoapp.utils.callback.TaskCallback
-import ir.androidir.todoapp.utils.ext.setColorCompat
+import ir.androidir.todoapp.utils.ext.views.setColorCompat
 
 class CategoryAdapter(
     private val event: CategoryEvent
@@ -38,7 +37,6 @@ class CategoryAdapter(
                 false
             )
         )
-
 
     override fun onBindViewHolder(holder: CategoryViewHolder, position: Int) =
         holder.bindData(getItem(position)!!)

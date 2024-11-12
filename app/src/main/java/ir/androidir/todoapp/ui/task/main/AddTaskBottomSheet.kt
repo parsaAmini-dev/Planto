@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.task
+package ir.androidir.todoapp.ui.task.main
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -12,9 +12,11 @@ import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.databinding.FragmentAddTaskBinding
 import ir.androidir.todoapp.di.dialogService.IDialogService
 import ir.androidir.todoapp.domain.model.UiCategory
-import ir.androidir.todoapp.ui.event.PickCategoryEvent
+import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
+import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
+import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.ext.launchOnIO
-import ir.androidir.todoapp.utils.ext.showKeyboard
+import ir.androidir.todoapp.utils.ext.views.showKeyboard
 import ir.androidir.todoapp.utils.showSimpleSnack
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel

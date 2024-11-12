@@ -11,8 +11,8 @@ import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.di.paging.taskPager
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.RadioState.All
-import ir.androidir.todoapp.domain.enums.TaskTime
-import ir.androidir.todoapp.domain.info.TaskInfo
+import ir.androidir.todoapp.domain.enums.TaskLayouts
+import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import kotlinx.coroutines.flow.Flow
@@ -21,15 +21,21 @@ class TaskViewModel(
     private val taskRepository: ITaskRepository,
     private val pagingProvider: PagingProvider
 ) : ViewModel() {
-    val visibleRecyclers: LiveData<Map<TaskTime, Boolean>> get() = taskRepository.visibleRecyclers
-    val doneVisibility: LiveData<Boolean> get() = taskRepository.isDoneVisible
+    val visibleRecyclers: LiveData<Map<TaskLayouts, Boolean>> get() = taskRepository.visibleRecyclers
     var radioState = All
+    var categoryFilter: UiCategory? = null      // null means no filter or all categories
+        set(value) {
+            taskRepository.filterCategory = value      // set the category filter in repository so data will be filtered
+            field = value
+        }
 
     private val _refreshTrigger = MutableLiveData(false)
     val refreshTrigger: LiveData<Boolean> = _refreshTrigger
 
     var recyclerItems: Flow<PagingData<UiTask>> =
         taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
+
+    var needsToRefresh = false
 
     init {
         _refreshTrigger.observeForever { shouldRefresh ->
@@ -55,7 +61,15 @@ class TaskViewModel(
     suspend fun deleteItem(id: Int?) = taskRepository.delete(id)
 
     private suspend fun setRecyclerVisibilities(state: RadioState = radioState) =
-        taskRepository.setRecyclerTaskTimes(state = state)
+        taskRepository.setVisibleRecyclers(radioState = state)
 
-    suspend fun getTaskInfo(): TaskInfo = taskRepository.getTaskInfo()
+    suspend fun getTaskInfo() = taskRepository.getTaskInfo()
+
+    suspend fun setRecyclersVisibility() =
+        taskRepository.setVisibleRecyclers(radioState = radioState)
+
+    fun changeAdapterState(state: RadioState) {
+        radioState = state
+        triggerRefresh()
+    }
 }
