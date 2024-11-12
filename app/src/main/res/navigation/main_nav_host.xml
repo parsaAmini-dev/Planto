@@ -35,6 +35,10 @@
         <action
             android:id="@+id/action_taskFragment_to_noteFragment"
             app:destination="@id/noteFragment" />
+        <argument
+            android:name="item_id"
+            android:defaultValue="0"
+            app:argType="integer" />
     </fragment>
     <dialog
         android:id="@+id/addTaskBottomSheet"
@@ -70,7 +74,11 @@
         android:id="@+id/allTasksFragment"
         android:name="ir.androidir.todoapp.ui.task.main.AllTasksFragment"
         android:label="AllTasksFragment"
-        tools:layout="@layout/fragment_all_tasks" />
+        tools:layout="@layout/fragment_all_tasks" >
+        <action
+            android:id="@+id/taskFragment"
+            app:destination="@id/taskFragment" />
+    </fragment>
     <dialog
         android:id="@+id/filterCategoryBottomSheet"
         android:name="ir.androidir.todoapp.ui.category.FilterCategoryBottomSheet"

@@ -5,10 +5,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
+import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentAllTasksBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
+import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
+import ir.androidir.todoapp.ui.task.details.TaskFragmentDirections
 import ir.androidir.todoapp.utils.ext.views.setHomeButton
 
 class AllTasksFragment : BaseTasksFragment() {
@@ -24,6 +27,9 @@ class AllTasksFragment : BaseTasksFragment() {
         binding = FragmentAllTasksBinding.inflate(layoutInflater)
         return Pair(binding.root, binding.recyclersInclude)
     }
+
+    override fun clickOnTaskEvent(item: UiTask) =
+        findNavController().navigate(AllTasksFragmentDirections.taskFragment(item.id ?: 0))
 
     override fun viewCreated(view: View, savedInstanceState: Bundle?) {
         super.viewCreated(view, savedInstanceState)

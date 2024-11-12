@@ -26,7 +26,7 @@ data class TaskModel(
     @PrimaryKey(autoGenerate = true)
     val id: Int? = null,
     var isDone: Boolean = false,
-    var title: String,
+    var title: String = "",
     var categoryId: Int? = null,
     val categoryName: String? = null,
     var date: SimpleDate = now,

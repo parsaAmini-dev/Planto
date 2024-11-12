@@ -10,7 +10,6 @@ import androidx.navigation.fragment.findNavController
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.IncludeCategoryBinding
 import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
-import ir.androidir.todoapp.databinding.TaskLayoutTopBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
 import ir.androidir.todoapp.databinding.setUpRadio
 import ir.androidir.todoapp.databinding.setUpReviewBoxes
@@ -28,13 +27,13 @@ import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 import ir.androidir.todoapp.utils.taskHeadersList
 import org.koin.android.ext.android.inject
-import org.koin.androidx.viewmodel.ext.android.activityViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**This class is the base of all classes that shows a list of tasks.**/
 abstract class BaseTasksFragment : Fragment(), TaskEvent {
     /**Note: binding in this class is only for task recycler views**/
     private lateinit var recyclersBinding: TaskRecyclersBinding
-    val viewModel: TaskViewModel by activityViewModel()
+    val viewModel: TaskViewModel by viewModel<TaskViewModel>()
     private val dialogService: IDialogService by inject()
 
     override fun onCreateView(
@@ -47,6 +46,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        viewModel.observeTriggerRefresh()
 
 
         observeRefreshTrigger()
@@ -133,6 +133,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
     abstract fun createView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): Pair<View, TaskRecyclersBinding>
+    abstract fun clickOnTaskEvent(item: UiTask)
 
     /**All fragments extending this class must write all of their click events(such as buttons,fab...)in this function**/
     open fun clickEvents() {}
@@ -143,7 +144,6 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
     open fun onAdaptersInit() {}
     open fun bookmarkEvent(item: UiTask) {}
     open fun checkEvent(item: UiTask) {}
-    open fun clickOnTaskEvent(item: UiTask) {}
     open fun deleteEvent(id: Int?) {}
     open fun initTaskRadio(radio: IncludeTaskRadioBinding, radioManager: TaskRadioManager) {
         radio.setUpRadio(radioManager)

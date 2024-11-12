@@ -1,10 +1,12 @@
 package ir.androidir.todoapp.ui.task
 
+import androidx.annotation.MainThread
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
+import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.di.paging.PagingProvider
@@ -37,15 +39,15 @@ class TaskViewModel(
 
     var needsToRefresh = false
 
-    init {
-        _refreshTrigger.observeForever { shouldRefresh ->
-            if (shouldRefresh) {
-                // update paging items so new items be showed
-                viewModelScope.launchOnIO { setRecyclerVisibilities() }
-                recyclerItems =
-                    taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
-                _refreshTrigger.value = false // Reset trigger
-            }
+    /**observing a liveData is only possible on main thread**/
+    @MainThread
+    fun observeTriggerRefresh() = _refreshTrigger.observeForever { shouldRefresh ->
+        if (shouldRefresh) {
+            // update paging items so new items be showed
+            viewModelScope.launchOnIO { setRecyclerVisibilities() }
+            recyclerItems =
+                taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
+            _refreshTrigger.value = false // Reset trigger
         }
     }
 
@@ -72,4 +74,6 @@ class TaskViewModel(
         radioState = state
         triggerRefresh()
     }
+
+    suspend fun getTaskItem(id: Int) = taskRepository.getItem(id).toUi()
 }

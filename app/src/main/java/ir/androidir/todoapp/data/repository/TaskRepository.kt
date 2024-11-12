@@ -14,11 +14,9 @@ import ir.androidir.todoapp.domain.info.TaskInfo
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.domain.response.TaskResponse
-import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.filterCategory
 import ir.androidir.todoapp.utils.ext.isNull
 import ir.androidir.todoapp.utils.ext.sortTasks
-import ir.androidir.todoapp.utils.ext.toUiTaskList
 import ir.androidir.todoapp.utils.simpleDate.isAfter
 import ir.androidir.todoapp.utils.simpleDate.isBefore
 import ir.androidir.todoapp.utils.simpleDate.now
@@ -120,7 +118,8 @@ class TaskRepository(
     override suspend fun checkTask(id: Int, value: Boolean) = dataSource.checkTask(id, value)
     override suspend fun getAll(): List<UiTask> =
         dataSource.getAll().map { it.toUi() }.filterCategory(filterCategory)
-    override suspend fun getItem(id: Int?): TaskModel = dataSource.getItem(id)
+    override suspend fun getItem(id: Int?): TaskModel =
+        if ((id ?: 0) > 0) dataSource.getItem(id) else TaskModel()        // make a new item if the passed id is < 0
     override suspend fun add(model: TaskModel) = dataSource.add(model)
     override suspend fun update(model: UiTask) = dataSource.update(model.toEntity(this))
     override suspend fun delete(id: Int?) = dataSource.delete(id)

@@ -28,4 +28,6 @@
     <string name="task_added">Task added!</string>
     <string name="delete_task">Delete Task?</string>
     <string name="are_you_sure">Are you sure?</string>
+    <string name="available">Available</string>
+    <string name="newTask">New Task</string>
 </resources>

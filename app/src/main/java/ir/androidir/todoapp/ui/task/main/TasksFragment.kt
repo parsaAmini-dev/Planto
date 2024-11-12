@@ -18,7 +18,7 @@ class TasksFragment : BaseTasksFragment() {
     private lateinit var binding: FragmentTasksBinding
     private val radioManager = TaskRadioManager
     private val pickCategoryEvent = FilterCategoryEvent
-//commit on git
+
     override fun createView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -28,12 +28,17 @@ class TasksFragment : BaseTasksFragment() {
         return Pair(binding.root, binding.include)
     }
 
+
     override fun viewCreated(view: View, savedInstanceState: Bundle?) {
         super.viewCreated(view, savedInstanceState)
 
 
-        initTaskRadio(binding.layoutTop.taskRadioInclude,radioManager)
-        setUpCategoryFilter(binding.layoutTop.categoryInclude,binding.layoutTop.taskRadioInclude,pickCategoryEvent)
+        initTaskRadio(binding.layoutTop.taskRadioInclude, radioManager)
+        setUpCategoryFilter(
+            binding.layoutTop.categoryInclude,
+            binding.layoutTop.taskRadioInclude,
+            pickCategoryEvent
+        )
     }
 
     override fun clickEvents() {
@@ -46,7 +51,14 @@ class TasksFragment : BaseTasksFragment() {
         }
     }
 
-    override fun onAdaptersInit() { setReviewBoxesCount(binding.layoutTop.taskRadioInclude) }
+    override fun onAdaptersInit() {
+        setReviewBoxesCount(binding.layoutTop.taskRadioInclude)
+    }
 
-    override fun checkEvent(item: UiTask) { setReviewBoxesCount(binding.layoutTop.taskRadioInclude) }
+    override fun checkEvent(item: UiTask) {
+        setReviewBoxesCount(binding.layoutTop.taskRadioInclude)
+    }
+
+    override fun clickOnTaskEvent(item: UiTask) =
+        findNavController().navigate(TasksFragmentDirections.actionTaskFragment(item.id ?: 0))
 }

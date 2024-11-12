@@ -1,5 +1,6 @@
 package ir.androidir.todoapp.utils
 
+import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.view.View
@@ -18,3 +19,6 @@ fun showSimpleSnack(
 
 fun startTimer(time:Long,block: () -> Unit) =
     Handler(Looper.getMainLooper()).postDelayed({ block() }, time)
+
+fun availableTxt(value: Boolean,context: Context) =
+    if (value) context.getString(R.string.available) else context.getString(R.string.none)

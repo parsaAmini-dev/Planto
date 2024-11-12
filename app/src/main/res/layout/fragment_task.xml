@@ -61,7 +61,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="16dp"
-                android:clipToPadding="false"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/divider1">
 
@@ -99,13 +98,14 @@
                     app:strokeWidth="0dp">
 
                     <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/txtCategory"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:layout_marginEnd="4dp"
                         android:text="@string/none"
                         android:textColor="@color/md_theme_onSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textStyle="bold" />
 
                 </com.google.android.material.card.MaterialCardView>
 
@@ -170,13 +170,14 @@
                     app:strokeWidth="0dp">
 
                     <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/txtDate"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:layout_marginEnd="4dp"
                         android:text="@string/none"
                         android:textColor="@color/md_theme_onSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textStyle="bold" />
 
                 </com.google.android.material.card.MaterialCardView>
 
@@ -241,13 +242,14 @@
                     app:strokeWidth="0dp">
 
                     <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/txtAlarm"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:layout_marginEnd="4dp"
                         android:text="@string/none"
                         android:textColor="@color/md_theme_onSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textStyle="bold" />
 
                 </com.google.android.material.card.MaterialCardView>
 
@@ -310,13 +312,14 @@
                     app:strokeWidth="0dp">
 
                     <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/txtNote"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
                         android:layout_marginEnd="4dp"
                         android:text="@string/none"
                         android:textColor="@color/md_theme_onSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textStyle="bold" />
 
                 </com.google.android.material.card.MaterialCardView>
 
