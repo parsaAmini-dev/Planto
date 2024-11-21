@@ -121,6 +121,6 @@ class TaskRepository(
     override suspend fun getItem(id: Int?): TaskModel =
         if ((id ?: 0) > 0) dataSource.getItem(id) else TaskModel()        // make a new item if the passed id is < 0
     override suspend fun add(model: TaskModel) = dataSource.add(model)
-    override suspend fun update(model: UiTask) = dataSource.update(model.toEntity(this))
+    override suspend fun update(model: TaskModel) = dataSource.update(model)
     override suspend fun delete(id: Int?) = dataSource.delete(id)
 }

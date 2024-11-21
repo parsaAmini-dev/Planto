@@ -9,7 +9,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentTaskBinding
+import ir.androidir.todoapp.di.dialogService.IDialogService
+import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
+import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.availableTxt
 import ir.androidir.todoapp.utils.ext.debugLog
@@ -17,9 +20,10 @@ import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setHomeButton
 import ir.androidir.todoapp.utils.simpleDate.toDateString
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class TaskFragment : Fragment() {
+class TaskFragment : Fragment(), PickCategoryEvent {
     private lateinit var binding: FragmentTaskBinding
     private val viewModel: TaskViewModel by viewModel()
     private var taskItem = UiTask()
@@ -28,6 +32,7 @@ class TaskFragment : Fragment() {
             field = value
         }
     private var newItem = false
+    private val dialogService: IDialogService by inject()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -44,6 +49,7 @@ class TaskFragment : Fragment() {
 
 
         setTaskItem()
+        clickEvents()
     }
 
     /**get the task item based on given id.if it's 0, a new item will be passed **/
@@ -68,4 +74,28 @@ class TaskFragment : Fragment() {
         title = taskItem.title.ifBlank { getString(R.string.newTask) }
     }
 
+    private fun clickEvents() = binding.apply {
+        categoryLayout.setOnClickListener {
+            dialogService.showPickCategoryDialog(requireContext(), this@TaskFragment)
+        }
+    }
+
+    override fun onPickCategory(category: UiCategory) {
+        debugLog("item before : $taskItem")
+        debugLog("category : $category")
+        taskItem.category = category.name
+        taskItem.categoryId = category.id
+    }
+
+    override fun onStop() {
+        super.onStop()
+        saveTask()
+    }
+
+    private fun saveTask() = lifecycleScope.launchOnIO {
+        viewModel.apply {
+            if (newItem) addItem(taskItem)
+            else updateItem(taskItem)
+        }
+    }
 }

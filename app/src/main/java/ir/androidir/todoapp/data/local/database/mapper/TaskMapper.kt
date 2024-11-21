@@ -1,9 +1,7 @@
 package ir.androidir.todoapp.data.local.database.mapper
 
 import ir.androidir.todoapp.data.local.database.model.TaskModel
-import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.utils.ext.debugLog
 
 object TaskMapper {
     fun TaskModel.toUi(): UiTask =
@@ -19,6 +17,14 @@ object TaskMapper {
             this.isMarked
         )
 
-    suspend fun UiTask.toEntity(taskRepository: ITaskRepository): TaskModel =
-        taskRepository.getItem(this.id)
+    /**This function needs the original taskModel for mapping the item,otherwise values like alarm will be null  **/
+    fun UiTask.toEntity(item: TaskModel = TaskModel()): TaskModel = TaskModel(
+        this.id,
+        this.isDone,
+        this.title,
+        this.categoryId,
+        this.category,
+        this.date, item.alarm, item.noteId, this.isMarked
+    )
+
 }

@@ -13,9 +13,9 @@ import androidx.room.PrimaryKey
 data class CategoryModel(
     @PrimaryKey(autoGenerate = true)
     val id: Int? = null,
-    val name: String,
-    val picId: Int,
-    val picColor: Int,
-    val tasksCount: Long,
-    val taskIds: List<Int>
+    val name: String = "",
+    val picId: Int = 0,
+    val picColor: Int = 0,
+    val tasksCount: Long = 0,
+    val taskIds: List<Int>? = null
 )

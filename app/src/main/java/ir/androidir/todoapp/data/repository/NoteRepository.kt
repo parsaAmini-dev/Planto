@@ -12,6 +12,6 @@ class NoteRepository(private val dataSource: INoteLocalDataSource) : INoteReposi
 
     override suspend fun getItem(id: Int?): NoteModel = dataSource.getItem(id)
     override suspend fun add(model: NoteModel) = dataSource.add(model)
-    override suspend fun update(model: UiNote) = dataSource.update(model.toEntity(this))
+    override suspend fun update(model: NoteModel) = dataSource.update(model)
     override suspend fun delete(id: Int?) = dataSource.delete(id)
 }

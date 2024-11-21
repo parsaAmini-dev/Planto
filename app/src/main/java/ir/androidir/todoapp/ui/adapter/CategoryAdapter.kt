@@ -9,6 +9,7 @@ import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
 import ir.androidir.todoapp.utils.callback.CategoryDiffCallback
 import ir.androidir.todoapp.utils.ext.views.setColorCompat
+import ir.androidir.todoapp.utils.ext.views.setImage
 
 class CategoryAdapter(
     private val event: CategoryEvent
@@ -19,7 +20,7 @@ class CategoryAdapter(
 
         fun bindData(item: UiCategory) {
             binding.txtCategory.text = item.name
-            binding.imgCategory.setImageResource(item.picId)
+            binding.imgCategory.setImage(item.picId)
             binding.imgCategory.setColorCompat(item.picColor)
             binding.itemCount.text = item.tasksCount.toString()
 

@@ -1,13 +1,14 @@
 package ir.androidir.todoapp.ui.task
 
 import androidx.annotation.MainThread
+import androidx.datastore.preferences.protobuf.Internal.BooleanList
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
+import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toEntity
 import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
-import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.di.paging.taskPager
@@ -51,12 +52,14 @@ class TaskViewModel(
         }
     }
 
+    /**Add new item and invalidate pagingSource to refresh data list**/
+    suspend fun addItem(taskItem: UiTask) = taskRepository.add(taskItem.toEntity())
+    suspend fun updateItem(taskItem: UiTask) =
+        taskRepository.update(taskItem.toEntity(taskRepository.getItem(taskItem.id)))    // create a new item by merging the old one with new one
+
     suspend fun markTask(item: UiTask) = taskRepository.markTask(item.id ?: 0, item.isMarked)
 
     suspend fun checkTask(item: UiTask) = taskRepository.checkTask(item.id ?: 0, item.isDone)
-
-    /**Add new item and invalidate pagingSource to refresh data list**/
-    suspend fun addItem(taskItem: TaskModel) = taskRepository.add(taskItem)
 
     fun triggerRefresh() = _refreshTrigger.postValue(true)
 

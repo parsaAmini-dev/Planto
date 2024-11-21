@@ -28,7 +28,6 @@ class TasksFragment : BaseTasksFragment() {
         return Pair(binding.root, binding.include)
     }
 
-
     override fun viewCreated(view: View, savedInstanceState: Bundle?) {
         super.viewCreated(view, savedInstanceState)
 

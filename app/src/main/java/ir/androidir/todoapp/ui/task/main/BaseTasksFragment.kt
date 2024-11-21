@@ -1,6 +1,7 @@
 package ir.androidir.todoapp.ui.task.main
 
 import android.os.Bundle
+import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -22,18 +23,23 @@ import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
+import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
+import ir.androidir.todoapp.utils.startTimer
 import ir.androidir.todoapp.utils.taskHeadersList
+import kotlinx.coroutines.delay
 import org.koin.android.ext.android.inject
+import org.koin.androidx.viewmodel.ext.android.activityViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import java.util.Timer
 
 /**This class is the base of all classes that shows a list of tasks.**/
 abstract class BaseTasksFragment : Fragment(), TaskEvent {
     /**Note: binding in this class is only for task recycler views**/
     private lateinit var recyclersBinding: TaskRecyclersBinding
-    val viewModel: TaskViewModel by viewModel<TaskViewModel>()
+    val viewModel: TaskViewModel by activityViewModel()
     private val dialogService: IDialogService by inject()
 
     override fun onCreateView(
@@ -57,12 +63,11 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
     }
 
     private fun observeRefreshTrigger() = viewModel.refreshTrigger.observeForever {
-        if (it) onObserveRefreshTrigger()      // If statement prevent recycler views to be loaded twice
+        if (it) onObserveRefreshTrigger()      // If statement prevents recycler views to be loaded twice
     }
 
     private fun initAdapters() {
         lifecycleScope.launchOnIO {
-            viewModel.triggerRefresh()
             viewModel.setRecyclersVisibility()
             launchOnMain {
                 viewModel.visibleRecyclers.observe(viewLifecycleOwner) {
@@ -79,6 +84,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
                     )
 
                     recyclersBinding.root.setMyAdapter(adapter)
+                    onAdaptersInit()
                 }
 
                 // Set adapter state after fragment refreshed.
@@ -89,7 +95,6 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
             }
         }
 
-        onAdaptersInit()
     }
 
     private fun calculateRecyclersSize(taskLayouts: Map<TaskLayouts, Boolean>): Pair<MutableList<TaskLayouts>, Int> {
@@ -171,7 +176,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
     }
 
     /**set the number of tasks in each radio state.**/
-    open fun setReviewBoxesCount(taskRadioInclude :IncludeTaskRadioBinding) = lifecycleScope.launchOnIO {
+    open fun setReviewBoxesCount(taskRadioInclude :IncludeTaskRadioBinding) = lifecycleScope.launchOnMain {
         taskRadioInclude.setUpReviewBoxes(viewModel.getTaskInfo(), lifecycleScope)
     }
 }

@@ -17,7 +17,7 @@ import ir.androidir.todoapp.utils.simpleDate.now
         ForeignKey(
             entity = CategoryModel::class,
             parentColumns = arrayOf("id"),
-            childColumns = arrayOf("noteId"),
+            childColumns = arrayOf("categoryId"),
             onDelete = ForeignKey.SET_DEFAULT
         )
     ]
