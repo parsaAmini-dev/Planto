@@ -1,6 +1,7 @@
 package ir.androidir.todoapp.ui.adapter
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -30,6 +31,7 @@ class TaskAdapter(
             binding.isNoteAvailable(item.note)
             binding.isMarked(item.isMarked, item.isDone)
             binding.setCheckedState(item.isDone, item.isMarked)
+            binding.alarm.visibility = if (item.alarm) View.VISIBLE else View.GONE
 
             binding.txtDueDate.text = item.date.toDateString()
             binding.txtDueDate.isGone(item.date.isNow())

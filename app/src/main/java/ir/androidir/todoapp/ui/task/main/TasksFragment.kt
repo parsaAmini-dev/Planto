@@ -8,7 +8,10 @@ import androidx.navigation.fragment.findNavController
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentTasksBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
+import ir.androidir.todoapp.domain.enums.BottomNavFragment
+import ir.androidir.todoapp.domain.enums.BottomNavFragment.Tasks
 import ir.androidir.todoapp.domain.enums.RadioState
+import ir.androidir.todoapp.domain.event.BottomNavEvent
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
@@ -38,6 +41,7 @@ class TasksFragment : BaseTasksFragment() {
             binding.layoutTop.taskRadioInclude,
             pickCategoryEvent
         )
+        BottomNavEvent.setupEvent(findNavController(), Tasks, viewLifecycleOwner)
     }
 
     override fun clickEvents() {
@@ -45,7 +49,7 @@ class TasksFragment : BaseTasksFragment() {
 
         binding.layoutTop.txtSeeAll.setOnClickListener {
             viewModel.radioState = RadioState.All
-            viewModel.categoryFilter = null     // final the category filter
+            viewModel.categoryFilter = null
             findNavController().navigate(R.id.action_tasksFragment_to_allTasksFragment)
         }
     }

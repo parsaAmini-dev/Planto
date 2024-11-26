@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toEntity
 import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
+import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.di.paging.taskPager
@@ -53,9 +54,8 @@ class TaskViewModel(
     }
 
     /**Add new item and invalidate pagingSource to refresh data list**/
-    suspend fun addItem(taskItem: UiTask) = taskRepository.add(taskItem.toEntity())
-    suspend fun updateItem(taskItem: UiTask) =
-        taskRepository.update(taskItem.toEntity(taskRepository.getItem(taskItem.id)))    // create a new item by merging the old one with new one
+    suspend fun addItem(taskItem: TaskModel) = taskRepository.add(taskItem)
+    suspend fun updateItem(taskItem: TaskModel) = taskRepository.update(taskItem)    // create a new item by merging the old one with new one
 
     suspend fun markTask(item: UiTask) = taskRepository.markTask(item.id ?: 0, item.isMarked)
 
@@ -78,5 +78,5 @@ class TaskViewModel(
         triggerRefresh()
     }
 
-    suspend fun getTaskItem(id: Int) = taskRepository.getItem(id).toUi()
+    suspend fun getTaskItem(id: Int) = taskRepository.getItem(id)
 }

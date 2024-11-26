@@ -84,4 +84,14 @@
         android:name="ir.androidir.todoapp.ui.category.FilterCategoryBottomSheet"
         android:label="FilterCategoryBottomSheet"
         tools:layout="@layout/fragment_filter_category" />
+    <fragment
+        android:id="@+id/calenderFragment"
+        android:name="ir.androidir.todoapp.ui.calender.CalenderFragment"
+        android:label="fragment_calender"
+        tools:layout="@layout/fragment_calender" />
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="ir.androidir.todoapp.ui.profile.ProfileFragment"
+        android:label="fragment_profile"
+        tools:layout="@layout/fragment_profile" />
 </navigation>

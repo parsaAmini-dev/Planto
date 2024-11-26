@@ -14,12 +14,14 @@ import ir.androidir.todoapp.data.repository.INoteRepository
 import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.data.repository.NoteRepository
 import ir.androidir.todoapp.data.repository.TaskRepository
-import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.di.databaseservice.DatabaseServiceImpl
 import ir.androidir.todoapp.di.databaseservice.IDatabaseService
 import ir.androidir.todoapp.di.dialogService.DialogServiceImpl
 import ir.androidir.todoapp.di.dialogService.IDialogService
+import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.ui.adapter.builder.TaskAdapterBuilder
+import ir.androidir.todoapp.ui.alarm.IShowTimePickerDialog
+import ir.androidir.todoapp.ui.alarm.ShowTimePickerDialogImpl
 import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.note.NoteViewModel
@@ -46,7 +48,8 @@ class Application : Application() {
             single { TaskRadioManager }
             single { TaskAdapterBuilder }
             single { PagingProvider }
-            single<IDialogService> { DialogServiceImpl(get()) }
+            single<IShowTimePickerDialog> { ShowTimePickerDialogImpl() }
+            single<IDialogService> { DialogServiceImpl(get(), get()) }
             viewModel { TaskViewModel(get(),get()) }
             viewModel { CategoryViewModel(get(),get()) }
             viewModel { NoteViewModel(get()) }

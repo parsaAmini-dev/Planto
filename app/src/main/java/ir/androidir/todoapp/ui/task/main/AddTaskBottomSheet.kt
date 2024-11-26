@@ -67,7 +67,7 @@ class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
 
     private fun addTask() {
         lifecycleScope.launchOnIO {
-            taskViewModel.addItem(makeTask().toUi())
+            taskViewModel.addItem(makeTask())
         }
 
         taskViewModel.triggerRefresh()

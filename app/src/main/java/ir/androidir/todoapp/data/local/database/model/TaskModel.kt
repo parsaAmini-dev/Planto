@@ -28,7 +28,7 @@ data class TaskModel(
     var isDone: Boolean = false,
     var title: String = "",
     var categoryId: Int? = null,
-    val categoryName: String? = null,
+    var categoryName: String? = null,
     var date: SimpleDate = now,
     var alarm: Long? = null,
     var noteId: Int? = null,
