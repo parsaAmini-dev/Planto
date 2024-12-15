@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -12,39 +13,51 @@ import ir.androidir.todoapp.R
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.databinding.FragmentTaskBinding
 import ir.androidir.todoapp.di.dialogService.IDialogService
+import ir.androidir.todoapp.domain.enums.AlarmFailure
+import ir.androidir.todoapp.domain.enums.AlarmFailure.*
 import ir.androidir.todoapp.domain.model.UiCategory
+import ir.androidir.todoapp.permission.model.AppPermission
+import ir.androidir.todoapp.permission.model.getString
+import ir.androidir.todoapp.permission.service.IPermissionService
+import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
+import ir.androidir.todoapp.ui.message.ISnackBarService
 import ir.androidir.todoapp.ui.task.TaskViewModel
-import ir.androidir.todoapp.utils.TextFormats.alarmFormat
-import ir.androidir.todoapp.utils.availableTxt
-import ir.androidir.todoapp.utils.ext.isNotNull
-import ir.androidir.todoapp.utils.ext.isNull
+import ir.androidir.todoapp.utils.DelayCounter
+import ir.androidir.todoapp.utils.constatns.DAY_TO_MILLISECONDS
+import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
-import ir.androidir.todoapp.utils.ext.views.setHomeButton
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
-import ir.androidir.todoapp.utils.simpleDate.toDateString
+import ir.androidir.todoapp.utils.simpleDate.now
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 @SuppressLint("SetTextI18n")
-class TaskFragment : Fragment(), PickCategoryEvent {
+open class TaskFragment : Fragment(), PickCategoryEvent {
     private lateinit var binding: FragmentTaskBinding
     private val viewModel: TaskViewModel by viewModel()
     private var taskItem = TaskModel()
         set(value) {
             if (value.id == 0) newItem = true   // id 0 represents new item
+            ui.updateTaskItem(value)
             field = value
         }
     private var newItem = false
     private val dialogService: IDialogService by inject()
+    private lateinit var ui: TaskFragmentUi
+    private val permissionService: IPermissionService by inject()
+    private val snackBarService: ISnackBarService by inject()
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        BottomNavEvent.navigationEnabled(false)     //BottomNav shouldn't be visible in this fragment
+
         binding = FragmentTaskBinding.inflate(layoutInflater)
+        ui = TaskFragmentUi(binding, taskItem, newItem) { findNavController().popBackStack() }
         return binding.root
     }
 
@@ -61,36 +74,104 @@ class TaskFragment : Fragment(), PickCategoryEvent {
     private fun setTaskItem() = lifecycleScope.launchOnIO {
         val id = TaskFragmentArgs.fromBundle(requireArguments()).itemId
         taskItem = viewModel.getTaskItem(id)
-        launchOnMain { setUi() }
-    }
-
-    private fun setUi() = binding.apply {
-        edtTitle.setText(taskItem.title)
-        txtCategory.text = taskItem.categoryName ?: getString(R.string.category)
-        txtDate.text = taskItem.date.toDateString()
-        txtAlarm.text =
-            if (taskItem.alarm.isNull()) getString(R.string.none) else alarmFormat(taskItem.alarm!!)
-        txtNote.text = availableTxt(taskItem.noteId.isNotNull(), requireContext())
-    }.also { setToolbar() }
-
-    private fun setToolbar() = binding.toolBarTask.apply {
-        setHomeButton { findNavController().popBackStack() }
-        title = taskItem.title.ifBlank { getString(R.string.newTask) }
+        launchOnMain { ui.setUi() }
     }
 
     private fun clickEvents() = binding.apply {
+        deleteThisTask.setOnClickListener {
+            dialogService.showDeleteDialog(requireContext()) {
+                deleteTask()
+                findNavController().popBackStack()
+            }
+        }
         categoryLayout.setOnClickListener { pickCategory() }
         alarmLayout.setOnClickListener { setAlarm() }
+
+
+        alarmDisbandLayout.setOnClickListener {
+            taskItem.alarm =
+                Pair(-1, -1)       // negative number for all fields means "without alarm"
+            ui.setAlarmUi()
+        }
+        dateDisbandLayout.setOnClickListener {
+            taskItem.date = SimpleDate()    // zero for all fields means "without date"
+            ui.setDateUi()
+        }
+        noteDisbandLayout.setOnClickListener {
+            taskItem.noteId = null
+            ui.setNoteUi()
+        }
     }
+
+    private fun deleteTask() = lifecycleScope.launchOnIO { viewModel.deleteItem(taskItem.id) }
 
     private fun pickCategory() =
         dialogService.showPickCategoryDialog(requireContext(), this@TaskFragment)
 
+    private fun checkNotificationPermission(): Boolean {
+        if (permissionService.checkPermission(AppPermission.Notification, requireContext()))
+            return true
+        else
+            requestPermissionLauncher.launch(AppPermission.Notification.getString())
+        return false
+    }
+
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) setAlarm()
+        else snackBarService.showSimpleSnackBar(
+            binding.root,
+            getString(R.string.failed_to_set_an_alarm),
+            btn = true,
+            btnTxt = getString(R.string.try_again),
+        ) { setAlarm() }
+    }
+
+    /** if value is negative means that alarm is off so TimePicker has to show current time **/
     private fun setAlarm() {
-        val time = SimpleDate.fromMillisecond(taskItem.alarm ?: 0)
-        dialogService.showTimePicker(time.min, time.hour, requireContext()) {
-            binding.txtAlarm.text = alarmFormat(this.min, this.hour)
-            taskItem.alarm = this.toMillisecond()
+        if (checkNotificationPermission()) {
+            val time = taskItem.alarm
+            dialogService.showTimePicker(
+                if (time.second < 0) now.min else time.second,
+                if (time.first < 0) now.hour else time.first,
+                requireContext()
+            ) {
+                val delay = DelayCounter.getDelay(taskItem, Pair(this.hour, this.min))
+
+                // Set an alarm and if given time is valid,if not show a snackBar
+                if (delay >= 0) {
+                    taskItem.alarm = Pair(this.hour, this.min)
+                    ui.setAlarmUi()
+
+                    viewModel.setTaskAlarm(taskItem, delay)
+                } else {
+                    debugLog("$taskItem  " + taskItem.date.isUnavailable())
+                    val failureReason: AlarmFailure = when {
+                        taskItem.date.isUnavailable() -> DueDateUnavailable
+                        (delay / DAY_TO_MILLISECONDS) >= 1 -> AlarmBeforeDueDate
+                        else -> TaskInPast
+                    }
+                    alarmFailed(failureReason)
+                }
+            }
+        }
+    }
+
+    private fun alarmFailed(failureReason: AlarmFailure) {
+        val failureReasonTxt = when (failureReason) {
+            TaskInPast -> getString(R.string.please_enter_a_valid_time)
+            AlarmBeforeDueDate -> getString(R.string.task_due_date_is_in_the_past)
+            DueDateUnavailable -> getString(R.string.task_date_is_unavailable)
+        }
+
+        snackBarService.showSimpleSnackBar(
+            binding.root,
+            failureReasonTxt,
+            btn = true,
+            btnTxt = getString(R.string.try_again)
+        ) {
+            setAlarm()
         }
     }
 

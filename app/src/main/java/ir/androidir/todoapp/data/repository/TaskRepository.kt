@@ -1,7 +1,6 @@
 package ir.androidir.todoapp.data.repository
 
 import androidx.lifecycle.MutableLiveData
-import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toEntity
 import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.local.localDatasource.ITaskLocalDataSource
@@ -77,9 +76,12 @@ class TaskRepository(
                 var future = false
 
                 filteredData.forEach {
-                    if (it.date.isNow()) today = true
-                    else if (it.date.isBefore(now)) past = true
-                    else if (it.date.isAfter(now)) future = true
+                    when {
+                        it.date.isDateNone() -> future = true
+                        it.date.isNow() -> today = true
+                        it.date.isBefore(now) -> past = true
+                        it.date.isAfter(now) -> future = true
+                    }
                 }
 
                 map[TaskLayouts.Today] = today
@@ -98,9 +100,12 @@ class TaskRepository(
                 allData.forEach {
                     if (it.isDone) done = true
                     else {
-                        if (it.date.isNow()) today = true
-                        else if (it.date.isBefore(now)) past = true
-                        else if (it.date.isAfter(now)) future = true
+                        when {
+                            it.date.isNow() -> today = true
+                            it.date.isBefore(now) -> past = true
+                            it.date.isAfter(now) -> future = true
+                            it.date.isDateNone() -> future = true
+                        }
                     }
                 }
 

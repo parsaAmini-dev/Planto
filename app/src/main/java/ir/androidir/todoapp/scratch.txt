@@ -2,4 +2,5 @@ What To Do :
 task states(like done,doing) [done]
 task time line(past,present,future)  [done]
 make all layouts coordinator [cancel]
+clean up repositories
 

@@ -1,12 +1,12 @@
-package ir.androidir.todoapp.ui.adapter.builder
+package ir.androidir.todoapp.ui.adapter.adapterBuilder
 
 import androidx.lifecycle.Lifecycle
 import androidx.paging.PagingData
 import androidx.paging.filter
-import androidx.paging.map
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.adapter.TaskAdapter
+import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.simpleDate.isDateRight
 import kotlinx.coroutines.CoroutineScope

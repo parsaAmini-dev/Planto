@@ -11,13 +11,11 @@ import ir.androidir.todoapp.databinding.setShrinkExpand
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.adapter.TaskAdapter
-import ir.androidir.todoapp.ui.adapter.builder.TaskAdapterBuilder
+import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.launchOnIO
-import ir.androidir.todoapp.utils.ext.launchOnMain
-import ir.androidir.todoapp.utils.ext.toTaskLayouts
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow

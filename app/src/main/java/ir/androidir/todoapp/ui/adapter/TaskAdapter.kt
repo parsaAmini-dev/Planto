@@ -15,6 +15,9 @@ import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.utils.callback.TaskCallback
 import ir.androidir.todoapp.utils.ext.views.getString
 import ir.androidir.todoapp.utils.ext.views.isGone
+import ir.androidir.todoapp.utils.ext.views.setTextColorCompat
+import ir.androidir.todoapp.utils.simpleDate.isBefore
+import ir.androidir.todoapp.utils.simpleDate.now
 import ir.androidir.todoapp.utils.simpleDate.toDateString
 
 class TaskAdapter(
@@ -34,7 +37,13 @@ class TaskAdapter(
             binding.alarm.visibility = if (item.alarm) View.VISIBLE else View.GONE
 
             binding.txtDueDate.text = item.date.toDateString()
-            binding.txtDueDate.isGone(item.date.isNow())
+            binding.txtDueDate.isGone(item.date.isNow() || item.date.isDateNone())
+
+            // If task time is over(Task is in the past)
+            if (item.date.isBefore(now)) {
+                binding.txtDueDate.setTextColorCompat(R.color.high_attention)
+                binding.alarm.isGone(true)
+            }
 
             setEvents(item,position)
         }

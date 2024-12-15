@@ -5,6 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import ir.androidir.todoapp.data.local.database.converter.PairConverter
 import ir.androidir.todoapp.data.local.database.converter.SimpleDateConverter
 import ir.androidir.todoapp.data.local.database.converter.TaskIdsConverter
 import ir.androidir.todoapp.data.local.database.dao.CategoryDao
@@ -17,7 +18,7 @@ import ir.androidir.todoapp.utils.NullDataBaseException
 import ir.androidir.todoapp.utils.constatns.DATABASE_NAME
 
 @Database(
-    version = 7,
+    version = 9,
     exportSchema = false,
     entities = [
         NoteModel::class,
@@ -25,7 +26,7 @@ import ir.androidir.todoapp.utils.constatns.DATABASE_NAME
         CategoryModel::class
     ]
 )
-@TypeConverters(TaskIdsConverter::class,SimpleDateConverter::class)
+@TypeConverters(TaskIdsConverter::class,SimpleDateConverter::class,PairConverter::class)
 abstract class AppDataBase : RoomDatabase() {
 
     abstract val noteDao: NoteDao

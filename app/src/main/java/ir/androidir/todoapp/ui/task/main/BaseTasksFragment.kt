@@ -1,7 +1,6 @@
 package ir.androidir.todoapp.ui.task.main
 
 import android.os.Bundle
-import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -27,15 +26,11 @@ import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
-import ir.androidir.todoapp.utils.startTimer
 import ir.androidir.todoapp.utils.taskHeadersList
-import kotlinx.coroutines.delay
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
-import org.koin.androidx.viewmodel.ext.android.viewModel
-import java.util.Timer
 
-/**This class is the base of all classes that shows a list of tasks.**/
+/**This class is the base of all classes THAT shows a LIST of tasks.**/
 abstract class BaseTasksFragment : Fragment(), TaskEvent {
     /**Note: binding in this class is only for task recycler views**/
     private lateinit var recyclersBinding: TaskRecyclersBinding
@@ -94,7 +89,6 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
                 }
             }
         }
-
     }
 
     private fun calculateRecyclersSize(taskLayouts: Map<TaskLayouts, Boolean>): Pair<MutableList<TaskLayouts>, Int> {
@@ -122,9 +116,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
         }
     }
 
-    override fun onClicked(item: UiTask) {
-        clickOnTaskEvent(item)
-    }
+    override fun onClicked(item: UiTask) = clickOnTaskEvent(item)
 
     override fun onDelete(id: Int?) = dialogService.showDeleteDialog(requireContext()) {
         lifecycleScope.launchOnIO {
@@ -152,6 +144,9 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
     open fun deleteEvent(id: Int?) {}
     open fun initTaskRadio(radio: IncludeTaskRadioBinding, radioManager: TaskRadioManager) {
         radio.setUpRadio(radioManager)
+
+        // Set radioState based on view model to prevent conflicts
+        radioManager.onItemChanged(viewModel.radioState)
 
         radioManager.onItemChangeListener.observe(requireActivity()) {
             // recyclerItems will be updated

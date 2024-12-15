@@ -114,9 +114,9 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="1/1/1"
-            android:textColor="@color/md_theme_tertiaryFixedDim_highContrast"
             android:textSize="12sp"
             android:textStyle="bold"
+            android:textColor="@color/md_theme_inverseSurface"
             app:layout_constraintBottom_toBottomOf="@+id/imgNote"
             app:layout_constraintStart_toEndOf="@+id/dividerNote"
             app:layout_constraintTop_toTopOf="@+id/imgNote" />

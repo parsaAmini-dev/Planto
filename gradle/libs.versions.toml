@@ -1,6 +1,7 @@
 [versions]
 agp = "8.5.2"
 androidxLifecycleRuntimeKtx = "2.8.7"
+datastorePreferences = "1.1.1"
 koinAndroid = "3.4.3"
 kotlin = "1.9.23"
 coreKtx = "1.15.0"
@@ -19,9 +20,12 @@ navigationUiKtx = "2.8.4"
 pagingRuntimeKtx = "3.3.4"
 recyclerviewAnimators = "4.0.2"
 room = "2.6.1"
+cardviewV7 = "28.0.0"
+workRuntimeKtxVersion = "2.10.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
 androidx-lifecycle-extensions = { module = "androidx.lifecycle:lifecycle-extensions", version.ref = "lifecycleExtensions" }
 androidx-lifecycle-viewmodel-ktx = { module = "androidx.lifecycle:lifecycle-viewmodel-ktx", version.ref = "lifecycleViewmodelKtxVersion" }
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "androidxLifecycleRuntimeKtx" }
@@ -39,6 +43,7 @@ androidx-activity = { group = "androidx.activity", name = "activity", version.re
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 navigation-fragment-ktx = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "navigationFragmentKtxVersion" }
 room = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtxVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

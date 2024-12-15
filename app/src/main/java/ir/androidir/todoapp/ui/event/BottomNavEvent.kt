@@ -1,6 +1,7 @@
-package ir.androidir.todoapp.domain.event
+package ir.androidir.todoapp.ui.event
 
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.navigation.NavController
 import ir.androidir.todoapp.R
@@ -8,6 +9,8 @@ import ir.androidir.todoapp.domain.enums.BottomNavFragment
 
 object BottomNavEvent {
     private val _fragment = MutableLiveData(BottomNavFragment.Tasks)
+    private val _navigationEnabled = MutableLiveData(true)
+    val navigationEnabled :LiveData<Boolean> get() = _navigationEnabled
 
     fun newFragmentLoaded(fragment: BottomNavFragment) = _fragment.postValue(fragment)
 
@@ -21,11 +24,13 @@ object BottomNavEvent {
                 controller.apply {
                     when (it ?: BottomNavFragment.Tasks) {
                         BottomNavFragment.Tasks -> this.navigate(R.id.tasksFragment)
-                        BottomNavFragment.Calender -> this.navigate(R.id.calenderFragment)
+                        BottomNavFragment.Calendar -> this.navigate(R.id.calenderFragment)
                         BottomNavFragment.Profile -> this.navigate(R.id.profileFragment)
                     }
                 }
             }
         }
     }
+
+    fun navigationEnabled(value: Boolean) = _navigationEnabled.postValue(value)
 }

@@ -30,7 +30,9 @@ data class TaskModel(
     var categoryId: Int? = null,
     var categoryName: String? = null,
     var date: SimpleDate = now,
-    var alarm: Long? = null,
+    var alarm: Pair<Int, Int> = Pair(-1, -1),
     var noteId: Int? = null,
     var isMarked: Boolean = false
-)
+) {
+    fun isAlarmNull() = alarm.first.or(alarm.second) < 0
+}

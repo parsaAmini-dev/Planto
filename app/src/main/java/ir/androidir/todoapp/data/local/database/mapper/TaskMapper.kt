@@ -12,7 +12,7 @@ object TaskMapper {
             this.categoryName,
             this.categoryId,
             this.date,
-            this.alarm != null,
+            this.alarm.first.or(alarm.second) > 0,
             this.noteId != null,
             this.isMarked
         )

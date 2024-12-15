@@ -8,10 +8,9 @@ import androidx.navigation.fragment.findNavController
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentTasksBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
-import ir.androidir.todoapp.domain.enums.BottomNavFragment
 import ir.androidir.todoapp.domain.enums.BottomNavFragment.Tasks
 import ir.androidir.todoapp.domain.enums.RadioState
-import ir.androidir.todoapp.domain.event.BottomNavEvent
+import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
@@ -27,6 +26,8 @@ class TasksFragment : BaseTasksFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): Pair<View, TaskRecyclersBinding> {
+        BottomNavEvent.navigationEnabled(true)     //BottomNav should be visible in this fragment
+
         binding = FragmentTasksBinding.inflate(layoutInflater)
         return Pair(binding.root, binding.include)
     }

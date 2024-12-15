@@ -86,7 +86,7 @@
         tools:layout="@layout/fragment_filter_category" />
     <fragment
         android:id="@+id/calenderFragment"
-        android:name="ir.androidir.todoapp.ui.calender.CalenderFragment"
+        android:name="ir.androidir.todoapp.ui.calender.CalendarFragment"
         android:label="fragment_calender"
         tools:layout="@layout/fragment_calender" />
     <fragment

@@ -1,6 +1,10 @@
 package ir.androidir.todoapp
 
 import android.app.Application
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.os.Build
 import ir.androidir.todoapp.data.local.database.AppDataBase
 import ir.androidir.todoapp.data.local.localDatasource.CategoryLocalDataSource
 import ir.androidir.todoapp.data.local.localDatasource.ICategoryLocalDataSource
@@ -19,7 +23,11 @@ import ir.androidir.todoapp.di.databaseservice.IDatabaseService
 import ir.androidir.todoapp.di.dialogService.DialogServiceImpl
 import ir.androidir.todoapp.di.dialogService.IDialogService
 import ir.androidir.todoapp.di.paging.PagingProvider
-import ir.androidir.todoapp.ui.adapter.builder.TaskAdapterBuilder
+import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
+import ir.androidir.todoapp.domain.intent.IntentManager
+import ir.androidir.todoapp.domain.intent.IntentManagerImpl
+import ir.androidir.todoapp.domain.notification.ISendNotification
+import ir.androidir.todoapp.domain.notification.SendNotificationImpl
 import ir.androidir.todoapp.ui.alarm.IShowTimePickerDialog
 import ir.androidir.todoapp.ui.alarm.ShowTimePickerDialogImpl
 import ir.androidir.todoapp.ui.category.CategoryViewModel
@@ -27,6 +35,14 @@ import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.note.NoteViewModel
 import ir.androidir.todoapp.ui.suggestion.SuggestionsViewModel
 import ir.androidir.todoapp.ui.task.TaskViewModel
+import ir.androidir.todoapp.utils.constatns.ALARM_CHANEL
+import ir.androidir.todoapp.utils.constatns.NOTIFICATION_CHANEL_ID
+import ir.androidir.todoapp.domain.worker.service.IWorkerService
+import ir.androidir.todoapp.domain.worker.service.WorkerServiceImpl
+import ir.androidir.todoapp.permission.service.IPermissionService
+import ir.androidir.todoapp.permission.service.PermissionServiceImpl
+import ir.androidir.todoapp.ui.message.ISnackBarService
+import ir.androidir.todoapp.ui.message.SnackBarServiceImpl
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.context.startKoin
@@ -35,6 +51,9 @@ import org.koin.dsl.module
 class Application : Application() {
     override fun onCreate() {
         super.onCreate()
+
+        setupNotificationManager()
+
 
         val myModules = module {
             single { AppDataBase.getDataBase(this@Application) }
@@ -50,16 +69,33 @@ class Application : Application() {
             single { PagingProvider }
             single<IShowTimePickerDialog> { ShowTimePickerDialogImpl() }
             single<IDialogService> { DialogServiceImpl(get(), get()) }
-            viewModel { TaskViewModel(get(),get()) }
+            single<ISendNotification> { SendNotificationImpl(applicationContext) }
+            single<IntentManager> { IntentManagerImpl() }
+            single<IWorkerService> { WorkerServiceImpl(applicationContext,get(),get()) }
+            single<IPermissionService> { PermissionServiceImpl() }
+            single<ISnackBarService> { SnackBarServiceImpl() }
+            viewModel { TaskViewModel(get(),get(),get()) }
             viewModel { CategoryViewModel(get(),get()) }
             viewModel { NoteViewModel(get()) }
             viewModel { SuggestionsViewModel() }
         }
+
 
         startKoin {
             androidContext(this@Application)
             modules(myModules)
         }
 
+    }
+
+    private fun setupNotificationManager() {
+        val channelId = NOTIFICATION_CHANEL_ID
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val importance = NotificationManager.IMPORTANCE_HIGH
+            val channel = NotificationChannel(channelId, ALARM_CHANEL, importance)
+            val notificationManager =
+                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            notificationManager.createNotificationChannel(channel)
+        }
     }
 }

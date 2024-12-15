@@ -22,3 +22,5 @@ fun startTimer(time:Long,block: () -> Unit) =
 
 fun availableTxt(value: Boolean,context: Context) =
     if (value) context.getString(R.string.available) else context.getString(R.string.none)
+
+fun random(range: IntRange = 0..Int.MAX_VALUE) = range.random()

@@ -1,13 +1,11 @@
 package ir.androidir.todoapp.ui.task
 
 import androidx.annotation.MainThread
-import androidx.datastore.preferences.protobuf.Internal.BooleanList
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
-import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toEntity
 import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.repository.ITaskRepository
@@ -18,12 +16,16 @@ import ir.androidir.todoapp.domain.enums.RadioState.All
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
+import ir.androidir.todoapp.domain.worker.service.IWorkerService
+import ir.androidir.todoapp.utils.constatns.ALARM_WORK
+import ir.androidir.todoapp.utils.constatns.ALARM_WORKER
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import kotlinx.coroutines.flow.Flow
 
 class TaskViewModel(
     private val taskRepository: ITaskRepository,
-    private val pagingProvider: PagingProvider
+    private val pagingProvider: PagingProvider,
+    private val IWorkerService: IWorkerService
 ) : ViewModel() {
     val visibleRecyclers: LiveData<Map<TaskLayouts, Boolean>> get() = taskRepository.visibleRecyclers
     var radioState = All
@@ -73,10 +75,20 @@ class TaskViewModel(
     suspend fun setRecyclersVisibility() =
         taskRepository.setVisibleRecyclers(radioState = radioState)
 
+    /**Prevent loading data twice **/
     fun changeAdapterState(state: RadioState) {
-        radioState = state
-        triggerRefresh()
+        if (state != radioState) {
+            radioState = state
+            triggerRefresh()
+        }
     }
 
     suspend fun getTaskItem(id: Int) = taskRepository.getItem(id)
+
+    /**Start a worker for alarm **/
+    fun setTaskAlarm(task: TaskModel, delay: Long) {
+        val worker = IWorkerService.buildAlarmWorkRequest(delay)
+        IWorkerService.injectAlarmWorkerData(task.toUi())
+        IWorkerService.startOneTimeWorker(worker, ALARM_WORK)
+    }
 }

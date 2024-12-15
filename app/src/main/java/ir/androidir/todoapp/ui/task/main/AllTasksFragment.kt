@@ -5,13 +5,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
-import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentAllTasksBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
+import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
-import ir.androidir.todoapp.ui.task.details.TaskFragmentDirections
 import ir.androidir.todoapp.utils.ext.views.setHomeButton
 
 class AllTasksFragment : BaseTasksFragment() {
@@ -24,6 +23,8 @@ class AllTasksFragment : BaseTasksFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): Pair<View, TaskRecyclersBinding> {
+        BottomNavEvent.navigationEnabled(false)     //BottomNav shouldn't be visible in this fragment
+
         binding = FragmentAllTasksBinding.inflate(layoutInflater)
         return Pair(binding.root, binding.recyclersInclude)
     }

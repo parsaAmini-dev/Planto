@@ -2,9 +2,6 @@ package ir.androidir.todoapp.data.local.localDatasource
 
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.di.databaseservice.IDatabaseService
-import ir.androidir.todoapp.utils.ext.debugLog
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 
 class TaskLocalDataSource(databaseService: IDatabaseService) : ITaskLocalDataSource {
     private val dao = databaseService.provideTaskDao()

@@ -71,5 +71,8 @@ dependencies {
     implementation(libs.androidx.paging.runtime.ktx)
 
     //DataStore =>
-    implementation("androidx.datastore:datastore-preferences:1.1.1")
+    implementation(libs.androidx.datastore.preferences)
+
+    //WorkManager =>
+    implementation( libs.work.runtime.ktx)
 }
