@@ -57,7 +57,11 @@
         android:id="@+id/categoryFragment"
         android:name="ir.androidir.todoapp.ui.category.CategoryFragment"
         android:label="CategoryFragment"
-        tools:layout="@layout/fragment_category" />
+        tools:layout="@layout/fragment_category">
+        <action
+            android:id="@+id/action_categoryFragment_to_addCategoryFragment"
+            app:destination="@id/addCategoryFragment" />
+    </fragment>
     <fragment
         android:id="@+id/suggestionFragment"
         android:name="ir.androidir.todoapp.ui.suggestion.SuggestionFragment"
@@ -88,10 +92,15 @@
         android:id="@+id/calenderFragment"
         android:name="ir.androidir.todoapp.ui.calender.CalendarFragment"
         android:label="fragment_calender"
-        tools:layout="@layout/fragment_calender" />
+        tools:layout="@layout/fragment_calendar" />
     <fragment
         android:id="@+id/profileFragment"
         android:name="ir.androidir.todoapp.ui.profile.ProfileFragment"
         android:label="fragment_profile"
-        tools:layout="@layout/fragment_profile" />
+        tools:layout="@layout/fragment_category" />
+    <dialog
+        android:id="@+id/addCategoryFragment"
+        android:name="ir.androidir.todoapp.ui.category.AddCategoryFragment"
+        android:label="AddCategoryFragment"
+        tools:layout="@layout/fragment_add_category" />
 </navigation>

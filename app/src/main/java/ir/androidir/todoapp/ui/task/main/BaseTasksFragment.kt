@@ -8,7 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import ir.androidir.todoapp.R
-import ir.androidir.todoapp.databinding.IncludeCategoryBinding
+import ir.androidir.todoapp.databinding.IncludeFilterBinding
 import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
 import ir.androidir.todoapp.databinding.setUpRadio
@@ -22,7 +22,7 @@ import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
-import ir.androidir.todoapp.utils.ext.debugLog
+import ir.androidir.todoapp.utils.ext.getIf
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
@@ -155,15 +155,16 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
     }
 
     open fun setUpCategoryFilter(
-        categoryInclude: IncludeCategoryBinding,
+        filterInclude: IncludeFilterBinding,
         radio: IncludeTaskRadioBinding,
         pickCategoryEvent: FilterCategoryEvent
     ) {
-        categoryInclude.root.setOnClickListener {
+        filterInclude.root.setOnClickListener {
             findNavController().navigate(R.id.filterCategoryBottomSheet)
         }
 
         pickCategoryEvent.pickCategoryClicked.observe(viewLifecycleOwner) {
+            filterInclude.txt.text = it?.name ?: getString(R.string.all_tasks)
             viewModel.categoryFilter = it
             viewModel.triggerRefresh()
             setReviewBoxesCount(radio)

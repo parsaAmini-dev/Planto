@@ -38,7 +38,7 @@ class TasksFragment : BaseTasksFragment() {
 
         initTaskRadio(binding.layoutTop.taskRadioInclude, radioManager)
         setUpCategoryFilter(
-            binding.layoutTop.categoryInclude,
+            binding.layoutTop.filterInclude,
             binding.layoutTop.taskRadioInclude,
             pickCategoryEvent
         )
@@ -52,6 +52,10 @@ class TasksFragment : BaseTasksFragment() {
             viewModel.radioState = RadioState.All
             viewModel.categoryFilter = null
             findNavController().navigate(R.id.action_tasksFragment_to_allTasksFragment)
+        }
+
+        binding.layoutTop.categoryInclude.root.setOnClickListener {
+            findNavController().navigate(R.id.action_mainFragment_to_categoryFragment)
         }
     }
 

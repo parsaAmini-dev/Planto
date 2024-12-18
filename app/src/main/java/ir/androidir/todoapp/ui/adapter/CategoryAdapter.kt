@@ -20,7 +20,6 @@ class CategoryAdapter(
 
         fun bindData(item: UiCategory) {
             binding.txtCategory.text = item.name
-            binding.imgCategory.setImage(item.picId)
             binding.imgCategory.setColorCompat(item.picColor)
             binding.itemCount.text = item.tasksCount.toString()
 

@@ -11,10 +11,7 @@
         android:text="nigga profile" />
 
 
-    <CalendarView
+    <ir.androidir.todoapp.PersianCalendarView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:firstDayOfWeek="3"
-        android:maxDate="8/30/1403"
-        android:minDate="8/1/1403" />
+        android:layout_height="match_parent" />
 </FrameLayout>

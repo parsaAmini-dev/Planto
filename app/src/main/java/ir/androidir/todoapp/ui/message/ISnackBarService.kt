@@ -10,6 +10,6 @@ interface ISnackBarService {
         length: Int = Snackbar.LENGTH_LONG,
         btn: Boolean = false,
         btnTxt: String = "",
-        btnAction: () -> Unit
+        btnAction: () -> Unit = {}
     )
 }

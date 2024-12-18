@@ -48,7 +48,7 @@ class MainActivity : AppCompatActivity() {
             when (it.itemId) {
                 R.id.home -> bottomNavEvent.newFragmentLoaded(Tasks)
                 R.id.calender -> bottomNavEvent.newFragmentLoaded(Calendar)
-                R.id.profile -> bottomNavEvent.newFragmentLoaded(Profile)
+
             }
             true
         }

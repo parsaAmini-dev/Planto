@@ -21,7 +21,7 @@
 
         <EditText
             android:id="@+id/edtTitle"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="8dp"
@@ -29,7 +29,7 @@
             android:background="@null"
             android:hint="@string/task_hint"
             android:importantForAutofill="no"
-            android:inputType="text"
+            android:inputType="textMultiLine"
             android:paddingTop="8dp"
             android:paddingBottom="8dp"
             android:textColor="@color/md_theme_onSurface"

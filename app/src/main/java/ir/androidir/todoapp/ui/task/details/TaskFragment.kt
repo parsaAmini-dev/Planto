@@ -178,6 +178,7 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
     override fun onPickCategory(category: UiCategory) {
         taskItem.categoryName = category.name
         taskItem.categoryId = category.id
+        ui.setCategoryUi()
     }
 
     override fun onStop() {

@@ -1,8 +1,12 @@
 package ir.androidir.todoapp.ui.category
 
+import androidx.annotation.MainThread
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
+import ir.androidir.todoapp.data.local.database.model.CategoryModel
 import ir.androidir.todoapp.data.repository.ICategoryRepository
 import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.di.paging.categoryPager
@@ -10,8 +14,29 @@ import ir.androidir.todoapp.domain.model.UiCategory
 import kotlinx.coroutines.flow.Flow
 
 class CategoryViewModel(
-    pagingProvider: PagingProvider, categoryRepository: ICategoryRepository
+    private val pagingProvider: PagingProvider, private val categoryRepository: ICategoryRepository
 ) : ViewModel() {
+
+    private val _refreshTrigger = MutableLiveData(false)
+    private val _adapterRefresh = MutableLiveData(false)
+    val adapterRefresh: LiveData<Boolean> get() = _adapterRefresh
+
     var recyclerItems: Flow<PagingData<UiCategory>> =
         categoryPager(viewModelScope, categoryRepository, pagingProvider)
+
+    /**observing a liveData is only possible on main thread**/
+    @MainThread
+    fun observeTriggerRefresh() = _refreshTrigger.observeForever { shouldRefresh ->
+        if (shouldRefresh) {
+            // Update paging items in order to show new items
+            _adapterRefresh.postValue(true)
+            recyclerItems =
+                categoryPager(viewModelScope, categoryRepository, pagingProvider)
+            _refreshTrigger.value = false // Reset trigger
+        }
+    }
+
+    suspend fun addCategory(category: CategoryModel) = categoryRepository.add(category)
+
+    fun triggerRefresh() = _refreshTrigger.postValue(true)
 }

@@ -16,7 +16,7 @@
 
     <include
         android:id="@+id/includeCategory"
-        layout="@layout/include_category"
+        layout="@layout/include_filter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"

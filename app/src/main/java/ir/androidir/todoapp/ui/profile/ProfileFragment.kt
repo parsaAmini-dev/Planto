@@ -18,7 +18,7 @@ class ProfileFragment : Fragment() {
         BottomNavEvent.navigationEnabled(true)     //BottomNav should be visible in this fragment
 
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_profile, container, false)
+        return inflater.inflate(R.layout.fragment_category, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

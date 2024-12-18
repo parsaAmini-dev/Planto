@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.Flow
 class TaskViewModel(
     private val taskRepository: ITaskRepository,
     private val pagingProvider: PagingProvider,
-    private val IWorkerService: IWorkerService
+    private val workerService: IWorkerService
 ) : ViewModel() {
     val visibleRecyclers: LiveData<Map<TaskLayouts, Boolean>> get() = taskRepository.visibleRecyclers
     var radioState = All
@@ -47,7 +47,7 @@ class TaskViewModel(
     @MainThread
     fun observeTriggerRefresh() = _refreshTrigger.observeForever { shouldRefresh ->
         if (shouldRefresh) {
-            // update paging items so new items be showed
+            // Update paging items in order to show new items
             viewModelScope.launchOnIO { setRecyclerVisibilities() }
             recyclerItems =
                 taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
@@ -87,8 +87,8 @@ class TaskViewModel(
 
     /**Start a worker for alarm **/
     fun setTaskAlarm(task: TaskModel, delay: Long) {
-        val worker = IWorkerService.buildAlarmWorkRequest(delay)
-        IWorkerService.injectAlarmWorkerData(task.toUi())
-        IWorkerService.startOneTimeWorker(worker, ALARM_WORK)
+        val worker = workerService.buildAlarmWorkRequest(delay)
+        workerService.injectAlarmWorkerData(task.toUi())
+        workerService.startOneTimeWorker(worker, ALARM_WORK)
     }
 }

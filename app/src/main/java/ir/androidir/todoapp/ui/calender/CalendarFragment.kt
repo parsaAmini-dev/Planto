@@ -18,7 +18,7 @@ class CalendarFragment : Fragment() {
     ): View? {
         BottomNavEvent.navigationEnabled(true)     //BottomNav should be visible in this fragment
 
-        return inflater.inflate(R.layout.fragment_calender, container, false)
+        return inflater.inflate(R.layout.fragment_calendar, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

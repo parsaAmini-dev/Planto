@@ -64,7 +64,6 @@ class TaskFragmentUi(
     internal fun setToolbar() =
         binding.toolBarTask.apply {
             setHomeButton { homeButtonAction() }
-            title = _taskItem.title.ifBlank { _context.getString(R.string.newTask) }
             binding.deleteThisTask.isGone(newItem)      // If item is not in database it can't be deleted
         }
 }

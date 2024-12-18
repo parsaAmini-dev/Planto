@@ -10,7 +10,7 @@
     <com.google.android.material.imageview.ShapeableImageView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:srcCompat="@drawable/ic_notification"
+        app:srcCompat="@drawable/ic_category"
         android:layout_margin="8dp"/>
 
 </com.google.android.material.card.MaterialCardView>

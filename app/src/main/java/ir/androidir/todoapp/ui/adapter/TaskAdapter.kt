@@ -35,12 +35,11 @@ class TaskAdapter(
             binding.isMarked(item.isMarked, item.isDone)
             binding.setCheckedState(item.isDone, item.isMarked)
             binding.alarm.visibility = if (item.alarm) View.VISIBLE else View.GONE
-
             binding.txtDueDate.text = item.date.toDateString()
             binding.txtDueDate.isGone(item.date.isNow() || item.date.isDateNone())
 
             // If task time is over(Task is in the past)
-            if (item.date.isBefore(now)) {
+            if (item.date.isBefore(now) && !item.isDone) {
                 binding.txtDueDate.setTextColorCompat(R.color.high_attention)
                 binding.alarm.isGone(true)
             }

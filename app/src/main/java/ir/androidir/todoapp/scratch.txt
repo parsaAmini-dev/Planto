@@ -3,4 +3,5 @@ task states(like done,doing) [done]
 task time line(past,present,future)  [done]
 make all layouts coordinator [cancel]
 clean up repositories
-
+calendar view
+do ui layout logic for all views

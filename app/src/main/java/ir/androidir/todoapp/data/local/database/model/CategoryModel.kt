@@ -14,7 +14,6 @@ data class CategoryModel(
     @PrimaryKey(autoGenerate = true)
     val id: Int? = null,
     val name: String = "",
-    val picId: Int = 0,
     val picColor: Int = 0,
     val tasksCount: Long = 0,
     val taskIds: List<Int>? = null

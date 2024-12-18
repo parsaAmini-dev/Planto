@@ -41,4 +41,6 @@
     <string name="please_enter_a_valid_time">Please enter a valid time</string>
     <string name="task_due_date_is_in_the_past">Task due date is in the past</string>
     <string name="task_date_is_unavailable">Task date is unavailable</string>
+    <string name="category_name">Category name...</string>
+    <string name="category_added">Category added!</string>
 </resources>

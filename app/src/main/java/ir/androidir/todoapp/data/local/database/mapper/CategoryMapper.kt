@@ -9,7 +9,6 @@ object CategoryMapper {
         UiCategory(
             this.id ?: -1,
             this.name,
-            this.picId,
             this.picColor,
             this.tasksCount
         )

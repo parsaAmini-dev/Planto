@@ -13,7 +13,10 @@ class SnackBarServiceImpl : ISnackBarService {
         btnAction: () -> Unit
     ) {
         val snack = Snackbar.make(view, txt, length)
-        if (btn) snack.setAction(btnTxt) { btnAction() }
+        if (btn) snack.setAction(btnTxt) {
+            btnAction()
+            snack.dismiss()
+        }
         snack.show()
     }
 
