@@ -1,12 +1,12 @@
 package ir.androidir.todoapp.ui.task
 
+import android.content.Context
 import androidx.annotation.MainThread
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
-import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.di.paging.PagingProvider
@@ -16,16 +16,16 @@ import ir.androidir.todoapp.domain.enums.RadioState.All
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.domain.worker.service.IWorkerService
-import ir.androidir.todoapp.utils.constatns.ALARM_WORK
-import ir.androidir.todoapp.utils.constatns.ALARM_WORKER
+import ir.androidir.todoapp.service.module.AlarmService
+import ir.androidir.todoapp.service.service.IServiceManager
+import ir.androidir.todoapp.utils.constatns.INPUT_NAME_TASK
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import kotlinx.coroutines.flow.Flow
 
 class TaskViewModel(
     private val taskRepository: ITaskRepository,
     private val pagingProvider: PagingProvider,
-    private val workerService: IWorkerService
+    private val serviceManager: IServiceManager
 ) : ViewModel() {
     val visibleRecyclers: LiveData<Map<TaskLayouts, Boolean>> get() = taskRepository.visibleRecyclers
     var radioState = All
@@ -85,10 +85,9 @@ class TaskViewModel(
 
     suspend fun getTaskItem(id: Int) = taskRepository.getItem(id)
 
-    /**Start a worker for alarm **/
-    fun setTaskAlarm(task: TaskModel, delay: Long) {
-        val worker = workerService.buildAlarmWorkRequest(delay)
-        workerService.injectAlarmWorkerData(task.toUi())
-        workerService.startOneTimeWorker(worker, ALARM_WORK)
-    }
+    /**Start a service for alarm **/
+    fun setTaskAlarm(delay: Long, context: Context, taskItem: TaskModel) =
+        serviceManager.startService(AlarmService::class.java, delay, context) {
+            this.putExtra(INPUT_NAME_TASK, taskItem)
+        }
 }

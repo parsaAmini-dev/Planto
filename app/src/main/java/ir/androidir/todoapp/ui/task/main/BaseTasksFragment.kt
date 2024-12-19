@@ -11,18 +11,17 @@ import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.IncludeFilterBinding
 import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
-import ir.androidir.todoapp.databinding.setUpRadio
-import ir.androidir.todoapp.databinding.setUpReviewBoxes
 import ir.androidir.todoapp.di.dialogService.IDialogService
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.adapter.layoutsAdadpter.TasksLayoutAdapter
 import ir.androidir.todoapp.ui.component.TaskRadioManager
+import ir.androidir.todoapp.ui.databinding.setUpRadio
+import ir.androidir.todoapp.ui.databinding.setUpReviewBoxes
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
-import ir.androidir.todoapp.utils.ext.getIf
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
@@ -65,11 +64,11 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
         lifecycleScope.launchOnIO {
             viewModel.setRecyclersVisibility()
             launchOnMain {
-                viewModel.visibleRecyclers.observe(viewLifecycleOwner) {
+                viewModel.visibleRecyclers.observe(requireActivity()) {
                     val (availableLayouts, size) = calculateRecyclersSize(it)
 
                     val adapter = TasksLayoutAdapter(
-                        taskHeadersList(requireContext(), availableLayouts),
+                        taskHeadersList(recyclersBinding.root.context, availableLayouts),    // view context is safer to user in some cases
                         viewModel,
                         lifecycleScope,
                         lifecycle,
@@ -87,8 +86,8 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
                     viewModel.needsToRefresh = false
                     viewModel.changeAdapterState(RadioState.All)
                 }
+                }
             }
-        }
     }
 
     private fun calculateRecyclersSize(taskLayouts: Map<TaskLayouts, Boolean>): Pair<MutableList<TaskLayouts>, Int> {

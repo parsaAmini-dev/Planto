@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.databinding
+package ir.androidir.todoapp.ui.databinding
 
 import android.content.Context
 import androidx.core.view.isGone
@@ -7,6 +7,8 @@ import androidx.recyclerview.widget.RecyclerView
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.data.local.sharedPreferences.getTaskLayouts
 import ir.androidir.todoapp.data.local.sharedPreferences.putTasksLayouts
+import ir.androidir.todoapp.databinding.AdapterTaskLayoutBinding
+import ir.androidir.todoapp.databinding.TaskHeaderBinding
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.enums.TaskTime

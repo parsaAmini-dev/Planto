@@ -6,8 +6,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.paging.PagingData
 import androidx.recyclerview.widget.RecyclerView
 import ir.androidir.todoapp.databinding.AdapterTaskLayoutBinding
-import ir.androidir.todoapp.databinding.setRecyclerVisibility
-import ir.androidir.todoapp.databinding.setShrinkExpand
+import ir.androidir.todoapp.ui.databinding.setRecyclerVisibility
+import ir.androidir.todoapp.ui.databinding.setShrinkExpand
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.adapter.TaskAdapter

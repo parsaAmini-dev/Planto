@@ -6,9 +6,6 @@ import ir.androidir.todoapp.di.databaseservice.IDatabaseService
 class TaskLocalDataSource(databaseService: IDatabaseService) : ITaskLocalDataSource {
     private val dao = databaseService.provideTaskDao()
 
-    override suspend fun getAllTasks(page: Int, pageSize: Int): List<TaskModel> =
-        dao.selectAllPaging(page, pageSize)
-
     override suspend fun markTask(id: Int, value: Boolean) = dao.markTask(id, value)
     override suspend fun checkTask(id: Int, value: Boolean) = dao.checkTask(id, value)
 

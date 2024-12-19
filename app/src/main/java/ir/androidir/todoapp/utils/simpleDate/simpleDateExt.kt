@@ -23,6 +23,17 @@ fun SimpleDate.toJalali() :SimpleDate {
     return SimpleDate(date[0], date[1], date[2], this.min, this.hour)
 }
 
+fun SimpleDate.toGeorgian(): SimpleDate {
+    val date = PersianDateConvertor.jalaliToGregorian(this.year, this.month, this.day)
+    return SimpleDate(
+        year = date[0],
+        month = date[1],
+        day = date[2],
+        min = this.min,
+        hour = this.hour
+    )
+}
+
 fun SimpleDate.isBefore(other: SimpleDate): Boolean {
     if (this.isDateNone()) return false
     if (this.year < other.year) return true

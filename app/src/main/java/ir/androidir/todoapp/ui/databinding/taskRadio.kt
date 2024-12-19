@@ -1,5 +1,6 @@
-package ir.androidir.todoapp.databinding
+package ir.androidir.todoapp.ui.databinding
 
+import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
 import ir.androidir.todoapp.domain.info.TaskInfo
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.domain.enums.RadioState

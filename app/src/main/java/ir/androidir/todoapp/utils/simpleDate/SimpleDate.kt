@@ -1,20 +1,23 @@
 package ir.androidir.todoapp.utils.simpleDate
 
+import android.os.Parcelable
 import ir.androidir.todoapp.utils.constatns.DAY_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.HOUR_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.MINUTE_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.MONTH_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.YEAR_TO_MILLISECONDS
+import kotlinx.parcelize.Parcelize
 import java.util.Calendar
 
 /**zero for all fields means "without date" **/
+@Parcelize
 data class SimpleDate(
     var day: Int = 0,
     var month: Int = 0,
     var year: Int = 0,
     var min: Int = 0,
     var hour: Int = 0
-) {
+) :Parcelable {
     fun isNow(): Boolean =
         this.year == now.year && this.month == now.month && this.day == now.day
 

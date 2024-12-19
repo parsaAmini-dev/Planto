@@ -11,8 +11,7 @@ import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.errorLog
 
 class TaskPagingSource(
-    private val taskRepository: ITaskRepository,
-    private val state: RadioState
+    private val taskRepository: ITaskRepository
 ) :
     PagingSource<Int, UiTask>() {
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, UiTask> {
@@ -20,12 +19,12 @@ class TaskPagingSource(
 
         return try {
             val entities =
-                taskRepository.getAllTasks(params.loadSize, page * params.loadSize, state)
+                taskRepository.getAll()
 
             LoadResult.Page(
-                data = entities.items,
+                data = entities,
                 prevKey = if (page > 0) page - 1 else null,
-                nextKey = if (entities.hasNextPage) page + 1 else null
+                nextKey = null
             )
         } catch (e: Exception) {
             errorLog(e.message ?: "")

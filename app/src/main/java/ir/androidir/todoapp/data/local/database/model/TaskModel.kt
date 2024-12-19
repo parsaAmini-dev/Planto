@@ -1,10 +1,12 @@
 package ir.androidir.todoapp.data.local.database.model
 
+import android.os.Parcelable
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 import ir.androidir.todoapp.utils.simpleDate.now
+import kotlinx.parcelize.Parcelize
 
 @Entity(
     foreignKeys = [
@@ -22,6 +24,7 @@ import ir.androidir.todoapp.utils.simpleDate.now
         )
     ]
 )
+@Parcelize
 data class TaskModel(
     @PrimaryKey(autoGenerate = true)
     val id: Int? = null,
@@ -33,6 +36,6 @@ data class TaskModel(
     var alarm: Pair<Int, Int> = Pair(-1, -1),
     var noteId: Int? = null,
     var isMarked: Boolean = false
-) {
+) :Parcelable {
     fun isAlarmNull() = alarm.first.or(alarm.second) < 0
 }

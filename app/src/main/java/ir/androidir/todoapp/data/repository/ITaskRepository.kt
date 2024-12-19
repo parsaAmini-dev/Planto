@@ -21,8 +21,6 @@ interface ITaskRepository : BaseRepository<UiTask, TaskModel> {
         )
     var filterCategory: UiCategory?
 
-    suspend fun getAllTasks(page: Int, pageSize: Int, state: RadioState): TaskResponse
-
     // mark or unmark task item
     suspend fun markTask(id: Int, value: Boolean)
 

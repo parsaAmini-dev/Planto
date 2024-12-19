@@ -1,7 +1,9 @@
-package ir.androidir.todoapp.databinding
+package ir.androidir.todoapp.ui.databinding
 
 import androidx.lifecycle.LiveData
 import androidx.transition.Visibility
+import ir.androidir.todoapp.databinding.AdapterTaskLayoutBinding
+import ir.androidir.todoapp.databinding.TaskRecyclersBinding
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.utils.ext.views.isEmpty
 import ir.androidir.todoapp.utils.ext.views.isGone

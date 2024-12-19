@@ -1,8 +1,9 @@
-package ir.androidir.todoapp.databinding
+package ir.androidir.todoapp.ui.databinding
 
 import android.annotation.SuppressLint
 import android.graphics.Paint
 import ir.androidir.todoapp.R
+import ir.androidir.todoapp.databinding.ItemTaskBinding
 import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.ext.views.setColorCompat
 import ir.androidir.todoapp.utils.ext.views.setTextColorCompat
@@ -26,7 +27,7 @@ fun ItemTaskBinding.setTime(date: SimpleDate) {
     this.txtDueDate.text = "$day/$month/$year"
 }
 
-fun ItemTaskBinding.isMarked(value: Boolean,checked:Boolean) = this.imgBookmark.setImageResource(
+fun ItemTaskBinding.isMarked(value: Boolean, checked:Boolean) = this.imgBookmark.setImageResource(
     if (value) {
         this.imgBookmark.setColorCompat(if (checked) checkedBookmarkColor else uncheckedMarkedColor)
         R.drawable.ic_checked_bookmark

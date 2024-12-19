@@ -14,11 +14,13 @@ import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.databinding.FragmentTaskBinding
 import ir.androidir.todoapp.di.dialogService.IDialogService
 import ir.androidir.todoapp.domain.enums.AlarmFailure
-import ir.androidir.todoapp.domain.enums.AlarmFailure.*
+import ir.androidir.todoapp.domain.enums.AlarmFailure.AlarmBeforeDueDate
+import ir.androidir.todoapp.domain.enums.AlarmFailure.DueDateUnavailable
+import ir.androidir.todoapp.domain.enums.AlarmFailure.TaskInPast
 import ir.androidir.todoapp.domain.model.UiCategory
-import ir.androidir.todoapp.permission.model.AppPermission
-import ir.androidir.todoapp.permission.model.getString
-import ir.androidir.todoapp.permission.service.IPermissionService
+import ir.androidir.todoapp.domain.permission.model.AppPermission
+import ir.androidir.todoapp.domain.permission.model.getString
+import ir.androidir.todoapp.domain.permission.service.IPermissionService
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.message.ISnackBarService
@@ -36,16 +38,16 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 @SuppressLint("SetTextI18n")
 open class TaskFragment : Fragment(), PickCategoryEvent {
     private lateinit var binding: FragmentTaskBinding
-    private val viewModel: TaskViewModel by viewModel()
+    private lateinit var ui: TaskFragmentUi
+    private var newItem = false
     private var taskItem = TaskModel()
         set(value) {
             if (value.id == 0) newItem = true   // id 0 represents new item
             ui.updateTaskItem(value)
             field = value
         }
-    private var newItem = false
+    private val viewModel: TaskViewModel by viewModel()
     private val dialogService: IDialogService by inject()
-    private lateinit var ui: TaskFragmentUi
     private val permissionService: IPermissionService by inject()
     private val snackBarService: ISnackBarService by inject()
 
@@ -138,13 +140,11 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
                 requireContext()
             ) {
                 val delay = DelayCounter.getDelay(taskItem, Pair(this.hour, this.min))
-
-                // Set an alarm and if given time is valid,if not show a snackBar
+                // Set an alarm if given time is valid,if not show a snackBar
                 if (delay >= 0) {
                     taskItem.alarm = Pair(this.hour, this.min)
                     ui.setAlarmUi()
-
-                    viewModel.setTaskAlarm(taskItem, delay)
+                    viewModel.setTaskAlarm(delay, requireActivity(), taskItem)
                 } else {
                     debugLog("$taskItem  " + taskItem.date.isUnavailable())
                     val failureReason: AlarmFailure = when {

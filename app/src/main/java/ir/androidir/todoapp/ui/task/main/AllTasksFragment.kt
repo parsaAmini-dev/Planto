@@ -46,7 +46,7 @@ class AllTasksFragment : BaseTasksFragment() {
     }
 
     override fun onDestroy() {
-        viewModel.needsToRefresh = true     // Parent fragment needs to be refreshed when back pressed
         super.onDestroy()
+        viewModel.needsToRefresh = true     // Parent fragment needs to be refreshed when back pressed
     }
 }

@@ -33,19 +33,6 @@ class TaskRepository(
     )
     override var filterCategory: UiCategory? = null
 
-    override suspend fun getAllTasks(
-        page: Int,
-        pageSize: Int,
-        state: RadioState
-    ): TaskResponse {
-        val offset = (page - 1) * pageSize
-        val items = dataSource.getAllTasks(page, offset)
-            .map { it.toUi() }.filterCategory(filterCategory)
-        val hasNextPage = (offset + items.size) < items.size
-
-        return TaskResponse(items.sortTasks(), hasNextPage)
-    }
-
     override suspend fun getTaskInfo(): TaskInfo {
         val dataList = getAll()
 

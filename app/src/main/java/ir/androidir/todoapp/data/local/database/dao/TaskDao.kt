@@ -11,9 +11,6 @@ interface TaskDao : BaseDao<TaskModel> {
     @Query("SELECT * FROM TaskModel")
     suspend fun selectAll(): List<TaskModel>
 
-    @Query("SELECT * FROM TaskModel ORDER BY id LIMIT :limit OFFSET :offset")
-    suspend fun selectAllPaging(limit: Int, offset: Int): List<TaskModel>
-
     @Query("SELECT * FROM TaskModel WHERE id = :id")
     suspend fun selectItem(id: Int?): TaskModel
 

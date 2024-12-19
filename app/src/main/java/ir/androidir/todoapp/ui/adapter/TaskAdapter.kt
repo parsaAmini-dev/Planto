@@ -7,9 +7,9 @@ import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.RecyclerView
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.ItemTaskBinding
-import ir.androidir.todoapp.databinding.isMarked
-import ir.androidir.todoapp.databinding.isNoteAvailable
-import ir.androidir.todoapp.databinding.setCheckedState
+import ir.androidir.todoapp.ui.databinding.isMarked
+import ir.androidir.todoapp.ui.databinding.isNoteAvailable
+import ir.androidir.todoapp.ui.databinding.setCheckedState
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.utils.callback.TaskCallback

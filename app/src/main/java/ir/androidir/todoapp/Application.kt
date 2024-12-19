@@ -23,26 +23,26 @@ import ir.androidir.todoapp.di.databaseservice.IDatabaseService
 import ir.androidir.todoapp.di.dialogService.DialogServiceImpl
 import ir.androidir.todoapp.di.dialogService.IDialogService
 import ir.androidir.todoapp.di.paging.PagingProvider
-import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
 import ir.androidir.todoapp.domain.intent.IntentManager
 import ir.androidir.todoapp.domain.intent.IntentManagerImpl
 import ir.androidir.todoapp.domain.notification.ISendNotification
 import ir.androidir.todoapp.domain.notification.SendNotificationImpl
+import ir.androidir.todoapp.domain.permission.service.IPermissionService
+import ir.androidir.todoapp.domain.permission.service.PermissionServiceImpl
+import ir.androidir.todoapp.service.service.IServiceManager
+import ir.androidir.todoapp.service.service.ServiceManagerImpl
+import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
 import ir.androidir.todoapp.ui.alarm.IShowTimePickerDialog
 import ir.androidir.todoapp.ui.alarm.ShowTimePickerDialogImpl
 import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.component.TaskRadioManager
+import ir.androidir.todoapp.ui.message.ISnackBarService
+import ir.androidir.todoapp.ui.message.SnackBarServiceImpl
 import ir.androidir.todoapp.ui.note.NoteViewModel
 import ir.androidir.todoapp.ui.suggestion.SuggestionsViewModel
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.constatns.ALARM_CHANEL
 import ir.androidir.todoapp.utils.constatns.NOTIFICATION_CHANEL_ID
-import ir.androidir.todoapp.domain.worker.service.IWorkerService
-import ir.androidir.todoapp.domain.worker.service.WorkerServiceImpl
-import ir.androidir.todoapp.permission.service.IPermissionService
-import ir.androidir.todoapp.permission.service.PermissionServiceImpl
-import ir.androidir.todoapp.ui.message.ISnackBarService
-import ir.androidir.todoapp.ui.message.SnackBarServiceImpl
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.context.startKoin
@@ -69,11 +69,11 @@ class Application : Application() {
             single { PagingProvider }
             single<IShowTimePickerDialog> { ShowTimePickerDialogImpl() }
             single<IDialogService> { DialogServiceImpl(get(), get()) }
-            single<ISendNotification> { SendNotificationImpl(applicationContext) }
+            single<ISendNotification> { SendNotificationImpl(this@Application) }
             single<IntentManager> { IntentManagerImpl() }
-            single<IWorkerService> { WorkerServiceImpl(applicationContext,get(),get()) }
             single<IPermissionService> { PermissionServiceImpl() }
             single<ISnackBarService> { SnackBarServiceImpl() }
+            single<IServiceManager> { ServiceManagerImpl() }
             viewModel { TaskViewModel(get(),get(),get()) }
             viewModel { CategoryViewModel(get(),get()) }
             viewModel { NoteViewModel(get()) }
