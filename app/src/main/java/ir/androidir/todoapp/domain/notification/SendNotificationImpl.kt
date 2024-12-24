@@ -15,8 +15,8 @@ class SendNotificationImpl(private val context: Context) : ISendNotification {
 
     override fun sendAlarmNotification(taskName: String, taskId: Int?, intent: PendingIntent?) {
         val notification = NotificationCompat.Builder(context, NOTIFICATION_CHANEL_ID)
-            .setContentText("test notif")
-            .setContentTitle("Notif test title")
+            .setContentTitle(context.getString(R.string.task_alarm))
+            .setContentText("It's time to \"$taskName\"")
             .setContentIntent(intent)
             .setSmallIcon(R.mipmap.ic_launcher)
             .build()

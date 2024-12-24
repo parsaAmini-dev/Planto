@@ -5,6 +5,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
+import ir.androidir.todoapp.background.alarm.IAlarmService
+import ir.androidir.todoapp.background.alarm.AlarmServiceImpl
 import ir.androidir.todoapp.data.local.database.AppDataBase
 import ir.androidir.todoapp.data.local.localDatasource.CategoryLocalDataSource
 import ir.androidir.todoapp.data.local.localDatasource.ICategoryLocalDataSource
@@ -20,8 +22,8 @@ import ir.androidir.todoapp.data.repository.NoteRepository
 import ir.androidir.todoapp.data.repository.TaskRepository
 import ir.androidir.todoapp.di.databaseservice.DatabaseServiceImpl
 import ir.androidir.todoapp.di.databaseservice.IDatabaseService
-import ir.androidir.todoapp.di.dialogService.DialogServiceImpl
-import ir.androidir.todoapp.di.dialogService.IDialogService
+import ir.androidir.todoapp.ui.dialog.DialogServiceImpl
+import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.domain.intent.IntentManager
 import ir.androidir.todoapp.domain.intent.IntentManagerImpl
@@ -29,8 +31,6 @@ import ir.androidir.todoapp.domain.notification.ISendNotification
 import ir.androidir.todoapp.domain.notification.SendNotificationImpl
 import ir.androidir.todoapp.domain.permission.service.IPermissionService
 import ir.androidir.todoapp.domain.permission.service.PermissionServiceImpl
-import ir.androidir.todoapp.service.service.IServiceManager
-import ir.androidir.todoapp.service.service.ServiceManagerImpl
 import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
 import ir.androidir.todoapp.ui.alarm.IShowTimePickerDialog
 import ir.androidir.todoapp.ui.alarm.ShowTimePickerDialogImpl
@@ -73,8 +73,8 @@ class Application : Application() {
             single<IntentManager> { IntentManagerImpl() }
             single<IPermissionService> { PermissionServiceImpl() }
             single<ISnackBarService> { SnackBarServiceImpl() }
-            single<IServiceManager> { ServiceManagerImpl() }
-            viewModel { TaskViewModel(get(),get(),get()) }
+            single<IAlarmService> { AlarmServiceImpl() }
+            viewModel { TaskViewModel(get(),get(),get(),get()) }
             viewModel { CategoryViewModel(get(),get()) }
             viewModel { NoteViewModel(get()) }
             viewModel { SuggestionsViewModel() }

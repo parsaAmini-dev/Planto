@@ -33,14 +33,17 @@
     <string name="home">Home</string>
     <string name="profile">Profile</string>
     <string name="calender">Calender</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="disband">Disband</string>
     <string name="failed_to_set_an_alarm">Failed to set an alarm</string>
     <string name="try_again">try again</string>
     <string name="please_enter_a_valid_time">Please enter a valid time</string>
     <string name="task_due_date_is_in_the_past">Task due date is in the past</string>
     <string name="task_date_is_unavailable">Task date is unavailable</string>
-    <string name="category_name">Category name...</string>
+    <string name="category_name">Category name…</string>
     <string name="category_added">Category added!</string>
+    <string name="task_alarm">It\'s time to do something!</string>
+    <string name="cancel">Cance</string>
+    <string name="not_now">Not now</string>
+    <string name="open_setting">Open setting</string>
+    <string name="chinese_phone_guide">For the alarm to work properly,you need to open setting and enable this application in the list there</string>
 </resources>

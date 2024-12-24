@@ -11,7 +11,7 @@ import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.IncludeFilterBinding
 import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
-import ir.androidir.todoapp.di.dialogService.IDialogService
+import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiTask

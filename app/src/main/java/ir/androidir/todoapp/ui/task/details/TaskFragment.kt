@@ -11,8 +11,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.data.local.database.model.TaskModel
+import ir.androidir.todoapp.data.local.sharedPreferences.getChineseManufacturerPermission
 import ir.androidir.todoapp.databinding.FragmentTaskBinding
-import ir.androidir.todoapp.di.dialogService.IDialogService
 import ir.androidir.todoapp.domain.enums.AlarmFailure
 import ir.androidir.todoapp.domain.enums.AlarmFailure.AlarmBeforeDueDate
 import ir.androidir.todoapp.domain.enums.AlarmFailure.DueDateUnavailable
@@ -21,6 +21,7 @@ import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.permission.model.AppPermission
 import ir.androidir.todoapp.domain.permission.model.getString
 import ir.androidir.todoapp.domain.permission.service.IPermissionService
+import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.message.ISnackBarService
@@ -28,8 +29,10 @@ import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.DelayCounter
 import ir.androidir.todoapp.utils.constatns.DAY_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.ext.debugLog
+import ir.androidir.todoapp.utils.ext.isNotNull
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
+import ir.androidir.todoapp.utils.isDeviceChinese
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 import ir.androidir.todoapp.utils.simpleDate.now
 import org.koin.android.ext.android.inject
@@ -111,6 +114,14 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
         dialogService.showPickCategoryDialog(requireContext(), this@TaskFragment)
 
     private fun checkNotificationPermission(): Boolean {
+        /**Grant background permission if device manufacturer is chinese **/
+        if (isDeviceChinese() && !getChineseManufacturerPermission(requireContext())) {
+            dialogService.showChineseManufacturerDialog(requireContext()) {
+                permissionService.grantChineseManufacturerPermission(requireContext())
+            }
+            return false
+        }
+
         if (permissionService.checkPermission(AppPermission.Notification, requireContext()))
             return true
         else

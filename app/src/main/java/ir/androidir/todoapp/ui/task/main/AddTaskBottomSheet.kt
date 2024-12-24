@@ -9,7 +9,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.databinding.FragmentAddTaskBinding
-import ir.androidir.todoapp.di.dialogService.IDialogService
+import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel

@@ -3,6 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
     <application
         android:name=".Application"
@@ -16,10 +18,14 @@
         android:theme="@style/AppTheme"
         tools:targetApi="31">
 
-        <service
-            android:name=".service.module.AlarmService"
+        <receiver
+            android:name=".background.broadcast.module.AlarmBroadcast"
             android:enabled="true"
-            android:exported="false"/>
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
 
         <activity
             android:name=".ui.runtime.MainActivity"

@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
+import ir.androidir.todoapp.background.alarm.IAlarmService
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.di.paging.PagingProvider
@@ -14,18 +15,17 @@ import ir.androidir.todoapp.di.paging.taskPager
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.RadioState.All
 import ir.androidir.todoapp.domain.enums.TaskLayouts
+import ir.androidir.todoapp.domain.intent.IntentManager
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.service.module.AlarmService
-import ir.androidir.todoapp.service.service.IServiceManager
-import ir.androidir.todoapp.utils.constatns.INPUT_NAME_TASK
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import kotlinx.coroutines.flow.Flow
 
 class TaskViewModel(
     private val taskRepository: ITaskRepository,
     private val pagingProvider: PagingProvider,
-    private val serviceManager: IServiceManager
+    private val alarmService: IAlarmService,
+    private val intentManager: IntentManager
 ) : ViewModel() {
     val visibleRecyclers: LiveData<Map<TaskLayouts, Boolean>> get() = taskRepository.visibleRecyclers
     var radioState = All
@@ -85,9 +85,9 @@ class TaskViewModel(
 
     suspend fun getTaskItem(id: Int) = taskRepository.getItem(id)
 
-    /**Start a service for alarm **/
+    /** Schedule an alarm **/
     fun setTaskAlarm(delay: Long, context: Context, taskItem: TaskModel) =
-        serviceManager.startService(AlarmService::class.java, delay, context) {
-            this.putExtra(INPUT_NAME_TASK, taskItem)
+        intentManager.alarmBroadcastPendingIntent(context, taskItem).let {
+            alarmService.scheduleAlarm(context, it, delay)
         }
 }

@@ -1,6 +1,9 @@
 package ir.androidir.todoapp.ui.runtime
 
 import android.app.NotificationManager
+import android.content.ComponentName
+import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import ir.androidir.todoapp.R
@@ -9,7 +12,9 @@ import ir.androidir.todoapp.domain.enums.BottomNavFragment.Calendar
 import ir.androidir.todoapp.domain.enums.BottomNavFragment.Tasks
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.utils.constatns.ALARM_ID
+import ir.androidir.todoapp.utils.ext.errorLog
 import ir.androidir.todoapp.utils.ext.views.isGone
+
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
