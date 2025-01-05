@@ -6,14 +6,14 @@ import ir.androidir.todoapp.domain.model.UiTask
 object TaskMapper {
     fun TaskModel.toUi(): UiTask =
         UiTask(
-            this.id,
+            this.id ?: -1,
             this.isDone,
             this.title,
             this.categoryName,
             this.categoryId,
             this.date,
             this.alarm.first.or(alarm.second) > 0,
-            this.noteId != null,
+            this.noteId > 0,
             this.isMarked
         )
 

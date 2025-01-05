@@ -9,11 +9,13 @@ import ir.androidir.todoapp.databinding.FragmentAllTasksBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.domain.model.UiTask
+import ir.androidir.todoapp.ui.base.BaseTasksFragment
+import ir.androidir.todoapp.ui.base.BaseViewBehaviour
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.utils.ext.views.setHomeButton
 
-class AllTasksFragment : BaseTasksFragment() {
+class AllTasksFragment : BaseViewBehaviour.BaseTasksFragment() {
     private lateinit var binding: FragmentAllTasksBinding
     private val radioManager = TaskRadioManager
     private val pickCategoryEvent = FilterCategoryEvent

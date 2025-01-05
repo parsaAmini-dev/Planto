@@ -11,8 +11,8 @@ class TaskLocalDataSource(databaseService: IDatabaseService) : ITaskLocalDataSou
 
     override suspend fun getAll(): List<TaskModel> = dao.selectAll()
 
-    override suspend fun getItem(id: Int?): TaskModel = dao.selectItem(id)
+    override suspend fun getItem(id: Int): TaskModel = dao.selectItem(id)
     override suspend fun add(model: TaskModel) = dao.insert(model)
     override suspend fun update(model: TaskModel) = dao.update(model)
-    override suspend fun delete(id: Int?) = dao.delete(id)
+    override suspend fun delete(id: Int) = dao.delete(id)
 }

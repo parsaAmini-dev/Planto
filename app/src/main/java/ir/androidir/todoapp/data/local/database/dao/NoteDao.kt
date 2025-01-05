@@ -11,5 +11,8 @@ interface NoteDao : BaseDao<NoteModel> {
     fun selectAll(): List<NoteModel>
 
     @Query("SELECT * FROM NoteModel WHERE id = :id")
-    fun selectItem(id: Int?): NoteModel
+    fun selectItem(id: Int): NoteModel
+
+    @Query("DELETE FROM NOTEMODEL WHERE id is :id")
+    suspend fun delete(id: Int)
 }

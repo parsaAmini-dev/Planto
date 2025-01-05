@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.category
+package ir.androidir.todoapp.ui.category.bsh
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -9,16 +9,19 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import ir.androidir.todoapp.databinding.FragmentFilterCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.adapter.CategoryAdapter
-import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
+import ir.androidir.todoapp.ui.base.BaseViewBehaviour
+import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
+import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 import kotlinx.coroutines.flow.collectLatest
-import org.koin.androidx.viewmodel.ext.android.viewModel
+import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
-class FilterCategoryBottomSheet : BottomSheetDialogFragment(), CategoryEvent {
+class FilterCategoryBottomSheet : BottomSheetDialogFragment(), CategoryEvent,
+    BaseViewBehaviour.BaseCategoryBehavior {
     private lateinit var binding: FragmentFilterCategoryBinding
-    private val viewModel: CategoryViewModel by viewModel()
+    private val viewModel: CategoryViewModel by activityViewModel()
     private val event = FilterCategoryEvent
 
     override fun onCreateView(
@@ -32,8 +35,19 @@ class FilterCategoryBottomSheet : BottomSheetDialogFragment(), CategoryEvent {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        viewModel.observeTriggerRefresh()
 
+        // Fetch new data before showing recycler view
+        fetchNewData(viewModel)
+
+        refreshEvents()
         initAdapter()
+    }
+
+    private fun refreshEvents() {
+        viewModel.observeTriggerRefresh()
+
+        viewModel.adapterRefresh.observeForever { if (it) initAdapter() }
     }
 
     private fun initAdapter() {

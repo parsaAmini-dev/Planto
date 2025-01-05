@@ -4,12 +4,14 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.RecyclerView
+import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.ItemCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
 import ir.androidir.todoapp.utils.callback.CategoryDiffCallback
+import ir.androidir.todoapp.utils.ext.debugLog
+import ir.androidir.todoapp.utils.ext.views.getString
 import ir.androidir.todoapp.utils.ext.views.setColorCompat
-import ir.androidir.todoapp.utils.ext.views.setImage
 
 class CategoryAdapter(
     private val event: CategoryEvent
@@ -19,7 +21,7 @@ class CategoryAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun bindData(item: UiCategory) {
-            binding.txtCategory.text = item.name
+            binding.txtCategory.text = if (item.id != 0) item.name else getString(R.string.all)
             binding.imgCategory.setColorCompat(item.picColor)
             binding.itemCount.text = item.tasksCount.toString()
 

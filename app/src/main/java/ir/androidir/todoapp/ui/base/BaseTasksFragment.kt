@@ -1,9 +1,10 @@
-package ir.androidir.todoapp.ui.task.main
+package ir.androidir.todoapp.ui.base
 
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -28,6 +29,7 @@ import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 import ir.androidir.todoapp.utils.taskHeadersList
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
+import org.koin.java.KoinJavaComponent.inject
 
 /**This class is the base of all classes THAT shows a LIST of tasks.**/
 abstract class BaseTasksFragment : Fragment(), TaskEvent {
@@ -46,7 +48,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.observeTriggerRefresh()
+        viewModel.observeEvents()
 
 
         observeRefreshTrigger()
@@ -76,6 +78,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
                         size,
                         availableLayouts
                     )
+
 
                     recyclersBinding.root.setMyAdapter(adapter)
                     onAdaptersInit()
@@ -117,7 +120,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
 
     override fun onClicked(item: UiTask) = clickOnTaskEvent(item)
 
-    override fun onDelete(id: Int?) = dialogService.showDeleteDialog(requireContext()) {
+    override fun onDelete(id: Int) = dialogService.showDeleteDialog(requireContext()) {
         lifecycleScope.launchOnIO {
             viewModel.deleteItem(id)
             viewModel.triggerRefresh()

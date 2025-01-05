@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.category
+package ir.androidir.todoapp.ui.category.bsh
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,14 +8,9 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.data.local.database.model.CategoryModel
-import ir.androidir.todoapp.data.local.localDatasource.CategoryLocalDataSource
-import ir.androidir.todoapp.data.repository.CategoryRepository
 import ir.androidir.todoapp.databinding.FragmentAddCategoryBinding
-import ir.androidir.todoapp.di.databaseservice.DatabaseServiceImpl
-import ir.androidir.todoapp.utils.ext.debugLog
+import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.utils.ext.launchOnIO
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
 class AddCategoryFragment : BottomSheetDialogFragment() {

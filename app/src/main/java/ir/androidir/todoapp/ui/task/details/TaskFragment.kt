@@ -28,8 +28,6 @@ import ir.androidir.todoapp.ui.message.ISnackBarService
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.DelayCounter
 import ir.androidir.todoapp.utils.constatns.DAY_TO_MILLISECONDS
-import ir.androidir.todoapp.utils.ext.debugLog
-import ir.androidir.todoapp.utils.ext.isNotNull
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.isDeviceChinese
@@ -68,7 +66,7 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel.observeTriggerRefresh()
+        viewModel.observeEvents()
 
 
         setTaskItem()
@@ -103,12 +101,12 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
             ui.setDateUi()
         }
         noteDisbandLayout.setOnClickListener {
-            taskItem.noteId = null
+            taskItem.noteId = -1
             ui.setNoteUi()
         }
     }
 
-    private fun deleteTask() = lifecycleScope.launchOnIO { viewModel.deleteItem(taskItem.id) }
+    private fun deleteTask() = lifecycleScope.launchOnIO { viewModel.deleteItem(taskItem.id ?: -1) }
 
     private fun pickCategory() =
         dialogService.showPickCategoryDialog(requireContext(), this@TaskFragment)
@@ -157,7 +155,6 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
                     ui.setAlarmUi()
                     viewModel.setTaskAlarm(delay, requireActivity(), taskItem)
                 } else {
-                    debugLog("$taskItem  " + taskItem.date.isUnavailable())
                     val failureReason: AlarmFailure = when {
                         taskItem.date.isUnavailable() -> DueDateUnavailable
                         (delay / DAY_TO_MILLISECONDS) >= 1 -> AlarmBeforeDueDate
@@ -187,9 +184,16 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
     }
 
     override fun onPickCategory(category: UiCategory) {
+        // Save old category id before changing it
+        val oldCategory = taskItem.categoryId
+
         taskItem.categoryName = category.name
         taskItem.categoryId = category.id
         ui.setCategoryUi()
+
+        // Some values(Like this one) should be updated as soon as possible
+        // in order to avoid conflicts with other parts of the app
+        lifecycleScope.launchOnIO { viewModel.updateItem(taskItem, oldCategory) }
     }
 
     override fun onStop() {

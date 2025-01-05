@@ -13,6 +13,7 @@ import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
+import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.views.showKeyboard
 import org.koin.android.ext.android.inject
@@ -36,6 +37,7 @@ class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.textInputLayout.editText?.showKeyboard()    // set focus on edit text as soon as bsh opened
+        thisCategory.name = getString(R.string.all)     // default category for all tasks is "All"
 
 
         clickers()
@@ -44,7 +46,9 @@ class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
     /**set click events for views **/
     private fun clickers() {
         // Add item
-        binding.fabAdd.setOnClickListener { addTask() }
+        binding.fabAdd.setOnClickListener {
+            addTask()
+        }
 
         // Choose category
         binding.layoutCategory.setOnClickListener {

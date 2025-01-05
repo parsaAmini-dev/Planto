@@ -12,11 +12,13 @@ import ir.androidir.todoapp.domain.enums.BottomNavFragment.Tasks
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.domain.model.UiTask
+import ir.androidir.todoapp.ui.base.BaseTasksFragment
+import ir.androidir.todoapp.ui.base.BaseViewBehaviour
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.utils.ext.openAddBsh
 
-class TasksFragment : BaseTasksFragment() {
+class TasksFragment : BaseViewBehaviour.BaseTasksFragment() {
     private lateinit var binding: FragmentTasksBinding
     private val radioManager = TaskRadioManager
     private val pickCategoryEvent = FilterCategoryEvent

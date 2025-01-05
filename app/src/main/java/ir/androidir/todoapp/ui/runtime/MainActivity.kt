@@ -1,24 +1,27 @@
 package ir.androidir.todoapp.ui.runtime
 
 import android.app.NotificationManager
-import android.content.ComponentName
-import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import ir.androidir.todoapp.R
+import ir.androidir.todoapp.data.local.database.model.CategoryModel
+import ir.androidir.todoapp.data.local.sharedPreferences.isFirstRun
 import ir.androidir.todoapp.databinding.ActivityMainBinding
 import ir.androidir.todoapp.domain.enums.BottomNavFragment.Calendar
 import ir.androidir.todoapp.domain.enums.BottomNavFragment.Tasks
+import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.utils.constatns.ALARM_ID
-import ir.androidir.todoapp.utils.ext.errorLog
+import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.views.isGone
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val bottomNavEvent = BottomNavEvent
+    private val categoryViewModel: CategoryViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +31,16 @@ class MainActivity : AppCompatActivity() {
 
         checkArguments()
         manageBottomNavigation()
+        checkFirstRun()
+    }
+
+    private fun checkFirstRun() = lifecycleScope.launchOnIO {
+        if (isFirstRun(this@MainActivity)) {
+            try {
+                categoryViewModel.addCategory(CategoryModel(id = 0, name = "All", picColor = R.color.md_theme_primary))
+            } catch (_:Exception){}
+//            setFirstRun(this@MainActivity)
+        }
     }
 
     /**Cancel the alarm notifications when user opens the app **/

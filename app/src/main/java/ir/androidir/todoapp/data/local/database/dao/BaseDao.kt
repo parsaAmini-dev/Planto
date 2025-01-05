@@ -15,7 +15,4 @@ interface BaseDao<T> {
 
     @Update
     suspend fun update(model: T)
-
-    @Query("DELETE FROM TaskModel WHERE id = :id")
-    suspend fun delete(id: Int?)
 }

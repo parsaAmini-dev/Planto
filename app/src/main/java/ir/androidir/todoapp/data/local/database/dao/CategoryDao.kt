@@ -10,5 +10,11 @@ interface CategoryDao : BaseDao<CategoryModel> {
     fun selectAll(): List<CategoryModel>
 
     @Query("SELECT * FROM CategoryModel WHERE id = :id")
-    suspend fun selectItem(id: Int?): CategoryModel
+    suspend fun selectItem(id: Int): CategoryModel
+
+    @Query("UPDATE CategoryModel SET taskIds=:tasks WHERE id is :categoryId")
+    suspend fun updateTasksOfCategory(categoryId: Int, tasks: List<Int>)
+
+    @Query("DELETE FROM CategoryModel WHERE id is :id")
+    suspend fun delete(id: Int)
 }

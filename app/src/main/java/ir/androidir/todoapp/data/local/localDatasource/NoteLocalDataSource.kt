@@ -7,8 +7,8 @@ class NoteLocalDataSource(databaseService: IDatabaseService) : INoteLocalDataSou
     private val dao = databaseService.provideNoteDao()
 
     override suspend fun getAll(): List<NoteModel> = dao.selectAll()
-    override suspend fun getItem(id: Int?): NoteModel = dao.selectItem(id)
+    override suspend fun getItem(id: Int): NoteModel = dao.selectItem(id)
     override suspend fun add(model: NoteModel) = dao.insert(model)
     override suspend fun update(model: NoteModel) = dao.update(model)
-    override suspend fun delete(id: Int?) = dao.delete(id)
+    override suspend fun delete(id: Int) = dao.delete(id)
 }

@@ -8,7 +8,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import ir.androidir.todoapp.background.alarm.IAlarmService
+import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toEntity
 import ir.androidir.todoapp.data.local.database.model.TaskModel
+import ir.androidir.todoapp.data.repository.ICategoryRepository
 import ir.androidir.todoapp.data.repository.ITaskRepository
 import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.di.paging.taskPager
@@ -23,6 +25,7 @@ import kotlinx.coroutines.flow.Flow
 
 class TaskViewModel(
     private val taskRepository: ITaskRepository,
+    private val categoryRepository: ICategoryRepository,
     private val pagingProvider: PagingProvider,
     private val alarmService: IAlarmService,
     private val intentManager: IntentManager
@@ -43,29 +46,40 @@ class TaskViewModel(
 
     var needsToRefresh = false
 
-    /**observing a liveData is only possible on main thread**/
+    /**observing liveData is only possible on main thread**/
     @MainThread
-    fun observeTriggerRefresh() = _refreshTrigger.observeForever { shouldRefresh ->
-        if (shouldRefresh) {
-            // Update paging items in order to show new items
-            viewModelScope.launchOnIO { setRecyclerVisibilities() }
-            recyclerItems =
-                taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
-            _refreshTrigger.value = false // Reset trigger
+    fun observeEvents() {
+        // Refresh event =>
+        _refreshTrigger.observeForever { shouldRefresh ->
+            if (shouldRefresh) {
+                // Update paging items in order to show new items
+                viewModelScope.launchOnIO { setRecyclerVisibilities() }
+                recyclerItems =
+                    taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
+                _refreshTrigger.value = false // Reset trigger
+            }
         }
     }
 
     /**Add new item and invalidate pagingSource to refresh data list**/
     suspend fun addItem(taskItem: TaskModel) = taskRepository.add(taskItem)
-    suspend fun updateItem(taskItem: TaskModel) = taskRepository.update(taskItem)    // create a new item by merging the old one with new one
+        .also { refreshCategoryTasks(taskItem) }
 
-    suspend fun markTask(item: UiTask) = taskRepository.markTask(item.id ?: 0, item.isMarked)
+    suspend fun updateItem(taskItem: TaskModel, pastCategoryId: Int? = null) =
+        taskRepository.update(taskItem)
+            .also { refreshCategoryTasks(taskItem, pastCategoryId) }
 
-    suspend fun checkTask(item: UiTask) = taskRepository.checkTask(item.id ?: 0, item.isDone)
+    suspend fun markTask(item: UiTask) = taskRepository.markTask(item.id, item.isMarked)
+
+    suspend fun checkTask(item: UiTask) = taskRepository.checkTask(item.id, item.isDone)
 
     fun triggerRefresh() = _refreshTrigger.postValue(true)
 
-    suspend fun deleteItem(id: Int?) = taskRepository.delete(id)
+    /**First get the taskItem and after deleting it refresh category tasks **/
+    suspend fun deleteItem(id: Int) {
+        val taskItem = getTaskItem(id)
+        taskRepository.delete(id).also { refreshCategoryTasks(taskItem) }
+    }
 
     private suspend fun setRecyclerVisibilities(state: RadioState = radioState) =
         taskRepository.setVisibleRecyclers(radioState = state)
@@ -90,4 +104,9 @@ class TaskViewModel(
         intentManager.alarmBroadcastPendingIntent(context, taskItem).let {
             alarmService.scheduleAlarm(context, it, delay)
         }
+
+    private suspend fun refreshCategoryTasks(task: TaskModel, pastCategoryId: Int? = null) =
+        categoryRepository.refreshCategoryTasks(
+            taskRepository.getAll().map { it.toEntity() }, task.categoryId, pastCategoryId
+        )
 }

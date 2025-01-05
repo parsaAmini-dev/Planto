@@ -18,3 +18,8 @@ fun String.toTaskLayouts() :TaskLayouts = when(this){
 
 /**If the string value is equals to 'check' return 'value', otherwise return 'string' **/
 fun String.getIf(check: String, value: String): String = if (this == check) value else this
+
+fun String.ifNotBlank(block: String.() -> Unit) {
+    if (this.isNotBlank()) block()
+}
+

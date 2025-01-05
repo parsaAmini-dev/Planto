@@ -8,21 +8,20 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import ir.androidir.todoapp.R
-import ir.androidir.todoapp.data.local.localDatasource.CategoryLocalDataSource
 import ir.androidir.todoapp.databinding.FragmentCategoryBinding
-import ir.androidir.todoapp.di.databaseservice.DatabaseServiceImpl
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.adapter.CategoryAdapter
+import ir.androidir.todoapp.ui.base.BaseViewBehaviour
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
-import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setHomeButton
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
+import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
-class CategoryFragment : Fragment(), CategoryEvent {
+class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCategoryBehavior {
     private lateinit var binding: FragmentCategoryBinding
     private val viewModel: CategoryViewModel by activityViewModel()
 
@@ -38,9 +37,11 @@ class CategoryFragment : Fragment(), CategoryEvent {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // BottomNavigation is not available here
-        BottomNavEvent.navigationEnabled(false)
+        // Fetch new data before showing recycler view
+        fetchNewData(viewModel)
 
+        // BottomNavigation is not available in this fragment
+        BottomNavEvent.navigationEnabled(false)
 
         refreshEvents()
         initAdapter()
@@ -61,7 +62,7 @@ class CategoryFragment : Fragment(), CategoryEvent {
         binding.materialToolbar2.setHomeButton { findNavController().popBackStack() }
 
     private fun initAdapter() = lifecycleScope.launchOnIO {
-        viewModel.recyclerItems.collect {
+        viewModel.recyclerItems.collectLatest {
             val adapter = CategoryAdapter(this@CategoryFragment)
             launchOnMain { binding.recycler.setMyAdapter(adapter) }
             adapter.submitData(it)

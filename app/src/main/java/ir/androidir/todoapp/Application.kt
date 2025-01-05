@@ -74,7 +74,7 @@ class Application : Application() {
             single<IPermissionService> { PermissionServiceImpl() }
             single<ISnackBarService> { SnackBarServiceImpl() }
             single<IAlarmService> { AlarmServiceImpl() }
-            viewModel { TaskViewModel(get(),get(),get(),get()) }
+            viewModel { TaskViewModel(get(),get(),get(),get(),get()) }
             viewModel { CategoryViewModel(get(),get()) }
             viewModel { NoteViewModel(get()) }
             viewModel { SuggestionsViewModel() }

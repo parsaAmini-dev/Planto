@@ -18,7 +18,7 @@ import ir.androidir.todoapp.utils.NullDataBaseException
 import ir.androidir.todoapp.utils.constatns.DATABASE_NAME
 
 @Database(
-    version = 10,
+    version = 15,
     exportSchema = false,
     entities = [
         NoteModel::class,

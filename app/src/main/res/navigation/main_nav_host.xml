@@ -85,7 +85,7 @@
     </fragment>
     <dialog
         android:id="@+id/filterCategoryBottomSheet"
-        android:name="ir.androidir.todoapp.ui.category.FilterCategoryBottomSheet"
+        android:name="ir.androidir.todoapp.ui.category.bsh.FilterCategoryBottomSheet"
         android:label="FilterCategoryBottomSheet"
         tools:layout="@layout/fragment_filter_category" />
     <fragment
@@ -100,7 +100,7 @@
         tools:layout="@layout/fragment_category" />
     <dialog
         android:id="@+id/addCategoryFragment"
-        android:name="ir.androidir.todoapp.ui.category.AddCategoryFragment"
+        android:name="ir.androidir.todoapp.ui.category.bsh.AddCategoryFragment"
         android:label="AddCategoryFragment"
         tools:layout="@layout/fragment_add_category" />
 </navigation>
