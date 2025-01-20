@@ -27,6 +27,9 @@ class CategoryViewModel(
     var recyclerItems: Flow<PagingData<UiCategory>> =
         categoryPager(viewModelScope, categoryRepository, pagingProvider)
 
+    private val _onPickColor = MutableLiveData(0)
+    val onPickColor :LiveData<Int> get() = _onPickColor
+
     /**observing a liveData is only possible on main thread**/
     @MainThread
     fun observeTriggerRefresh() = _refreshTrigger.observeForever { shouldRefresh ->
@@ -47,4 +50,6 @@ class CategoryViewModel(
     }
 
     fun triggerRefresh() = _refreshTrigger.postValue(true)
+
+    fun pickColor(color: Int) = _onPickColor.postValue(color)
 }

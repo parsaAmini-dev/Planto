@@ -100,7 +100,16 @@
         tools:layout="@layout/fragment_category" />
     <dialog
         android:id="@+id/addCategoryFragment"
-        android:name="ir.androidir.todoapp.ui.category.bsh.AddCategoryFragment"
+        android:name="ir.androidir.todoapp.ui.category.bsh.AddCategoryBottomSheet"
         android:label="AddCategoryFragment"
-        tools:layout="@layout/fragment_add_category" />
+        tools:layout="@layout/fragment_add_category">
+        <action
+            android:id="@+id/action_addCategoryFragment_to_pickColorBottomSheet"
+            app:destination="@id/pickColorBottomSheet" />
+    </dialog>
+    <dialog
+        android:id="@+id/pickColorBottomSheet"
+        android:name="ir.androidir.todoapp.ui.category.bsh.PickColorBottomSheet"
+        android:label="PickColorBottomSheet"
+        tools:layout="@layout/fragment_pick_color" />
 </navigation>

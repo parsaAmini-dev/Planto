@@ -5,7 +5,7 @@ import ir.androidir.todoapp.R
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.enums.TaskLayouts.*
 
-val taskHeadersList: (Context, List<TaskLayouts>) -> List<String> = { context, layouts ->
+internal val taskHeadersList: (Context, List<TaskLayouts>) -> List<String> = { context, layouts ->
     val mutableList = mutableListOf<String>()
     layouts.forEach {
         when (it) {
@@ -17,3 +17,27 @@ val taskHeadersList: (Context, List<TaskLayouts>) -> List<String> = { context, l
     }
     mutableList
 }
+
+internal val listColor = arrayListOf(
+    R.color.md_theme_primary,
+    R.color.blue1,
+    R.color.blue2,
+    R.color.blue3,
+    R.color.blue4,
+    R.color.red,
+    R.color.purple1,
+    R.color.purple2,
+    R.color.purple3,
+    R.color.md_theme_tertiary,
+    R.color.orange1,
+    R.color.orange2,
+    R.color.yellow1,
+    R.color.yellow2,
+    R.color.yellowAndGreen,
+    R.color.green1,
+    R.color.green2,
+    R.color.greenAndBlue,
+    R.color.md_theme_secondary,
+    R.color.white,
+    R.color.black
+)

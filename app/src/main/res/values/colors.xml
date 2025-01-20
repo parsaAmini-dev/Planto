@@ -6,6 +6,24 @@
     <color name="checked_box">#862D3135</color>
     <color name="high_attention">#B71C1C</color>
 
+    <!--Category colors =>   -->
+    <color name="blue1">#00B8D4</color>
+    <color name="blue2">#0091EA</color>
+    <color name="blue3">#2962FF</color>
+    <color name="blue4">#304FFE</color>
+    <color name="red">#D50000</color>
+    <color name="purple1">#6200EA</color>
+    <color name="purple2">#AA00FF</color>
+    <color name="purple3">#C51162</color>
+    <color name="orange1">#DD2C00</color>
+    <color name="orange2">#FF6D00</color>
+    <color name="yellow1">#FFAB00</color>
+    <color name="yellow2">#FFD600</color>
+    <color name="yellowAndGreen">#AEEA00</color>
+    <color name="green1">#64DD17</color>
+    <color name="green2">#00C853</color>
+    <color name="greenAndBlue">#00BFA5</color>
+
     <color name="md_theme_primary">#2C638B</color>
     <color name="md_theme_onPrimary">#FFFFFF</color>
     <color name="md_theme_primaryContainer">#CDE5FF</color>

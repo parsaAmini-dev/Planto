@@ -4,7 +4,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.data.local.database.model.CategoryModel
@@ -13,7 +15,7 @@ import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
-class AddCategoryFragment : BottomSheetDialogFragment() {
+class AddCategoryBottomSheet : BottomSheetDialogFragment() {
     private lateinit var binding: FragmentAddCategoryBinding
     private val categoryViewModel: CategoryViewModel by activityViewModel()
     private var categoryColor = R.color.md_theme_primary
@@ -40,7 +42,23 @@ class AddCategoryFragment : BottomSheetDialogFragment() {
     }
 
     private fun pickColor() {
+        findNavController().navigate(R.id.action_addCategoryFragment_to_pickColorBottomSheet)
 
+        categoryViewModel.onPickColor.observe(viewLifecycleOwner) {
+            updateCategoryColor(it)
+        }
+    }
+
+    private fun updateCategoryColor(color: Int) = if (color != 0) {
+        categoryColor = color
+
+        binding.colorLayout.color.setCardBackgroundColor(
+            ContextCompat.getColor(
+                requireContext(),
+                color
+            )
+        )
+    } else {
     }
 
     private fun addCategory() {
