@@ -10,6 +10,7 @@
     android:layout_margin="8dp"
     app:contentPadding="8dp">
 
+
     <LinearLayout
         android:layout_margin="8dp"
         android:layout_width="match_parent"
@@ -44,6 +45,16 @@
             android:maxLength="3"
             android:text="0"
             android:textSize="16sp" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/imgDelete"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="end"
+            android:layout_marginStart="16dp"
+            android:background="@null"
+            android:src="@drawable/ic_delete"
+            android:tint="@color/md_theme_error" />
 
     </LinearLayout>
 

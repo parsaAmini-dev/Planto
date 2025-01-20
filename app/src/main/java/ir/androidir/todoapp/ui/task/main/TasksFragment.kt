@@ -70,9 +70,5 @@ class TasksFragment : BaseViewBehaviour.BaseTasksFragment() {
     }
 
     override fun clickOnTaskEvent(item: UiTask) =
-        findNavController().navigate(TasksFragmentDirections.actionTaskFragment(item.id ?: 0))
-
-    override fun onDestroy() {
-        super.onDestroy()
-    }
+        findNavController().navigate(TasksFragmentDirections.actionTaskFragment(item.id))
 }

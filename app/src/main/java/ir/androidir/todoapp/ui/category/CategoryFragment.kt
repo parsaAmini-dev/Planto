@@ -12,18 +12,23 @@ import ir.androidir.todoapp.databinding.FragmentCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.adapter.CategoryAdapter
 import ir.androidir.todoapp.ui.base.BaseViewBehaviour
+import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
+import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setHomeButton
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 import kotlinx.coroutines.flow.collectLatest
+import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
 class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCategoryBehavior {
     private lateinit var binding: FragmentCategoryBinding
-    private val viewModel: CategoryViewModel by activityViewModel()
+    private val categoryViewModel: CategoryViewModel by activityViewModel()
+    private val taskViewModel: TaskViewModel by activityViewModel()
+    private val dialogService: IDialogService by inject()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -38,7 +43,7 @@ class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCatego
         super.onViewCreated(view, savedInstanceState)
 
         // Fetch new data before showing recycler view
-        fetchNewData(viewModel)
+        fetchNewData(categoryViewModel)
 
         // BottomNavigation is not available in this fragment
         BottomNavEvent.navigationEnabled(false)
@@ -50,9 +55,9 @@ class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCatego
     }
 
     private fun refreshEvents() {
-        viewModel.observeTriggerRefresh()
+        categoryViewModel.observeTriggerRefresh()
 
-        viewModel.adapterRefresh.observeForever { if (it) initAdapter() }
+        categoryViewModel.adapterRefresh.observeForever { if (it) initAdapter() }
     }
 
     private fun addCategory() =
@@ -62,7 +67,7 @@ class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCatego
         binding.materialToolbar2.setHomeButton { findNavController().popBackStack() }
 
     private fun initAdapter() = lifecycleScope.launchOnIO {
-        viewModel.recyclerItems.collectLatest {
+        categoryViewModel.recyclerItems.collectLatest {
             val adapter = CategoryAdapter(this@CategoryFragment)
             launchOnMain { binding.recycler.setMyAdapter(adapter) }
             adapter.submitData(it)
@@ -70,6 +75,15 @@ class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCatego
     }
 
     override fun onClicked(item: UiCategory) {
-
+        taskViewModel.categoryFilter = item
+        findNavController().navigate(R.id.allTasksFragment)
     }
+
+    override fun onDelete(id: Int) =
+        dialogService.showDeleteDialog(requireContext(), getString(R.string.delete_category)) {
+            lifecycleScope.launchOnIO {
+                categoryViewModel.deleteCategory(id)
+                categoryViewModel.triggerRefresh()
+            }
+        }
 }

@@ -43,7 +43,7 @@ class DialogPickCategory(
 
     private fun initAdapter() =lifecycleScope.launchOnIO {
         viewModel.recyclerItems.collect {
-            val adapter = CategoryAdapter(this@DialogPickCategory)
+            val adapter = CategoryAdapter(this@DialogPickCategory,false)
             launchOnMain { binding.recycler.setMyAdapter(adapter) }
             adapter.submitData(it)
         }

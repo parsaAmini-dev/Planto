@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -12,7 +11,6 @@ import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.IncludeFilterBinding
 import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
-import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiTask
@@ -20,6 +18,7 @@ import ir.androidir.todoapp.ui.adapter.layoutsAdadpter.TasksLayoutAdapter
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.databinding.setUpRadio
 import ir.androidir.todoapp.ui.databinding.setUpReviewBoxes
+import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
@@ -29,9 +28,8 @@ import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 import ir.androidir.todoapp.utils.taskHeadersList
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
-import org.koin.java.KoinJavaComponent.inject
 
-/**This class is the base of all classes THAT shows a LIST of tasks.**/
+/**This class is the base of all classes THAT show a LIST of tasks.**/
 abstract class BaseTasksFragment : Fragment(), TaskEvent {
     /**Note: binding in this class is only for task recycler views**/
     private lateinit var recyclersBinding: TaskRecyclersBinding
@@ -120,7 +118,8 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
 
     override fun onClicked(item: UiTask) = clickOnTaskEvent(item)
 
-    override fun onDelete(id: Int) = dialogService.showDeleteDialog(requireContext()) {
+    override fun onDelete(id: Int) =
+        dialogService.showDeleteDialog(requireContext(), getString(R.string.delete_task)) {
         lifecycleScope.launchOnIO {
             viewModel.deleteItem(id)
             viewModel.triggerRefresh()
@@ -150,6 +149,8 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
         // Set radioState based on view model to prevent conflicts
         radioManager.onItemChanged(viewModel.radioState)
 
+        setReviewBoxesCount(radio)
+
         radioManager.onItemChangeListener.observe(requireActivity()) {
             // recyclerItems will be updated
             viewModel.changeAdapterState(it)
@@ -165,8 +166,12 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
             findNavController().navigate(R.id.filterCategoryBottomSheet)
         }
 
+        // Set filter based on viewModel to prevent conflicts
+        pickCategoryEvent.onPickCategory(viewModel.categoryFilter)
+
         pickCategoryEvent.pickCategoryClicked.observe(viewLifecycleOwner) {
-            filterInclude.txt.text = it?.name ?: getString(R.string.all_tasks)
+            filterInclude.txt.text = it?.name
+                ?: if (it?.id == 0) getString(R.string.no_category) else getString(R.string.all_tasks)
             viewModel.categoryFilter = it
             viewModel.triggerRefresh()
             setReviewBoxesCount(radio)

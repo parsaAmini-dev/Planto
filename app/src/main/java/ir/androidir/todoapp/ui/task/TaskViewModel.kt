@@ -107,6 +107,6 @@ class TaskViewModel(
 
     private suspend fun refreshCategoryTasks(task: TaskModel, pastCategoryId: Int? = null) =
         categoryRepository.refreshCategoryTasks(
-            taskRepository.getAll().map { it.toEntity() }, task.categoryId, pastCategoryId
+            taskRepository.getAll().map { it.toEntity() }, task.categoryId, pastCategoryId, task.id
         )
 }

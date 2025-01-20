@@ -82,7 +82,7 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
 
     private fun clickEvents() = binding.apply {
         deleteThisTask.setOnClickListener {
-            dialogService.showDeleteDialog(requireContext()) {
+            dialogService.showDeleteDialog(requireContext(),getString(R.string.delete_task)) {
                 deleteTask()
                 findNavController().popBackStack()
             }

@@ -7,7 +7,6 @@ import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.info.TaskInfo
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.domain.response.TaskResponse
 
 interface ITaskRepository : BaseRepository<UiTask, TaskModel> {
     val visibleRecyclers: MutableLiveData<Map<TaskLayouts, Boolean>>
@@ -30,4 +29,6 @@ interface ITaskRepository : BaseRepository<UiTask, TaskModel> {
     suspend fun getTaskInfo(): TaskInfo
 
     suspend fun setVisibleRecyclers(data: List<UiTask>? = null, radioState: RadioState)
+
+    suspend fun deleteCategoryFromTasks(categoryId: Int)
 }

@@ -5,20 +5,22 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
+import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentAllTasksBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
-import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.ui.base.BaseTasksFragment
 import ir.androidir.todoapp.ui.base.BaseViewBehaviour
 import ir.androidir.todoapp.ui.component.TaskRadioManager
+import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
+import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.ext.views.setHomeButton
 
 class AllTasksFragment : BaseViewBehaviour.BaseTasksFragment() {
     private lateinit var binding: FragmentAllTasksBinding
     private val radioManager = TaskRadioManager
     private val pickCategoryEvent = FilterCategoryEvent
+    private var fromTasks = true
 
     override fun createView(
         inflater: LayoutInflater,
@@ -32,16 +34,36 @@ class AllTasksFragment : BaseViewBehaviour.BaseTasksFragment() {
     }
 
     override fun clickOnTaskEvent(item: UiTask) =
-        findNavController().navigate(AllTasksFragmentDirections.taskFragment(item.id ?: 0))
+        findNavController().navigate(AllTasksFragmentDirections.taskFragment(item.id))
 
     override fun viewCreated(view: View, savedInstanceState: Bundle?) {
         super.viewCreated(view, savedInstanceState)
 
-        setUpCategoryFilter(binding.includeCategory, binding.taskRadioInclude, pickCategoryEvent)
+        if (findNavController().previousBackStackEntry?.destination?.id != R.id.tasksFragment)
+            fromTasks = false
+
+
+        // If previous backstack fragment is something else than tasksFragment
+        // category filtering must be disabled
+        if (fromTasks)
+            setUpCategoryFilter(
+                binding.includeCategory,
+                binding.taskRadioInclude,
+                pickCategoryEvent
+            )
+        else
+            binding.includeCategory.root.isGone(true)
+
+
         initTaskRadio(binding.taskRadioInclude, radioManager)
+
+        setToolbar()
     }
 
-    override fun clickEvents() {
+    private fun setToolbar() {
+        if (fromTasks)
+            binding.materialToolbar5.title = getString(R.string.all_tasks)
+
         binding.materialToolbar5.setHomeButton {
             findNavController().popBackStack()
         }
@@ -50,5 +72,6 @@ class AllTasksFragment : BaseViewBehaviour.BaseTasksFragment() {
     override fun onDestroy() {
         super.onDestroy()
         viewModel.needsToRefresh = true     // Parent fragment needs to be refreshed when back pressed
+        viewModel.categoryFilter = null
     }
 }

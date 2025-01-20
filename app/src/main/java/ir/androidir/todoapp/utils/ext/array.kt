@@ -38,7 +38,7 @@ fun List<UiTask>.sortTasks(): List<UiTask> = this.sortedBy {
 
 fun List<UiTask>.filterCategory(filter: UiCategory?): List<UiTask> = if (filter.isNotNull()) {
     val lst = arrayListOf<UiTask>()
-    this.forEach { if (it.category == filter!!.name && it.categoryId == filter.id) lst.add(it) }
+    this.forEach { if (it.categoryId == filter?.id) lst.add(it) }
     lst
 } else this
 

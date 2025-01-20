@@ -75,7 +75,7 @@ class Application : Application() {
             single<ISnackBarService> { SnackBarServiceImpl() }
             single<IAlarmService> { AlarmServiceImpl() }
             viewModel { TaskViewModel(get(),get(),get(),get(),get()) }
-            viewModel { CategoryViewModel(get(),get()) }
+            viewModel { CategoryViewModel(get(),get(),get()) }
             viewModel { NoteViewModel(get()) }
             viewModel { SuggestionsViewModel() }
         }

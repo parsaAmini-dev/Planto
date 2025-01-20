@@ -30,7 +30,7 @@ class TaskAdapter(
             // init views =>
             binding.checkBoxDone.isChecked = item.isDone
             binding.txtName.text = item.title
-            binding.txtCategory.text = item.category ?: getString(R.string.all)
+            binding.txtCategory.text = item.category ?: getString(R.string.no_category)
             binding.isNoteAvailable(item.note)
             binding.isMarked(item.isMarked, item.isDone)
             binding.setCheckedState(item.isDone, item.isMarked)

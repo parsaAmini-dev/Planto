@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentFilterCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.adapter.CategoryAdapter
@@ -14,6 +15,7 @@ import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.utils.ext.launchOnIO
+import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 import kotlinx.coroutines.flow.collectLatest
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
@@ -42,6 +44,7 @@ class FilterCategoryBottomSheet : BottomSheetDialogFragment(), CategoryEvent,
 
         refreshEvents()
         initAdapter()
+        setItemAll()
     }
 
     private fun refreshEvents() {
@@ -51,8 +54,8 @@ class FilterCategoryBottomSheet : BottomSheetDialogFragment(), CategoryEvent,
     }
 
     private fun initAdapter() {
-        val adapter = CategoryAdapter(this)
-        binding.root.setMyAdapter(adapter)
+        val adapter = CategoryAdapter(this, false)
+        binding.recycler.setMyAdapter(adapter)
         submitData(adapter)
     }
 
@@ -62,9 +65,20 @@ class FilterCategoryBottomSheet : BottomSheetDialogFragment(), CategoryEvent,
         }
     }
 
+    private fun setItemAll() = binding.itemAll.apply {
+        txtCategory.text = getString(R.string.all_tasks)
+        imgDelete.isGone(true)
+        itemCount.isGone(true)
+        imgCategory.isGone(true)
+
+        root.setOnClickListener {
+            event.onPickCategory(null)
+            dismiss()
+        }
+    }
+
     override fun onClicked(item: UiCategory) {
-        if (item.id != 0) event.onPickCategory(item)
-        else event.onPickCategory(null)
+        event.onPickCategory(item)
         dismiss()
     }
 }

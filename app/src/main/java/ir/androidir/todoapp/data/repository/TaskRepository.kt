@@ -1,6 +1,7 @@
 package ir.androidir.todoapp.data.repository
 
 import androidx.lifecycle.MutableLiveData
+import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toEntity
 import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.local.localDatasource.ITaskLocalDataSource
@@ -12,7 +13,6 @@ import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.info.TaskInfo
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.domain.response.TaskResponse
 import ir.androidir.todoapp.utils.ext.filterCategory
 import ir.androidir.todoapp.utils.ext.isNull
 import ir.androidir.todoapp.utils.ext.sortTasks
@@ -103,6 +103,17 @@ class TaskRepository(
             }
         }
         visibleRecyclers.postValue(map)
+    }
+
+    override suspend fun deleteCategoryFromTasks(categoryId: Int) {
+        val updatingTasks = arrayListOf<UiTask>()
+        getAll().forEach { if (it.categoryId == categoryId) updatingTasks.add(it) }
+
+        updatingTasks.forEach {
+            it.categoryId = 0      // set each task's category to NoCategory
+            it.category = null
+            update(it.toEntity(getItem(it.id)))     // Avoid removing some values
+        }
     }
 
     override suspend fun markTask(id: Int, value: Boolean) = dataSource.markTask(id, value)

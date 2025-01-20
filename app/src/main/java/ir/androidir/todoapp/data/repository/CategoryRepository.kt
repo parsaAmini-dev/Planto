@@ -19,7 +19,8 @@ class CategoryRepository(private val dataSource: ICategoryLocalDataSource) : ICa
     override suspend fun refreshCategoryTasks(
         tasks: List<TaskModel>,
         categoryId: Int,
-        pastCategoryId: Int?
+        pastCategoryId: Int?,
+        taskId: Int?
     ) {
         val category = getItem(categoryId).apply { taskIds.clear() }
         tasks.forEach {
@@ -28,11 +29,10 @@ class CategoryRepository(private val dataSource: ICategoryLocalDataSource) : ICa
         category.tasksCount = category.taskIds.size.toLong()
 
         // Remove task from its old category if the category is updated
-        if (pastCategoryId.isNotNull()) {
-            val pastCategory = getItem(pastCategoryId!!).apply { taskIds.clear() }
-            tasks.forEach {
-                if (it.categoryId == pastCategoryId && it.id != null) pastCategory.taskIds.remove(it.id)
-            }
+        if (pastCategoryId.isNotNull() && taskId.isNotNull()) {
+            val pastCategory = getItem(pastCategoryId!!)
+            pastCategory.taskIds.remove(taskId)
+
             pastCategory.tasksCount = pastCategory.taskIds.size.toLong()
 
             dataSource.update(pastCategory)

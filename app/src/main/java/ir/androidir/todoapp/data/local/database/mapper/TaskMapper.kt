@@ -24,7 +24,9 @@ object TaskMapper {
         this.title,
         this.categoryId,
         this.category,
-        this.date, item.alarm, item.noteId, this.isMarked
+        this.date,
+        item.alarm, item.noteId,    // these values can be removed
+        this.isMarked
     )
 
 }

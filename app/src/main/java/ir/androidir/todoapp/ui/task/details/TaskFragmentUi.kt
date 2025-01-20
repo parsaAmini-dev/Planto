@@ -38,7 +38,7 @@ class TaskFragmentUi(
     }
 
     internal fun setCategoryUi() = binding.apply {
-        txtCategory.text = _taskItem.categoryName ?: _context.getString(R.string.category)
+        txtCategory.text = _taskItem.categoryName ?: _context.getString(R.string.no_category)
     }
 
     internal fun setAlarmUi() = binding.apply {

@@ -13,8 +13,8 @@ class DialogServiceImpl(
     private val categoryViewModel: CategoryViewModel,
     private val timePicker: IShowTimePickerDialog
 ) : IDialogService {
-    override fun showDeleteDialog(context: Context, onDelete: () -> Unit) =
-        buildSimpleDialog(context) { onDelete() }
+    override fun showDeleteDialog(context: Context, txt: String, onDelete: () -> Unit) =
+        buildSimpleDialog(context,txt) { onDelete() }
 
     override fun showPickCategoryDialog(context: Context, event: PickCategoryEvent) =
         DialogPickCategory(categoryViewModel,event,context).show()

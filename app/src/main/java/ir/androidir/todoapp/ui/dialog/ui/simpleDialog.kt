@@ -6,7 +6,7 @@ import ir.androidir.todoapp.R
 
 fun buildSimpleDialog(
     context: Context,
-    message: String = context.getString(R.string.delete_task),
+    message: String,
     onOk: () -> Unit
 ) {
     val builder = AlertDialog.Builder(context)

@@ -7,6 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.data.local.database.model.CategoryModel
 import ir.androidir.todoapp.data.local.sharedPreferences.isFirstRun
+import ir.androidir.todoapp.data.local.sharedPreferences.setFirstRun
 import ir.androidir.todoapp.databinding.ActivityMainBinding
 import ir.androidir.todoapp.domain.enums.BottomNavFragment.Calendar
 import ir.androidir.todoapp.domain.enums.BottomNavFragment.Tasks
@@ -36,10 +37,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun checkFirstRun() = lifecycleScope.launchOnIO {
         if (isFirstRun(this@MainActivity)) {
-            try {
-                categoryViewModel.addCategory(CategoryModel(id = 0, name = "All", picColor = R.color.md_theme_primary))
-            } catch (_:Exception){}
-//            setFirstRun(this@MainActivity)
+            categoryViewModel.addCategory(CategoryModel(id = 0, name = getString(R.string.no_category), picColor = R.color.md_theme_primary))
+            setFirstRun(this@MainActivity)
         }
     }
 
