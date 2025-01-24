@@ -3,6 +3,7 @@ package ir.androidir.todoapp.data.repository
 import androidx.lifecycle.MutableLiveData
 import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toEntity
 import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toUi
+import ir.androidir.todoapp.data.local.database.model.CategoryModel
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.local.localDatasource.ITaskLocalDataSource
 import ir.androidir.todoapp.domain.enums.RadioState
@@ -113,6 +114,17 @@ class TaskRepository(
             it.categoryId = 0      // set each task's category to NoCategory
             it.category = null
             update(it.toEntity(getItem(it.id)))     // Avoid removing some values
+        }
+    }
+
+    override suspend fun updateTasksInCategory(categoryId: Int, newCategory: CategoryModel) {
+        getAll().forEach {
+            if (it.categoryId == categoryId) {
+                val task = getItem(it.id)
+                task.categoryId = newCategory.id!!
+                task.categoryName = newCategory.name
+                update(task)
+            }
         }
     }
 

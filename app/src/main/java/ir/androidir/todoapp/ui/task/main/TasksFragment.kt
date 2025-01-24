@@ -17,6 +17,7 @@ import ir.androidir.todoapp.ui.base.BaseViewBehaviour
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.utils.ext.openAddBsh
+import ir.androidir.todoapp.utils.ext.unit
 
 class TasksFragment : BaseViewBehaviour.BaseTasksFragment() {
     private lateinit var binding: FragmentTasksBinding
@@ -28,7 +29,7 @@ class TasksFragment : BaseViewBehaviour.BaseTasksFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): Pair<View, TaskRecyclersBinding> {
-        BottomNavEvent.navigationEnabled(true)     //BottomNav should be visible in this fragment
+        BottomNavEvent.navigationEnabled(true)     // BottomNav should be visible in this fragment
 
         binding = FragmentTasksBinding.inflate(layoutInflater)
         return Pair(binding.root, binding.include)
@@ -48,7 +49,7 @@ class TasksFragment : BaseViewBehaviour.BaseTasksFragment() {
     }
 
     override fun clickEvents() {
-        binding.floatingActionButton.setOnClickListener { openAddBsh() }
+        binding.fabAdd.setOnClickListener { openAddBsh() }
 
         binding.layoutTop.txtSeeAll.setOnClickListener {
             viewModel.radioState = RadioState.All
@@ -61,13 +62,10 @@ class TasksFragment : BaseViewBehaviour.BaseTasksFragment() {
         }
     }
 
-    override fun onAdaptersInit() {
-        setReviewBoxesCount(binding.layoutTop.taskRadioInclude)
-    }
+    override fun onAdaptersInit() = setReviewBoxesCount(binding.layoutTop.taskRadioInclude).unit()
 
-    override fun checkEvent(item: UiTask) {
-        setReviewBoxesCount(binding.layoutTop.taskRadioInclude)
-    }
+    override fun checkEvent(item: UiTask) = setReviewBoxesCount(binding.layoutTop.taskRadioInclude).unit()
+
 
     override fun clickOnTaskEvent(item: UiTask) =
         findNavController().navigate(TasksFragmentDirections.actionTaskFragment(item.id))

@@ -59,7 +59,7 @@
         android:label="CategoryFragment"
         tools:layout="@layout/fragment_category">
         <action
-            android:id="@+id/action_categoryFragment_to_addCategoryFragment"
+            android:id="@+id/actionAddCategory"
             app:destination="@id/addCategoryFragment" />
     </fragment>
     <fragment
@@ -106,6 +106,10 @@
         <action
             android:id="@+id/action_addCategoryFragment_to_pickColorBottomSheet"
             app:destination="@id/pickColorBottomSheet" />
+        <argument
+            android:name="updateId"
+            app:argType="integer"
+            android:defaultValue="-1" />
     </dialog>
     <dialog
         android:id="@+id/pickColorBottomSheet"

@@ -15,6 +15,7 @@ import ir.androidir.todoapp.ui.base.BaseViewBehaviour
 import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
+import ir.androidir.todoapp.ui.event.dialogEvents.CategoryOnClickEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
@@ -61,7 +62,7 @@ class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCatego
     }
 
     private fun addCategory() =
-        findNavController().navigate(R.id.action_categoryFragment_to_addCategoryFragment)
+        findNavController().navigate(R.id.actionAddCategory)
 
     private fun setToolbar() =
         binding.materialToolbar2.setHomeButton { findNavController().popBackStack() }
@@ -75,8 +76,21 @@ class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCatego
     }
 
     override fun onClicked(item: UiCategory) {
-        taskViewModel.categoryFilter = item
-        findNavController().navigate(R.id.allTasksFragment)
+        if (item.id != 0){
+            dialogService.showCategoryOnClickDialog(requireContext(), object : CategoryOnClickEvent {
+                override fun onClick(update: Boolean) {
+                    if (update)
+                        findNavController().navigate(CategoryFragmentDirections.actionAddCategory(item.id))
+                    else {
+                        taskViewModel.categoryFilter = item
+                        findNavController().navigate(R.id.allTasksFragment)
+                    }
+                }
+            })
+        } else {
+            taskViewModel.categoryFilter = item
+            findNavController().navigate(R.id.allTasksFragment)
+        }
     }
 
     override fun onDelete(id: Int) =

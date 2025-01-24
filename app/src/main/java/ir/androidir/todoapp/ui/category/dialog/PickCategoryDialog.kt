@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.category
+package ir.androidir.todoapp.ui.category.dialog
 
 import android.content.Context
 import android.graphics.Color
@@ -10,13 +10,14 @@ import ir.androidir.todoapp.databinding.DialogPickCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.adapter.CategoryAdapter
 import ir.androidir.todoapp.ui.base.BaseViewBehaviour
+import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 
-class DialogPickCategory(
+class PickCategoryDialog(
     private val viewModel: CategoryViewModel,
     private val event: PickCategoryEvent,
     context: Context
@@ -43,7 +44,7 @@ class DialogPickCategory(
 
     private fun initAdapter() =lifecycleScope.launchOnIO {
         viewModel.recyclerItems.collect {
-            val adapter = CategoryAdapter(this@DialogPickCategory,false)
+            val adapter = CategoryAdapter(this@PickCategoryDialog,false)
             launchOnMain { binding.recycler.setMyAdapter(adapter) }
             adapter.submitData(it)
         }

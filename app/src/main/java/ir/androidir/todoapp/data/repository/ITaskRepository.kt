@@ -1,6 +1,7 @@
 package ir.androidir.todoapp.data.repository
 
 import androidx.lifecycle.MutableLiveData
+import ir.androidir.todoapp.data.local.database.model.CategoryModel
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.TaskLayouts
@@ -31,4 +32,6 @@ interface ITaskRepository : BaseRepository<UiTask, TaskModel> {
     suspend fun setVisibleRecyclers(data: List<UiTask>? = null, radioState: RadioState)
 
     suspend fun deleteCategoryFromTasks(categoryId: Int)
+
+    suspend fun updateTasksInCategory(categoryId: Int,newCategory: CategoryModel)
 }

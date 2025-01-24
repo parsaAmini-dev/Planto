@@ -43,10 +43,15 @@ class CategoryViewModel(
     }
 
     suspend fun addCategory(category: CategoryModel) = categoryRepository.add(category)
+    suspend fun updateCategory(category: CategoryModel) = categoryRepository.update(category).also {
+        taskRepository.updateTasksInCategory(category.id!!, category)
+    }
+
+    suspend fun getCategory(id: Int): CategoryModel = categoryRepository.getItem(id)
     suspend fun deleteCategory(id: Int) {
         categoryRepository.delete(id)
         taskRepository.deleteCategoryFromTasks(id)
-        categoryRepository.refreshCategoryTasks(taskRepository.getAll().map { it.toEntity() },0)
+        categoryRepository.refreshCategoryTasks(taskRepository.getAll().map { it.toEntity() }, 0)
     }
 
     fun triggerRefresh() = _refreshTrigger.postValue(true)

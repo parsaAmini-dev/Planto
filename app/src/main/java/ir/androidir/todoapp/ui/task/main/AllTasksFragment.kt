@@ -13,6 +13,8 @@ import ir.androidir.todoapp.ui.base.BaseViewBehaviour
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
+import ir.androidir.todoapp.utils.ext.openAddBsh
+import ir.androidir.todoapp.utils.ext.unit
 import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.ext.views.setHomeButton
 
@@ -33,9 +35,6 @@ class AllTasksFragment : BaseViewBehaviour.BaseTasksFragment() {
         return Pair(binding.root, binding.recyclersInclude)
     }
 
-    override fun clickOnTaskEvent(item: UiTask) =
-        findNavController().navigate(AllTasksFragmentDirections.taskFragment(item.id))
-
     override fun viewCreated(view: View, savedInstanceState: Bundle?) {
         super.viewCreated(view, savedInstanceState)
 
@@ -43,22 +42,27 @@ class AllTasksFragment : BaseViewBehaviour.BaseTasksFragment() {
             fromTasks = false
 
 
+        setUpCategoryFilter(
+            binding.includeCategory,
+            binding.taskRadioInclude,
+            pickCategoryEvent
+        )
+        initTaskRadio(binding.taskRadioInclude, radioManager)
+        setToolbar()
+
+
         // If previous backstack fragment is something else than tasksFragment
         // category filtering must be disabled
-        if (fromTasks)
-            setUpCategoryFilter(
-                binding.includeCategory,
-                binding.taskRadioInclude,
-                pickCategoryEvent
-            )
-        else
+        if (!fromTasks)
             binding.includeCategory.root.isGone(true)
-
-
-        initTaskRadio(binding.taskRadioInclude, radioManager)
-
-        setToolbar()
     }
+
+    override fun clickEvents() {
+        binding.fabAdd.setOnClickListener { openAddBsh() }
+    }
+
+    override fun clickOnTaskEvent(item: UiTask) =
+        findNavController().navigate(AllTasksFragmentDirections.taskFragment(item.id))
 
     private fun setToolbar() {
         if (fromTasks)
@@ -68,6 +72,10 @@ class AllTasksFragment : BaseViewBehaviour.BaseTasksFragment() {
             findNavController().popBackStack()
         }
     }
+
+    override fun onAdaptersInit() = setReviewBoxesCount(binding.taskRadioInclude).unit()
+
+    override fun checkEvent(item: UiTask) = setReviewBoxesCount(binding.taskRadioInclude).unit()
 
     override fun onDestroy() {
         super.onDestroy()

@@ -47,4 +47,7 @@
     <string name="open_setting">Open setting</string>
     <string name="chinese_phone_guide">For the alarm to work properly,you need to open setting and enable this application in the list there</string>
     <string name="delete_category">Delete category?</string>
+    <string name="change_this_category">Change This Category</string>
+    <string name="see_tasks">See tasks</string>
+    <string name="update_category">Update category</string>
 </resources>
