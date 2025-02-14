@@ -66,7 +66,19 @@
         app:layout_constraintStart_toEndOf="@+id/materialDivider2"
         app:layout_constraintTop_toTopOf="@+id/layoutCategory"
         app:srcCompat="@drawable/ic_calender"
-        app:tint="@color/md_theme_onPrimaryContainer" />
+        app:tint="@color/md_theme_primary" />
+
+    <TextView
+        android:id="@+id/txtDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="None"
+        android:textStyle="bold"
+        android:textColor="@color/md_theme_primary"
+        app:layout_constraintBottom_toBottomOf="@+id/imgDate"
+        app:layout_constraintStart_toEndOf="@+id/imgDate"
+        app:layout_constraintTop_toTopOf="@+id/imgDate" />
 
 
     <com.google.android.material.divider.MaterialDivider
@@ -79,30 +91,30 @@
         app:layout_constraintTop_toTopOf="@id/layoutCategory" />
 
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/imgSuggetion"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintBottom_toBottomOf="@+id/imgDate"
-        app:layout_constraintStart_toEndOf="@+id/materialDivider3"
-        app:layout_constraintTop_toTopOf="@+id/imgDate"
-        app:srcCompat="@drawable/ic_suggestions"
-        app:tint="@color/md_theme_onPrimaryContainer" />
+<!--    <com.google.android.material.imageview.ShapeableImageView-->
+<!--        android:id="@+id/imgSuggestion"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginStart="16dp"-->
+<!--        android:layout_marginTop="16dp"-->
+<!--        android:layout_marginBottom="16dp"-->
+<!--        android:clickable="true"-->
+<!--        android:focusable="true"-->
+<!--        app:layout_constraintBottom_toBottomOf="@+id/imgDate"-->
+<!--        app:layout_constraintStart_toEndOf="@+id/materialDivider3"-->
+<!--        app:layout_constraintTop_toTopOf="@+id/imgDate"-->
+<!--        app:srcCompat="@drawable/ic_suggestions"-->
+<!--        app:tint="@color/md_theme_onPrimaryContainer" />-->
 
 
-    <com.google.android.material.divider.MaterialDivider
-        android:id="@+id/materialDivider3"
-        android:layout_width="1dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="16dp"
-        app:layout_constraintBottom_toBottomOf="@+id/layoutCategory"
-        app:layout_constraintStart_toEndOf="@+id/imgDate"
-        app:layout_constraintTop_toTopOf="@+id/layoutCategory" />
+<!--    <com.google.android.material.divider.MaterialDivider-->
+<!--        android:id="@+id/materialDivider3"-->
+<!--        android:layout_width="1dp"-->
+<!--        android:layout_height="0dp"-->
+<!--        android:layout_marginStart="16dp"-->
+<!--        app:layout_constraintBottom_toBottomOf="@+id/layoutCategory"-->
+<!--        app:layout_constraintStart_toEndOf="@+id/imgDate"-->
+<!--        app:layout_constraintTop_toTopOf="@+id/layoutCategory" />-->
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAdd"

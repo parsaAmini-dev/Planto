@@ -70,16 +70,22 @@ class CalendarView(private val calendarLayout: CalendarViewBinding) : MonthDaysE
         }
         // Recycler view touch event must be set separately
         calendarLayout.recyclerMonthDays.setOnTouchListener { _, event ->
-            gestureDetector.onTouchEvent(event) // Pass touch events to GestureDetector
+            gestureDetector.onTouchEvent(event)
             true
         }
 
         swipeGestureEvent.observeForever {
             when (it) {
                 SwipeGesture.Right -> changeCurrentDate(SimpleDate(month = -1))
+
                 SwipeGesture.Left -> changeCurrentDate(SimpleDate(month = 1))
+
                 else -> {}
             }
+
+            // Clear Gesture events to prevent conflicts
+            if (it != SwipeGesture.None)
+                SwipeGestureEvents.swipeGestureEvent(SwipeGesture.None)
         }
     }
 

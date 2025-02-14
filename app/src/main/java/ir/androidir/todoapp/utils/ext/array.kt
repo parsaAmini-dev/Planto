@@ -35,7 +35,7 @@ fun List<NoteModel>.toUiNoteList(): List<UiNote> {
 
 fun List<UiTask>.sortTasks(): List<UiTask> = this.sortedBy {
     it.isMarked
-    it.date
+//    it.date
 }.reversed().toArrayList()
 
 fun List<UiTask>.filterCategory(filter: UiCategory?): List<UiTask> = if (filter.isNotNull()) {

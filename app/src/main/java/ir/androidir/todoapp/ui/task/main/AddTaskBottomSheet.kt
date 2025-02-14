@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import ir.androidir.todoapp.R
@@ -12,16 +13,19 @@ import ir.androidir.todoapp.databinding.FragmentAddTaskBinding
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
+import ir.androidir.todoapp.ui.event.dialogEvents.PickDateEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
-import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.isNotNull
 import ir.androidir.todoapp.utils.ext.launchOnIO
+import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.ext.views.showKeyboard
+import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 import ir.androidir.todoapp.utils.simpleDate.now
+import ir.androidir.todoapp.utils.simpleDate.toDateString
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
-class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
+class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent, PickDateEvent {
     private lateinit var binding: FragmentAddTaskBinding
     private var thisCategory = UiCategory(0)
     private val taskViewModel: TaskViewModel by activityViewModel()
@@ -39,15 +43,42 @@ class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.textInputLayout.editText?.showKeyboard()    // set focus on edit text as soon as bsh opened
         thisCategory =
             taskViewModel.categoryFilter ?: UiCategory(0, getString(R.string.no_category))
-        binding.txtCategory.text =
-            taskViewModel.categoryFilter?.name ?: getString(R.string.no_category)
 
 
         checkArguments()
+        setDate(taskDate)
+        setUi()
         clickers()
+    }
+
+    private fun setUi() {
+        // set focus on edit text as soon as bsh opened
+        binding.textInputLayout.editText?.showKeyboard()
+
+        binding.txtCategory.text =
+            taskViewModel.categoryFilter?.name ?: getString(R.string.no_category)
+    }
+
+    private fun setDate(date: SimpleDate) {
+        taskDate = date
+        val color = if (!date.isDateNone()) {
+            binding.txtDate.isGone(false)
+            R.color.md_theme_primary
+        } else {
+            binding.txtDate.isGone(true)
+            R.color.md_theme_onSurface
+        }
+
+        binding.imgDate.setColorFilter(
+            ContextCompat.getColor(
+                requireContext(),
+                color
+            )
+        )
+
+        binding.txtDate.text = date.toDateString()
     }
 
     private fun checkArguments() = AddTaskBottomSheetArgs.fromBundle(requireArguments()).data.let {
@@ -67,7 +98,13 @@ class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
         }
 
         // Choose due date
-        binding.imgDate.setOnClickListener {}
+        binding.imgDate.setOnClickListener {
+            dialogService.showDatePicker(requireContext(), this)
+        }
+
+        binding.txtDate.setOnClickListener {
+            dialogService.showDatePicker(requireContext(), this)
+        }
     }
 
     private fun addTask() {
@@ -84,10 +121,13 @@ class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
         date = taskDate
     )
 
-    override fun onPickCategory(category: UiCategory) = setCategory(category)
-
     private fun setCategory(item :UiCategory) {
         binding.txtCategory.text = item.name
         thisCategory = item
     }
+
+    override fun onPickCategory(category: UiCategory) = setCategory(category)
+
+    // Date picker event
+    override fun onClicked(item: SimpleDate) = setDate(item)
 }

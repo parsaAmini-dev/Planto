@@ -44,5 +44,4 @@ class PickDateDialog(private val event: PickDateEvent, context: Context) : Alert
             dismiss()
         }
     }
-
 }
