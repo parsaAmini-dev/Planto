@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.adapter
+package ir.androidir.todoapp.ui.adapter.recyclers
 
 import android.view.LayoutInflater
 import android.view.ViewGroup

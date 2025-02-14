@@ -43,8 +43,6 @@ class AddCategoryBottomSheet : BottomSheetDialogFragment() {
         isUpdateMode()
         setUi()
         clickEvents()
-
-        debugLog("category = $thisCategory")
     }
 
     private fun isUpdateMode() {
@@ -52,7 +50,6 @@ class AddCategoryBottomSheet : BottomSheetDialogFragment() {
         updateId = updateIdArg
         isUpdate = updateIdArg > 0
 
-        debugLog("update id = $updateId  isUpdate = $isUpdate")
         if (isUpdate) getCategoryItem()
     }
 

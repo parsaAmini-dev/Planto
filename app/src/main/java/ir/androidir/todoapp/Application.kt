@@ -43,6 +43,7 @@ import ir.androidir.todoapp.ui.suggestion.SuggestionsViewModel
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.constatns.ALARM_CHANEL
 import ir.androidir.todoapp.utils.constatns.NOTIFICATION_CHANEL_ID
+import net.time4j.android.ApplicationStarter
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.context.startKoin
@@ -51,7 +52,7 @@ import org.koin.dsl.module
 class Application : Application() {
     override fun onCreate() {
         super.onCreate()
-
+        ApplicationStarter.initialize(this, true)
         setupNotificationManager()
 
 

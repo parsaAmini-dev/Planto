@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import ir.androidir.todoapp.R
+import ir.androidir.todoapp.utils.simpleDate.now
 
 fun startTimer(time:Long,block: () -> Unit) =
     Handler(Looper.getMainLooper()).postDelayed({ block() }, time)
@@ -25,3 +26,4 @@ fun isDeviceChinese(): Boolean =
         Build.MANUFACTURER.equals("huawei", ignoreCase = true) -> true
         else -> false
     }
+

@@ -34,20 +34,11 @@ fun SimpleDate.toGeorgian(): SimpleDate {
     )
 }
 
-fun SimpleDate.isBefore(other: SimpleDate): Boolean {
-    if (this.isDateNone()) return false
-    if (this.year < other.year) return true
-    if (this.month < other.month) return true
-    if (this.day < other.day) return true
-    return false
-}
+fun SimpleDate.isBefore(other: SimpleDate): Boolean =
+    this.toMillisecond() < other.toMillisecond() && !isDateNone()
 
-fun SimpleDate.isAfter(other: SimpleDate): Boolean {
-    if (this.year > other.year) return true
-    if (this.month > other.month) return true
-    if (this.day > other.day) return true
-    return false
-}
+fun SimpleDate.isAfter(other: SimpleDate): Boolean =
+    this.toMillisecond() > other.toMillisecond() || isDateNone()
 
 fun SimpleDate.toDateString(): String = "${this.year}/${this.month}/${this.day}"
 
@@ -63,4 +54,20 @@ fun SimpleDate.toTaskTime(): TaskTime = when {
     this == now -> Present
     this.isBefore(now) -> Past
     else -> Future
+}
+
+fun SimpleDate.getMonthName() = when (month) {
+    1 -> "فروردین"
+    2 -> "اردیبهشت"
+    3 -> "خرداد"
+    4 -> "تیر"
+    5 -> "مرداد"
+    6 -> "شهریور"
+    7 -> "مهر"
+    8 -> "آبان"
+    9 -> "آذر"
+    10 -> "دی"
+    11 -> "بهمن"
+    12 -> "اسفند"
+    else -> ""
 }

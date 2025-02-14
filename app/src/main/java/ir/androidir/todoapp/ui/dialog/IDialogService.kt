@@ -3,6 +3,7 @@ package ir.androidir.todoapp.ui.dialog
 import android.content.Context
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.event.dialogEvents.CategoryOnClickEvent
+import ir.androidir.todoapp.ui.event.dialogEvents.PickDateEvent
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 
 interface IDialogService {
@@ -16,4 +17,5 @@ interface IDialogService {
     )
     fun showChineseManufacturerDialog(context: Context,event: () -> Unit)
     fun showCategoryOnClickDialog(context: Context,event: CategoryOnClickEvent)
+    fun showDatePicker(context: Context,event: PickDateEvent)
 }

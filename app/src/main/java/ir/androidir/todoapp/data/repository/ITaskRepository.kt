@@ -8,6 +8,7 @@ import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.info.TaskInfo
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
+import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 
 interface ITaskRepository : BaseRepository<UiTask, TaskModel> {
     val visibleRecyclers: MutableLiveData<Map<TaskLayouts, Boolean>>
@@ -20,6 +21,9 @@ interface ITaskRepository : BaseRepository<UiTask, TaskModel> {
             )
         )
     var filterCategory: UiCategory?
+    var dateFilter: SimpleDate?
+
+    suspend fun getRawData() :List<TaskModel>
 
     // mark or unmark task item
     suspend fun markTask(id: Int, value: Boolean)

@@ -24,6 +24,7 @@ import ir.androidir.todoapp.domain.permission.service.IPermissionService
 import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
+import ir.androidir.todoapp.ui.event.dialogEvents.PickDateEvent
 import ir.androidir.todoapp.ui.message.ISnackBarService
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.DelayCounter
@@ -37,7 +38,7 @@ import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 @SuppressLint("SetTextI18n")
-open class TaskFragment : Fragment(), PickCategoryEvent {
+open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
     private lateinit var binding: FragmentTaskBinding
     private lateinit var ui: TaskFragmentUi
     private var newItem = false
@@ -89,6 +90,9 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
         }
         categoryLayout.setOnClickListener { pickCategory() }
         alarmLayout.setOnClickListener { setAlarm() }
+        dateLayout.setOnClickListener {
+            dialogService.showDatePicker(requireContext(), this@TaskFragment)
+        }
 
 
         alarmDisbandLayout.setOnClickListener {
@@ -207,5 +211,11 @@ open class TaskFragment : Fragment(), PickCategoryEvent {
             if (newItem) addItem(taskItem)
             else updateItem(taskItem)
         }
+    }
+
+    // Pick date event
+    override fun onClicked(item: SimpleDate) {
+        taskItem.date = item
+        ui.setDateUi()
     }
 }

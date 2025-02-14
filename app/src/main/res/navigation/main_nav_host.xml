@@ -51,6 +51,11 @@
         <action
             android:id="@+id/action_addTaskBottomSheet_to_categoryFragment"
             app:destination="@id/categoryFragment" />
+        <argument
+            android:name="data"
+            app:argType="ir.androidir.todoapp.utils.simpleDate.SimpleDate"
+            app:nullable="true"
+            android:defaultValue="@null" />
 
     </dialog>
     <fragment
@@ -92,7 +97,14 @@
         android:id="@+id/calenderFragment"
         android:name="ir.androidir.todoapp.ui.calender.CalendarFragment"
         android:label="fragment_calender"
-        tools:layout="@layout/fragment_calendar" />
+        tools:layout="@layout/fragment_calendar" >
+        <action
+            android:id="@+id/actionTaskFragment"
+            app:destination="@id/taskFragment" />
+        <action
+            android:id="@+id/action_calenderFragment_to_addTaskBottomSheet"
+            app:destination="@id/addTaskBottomSheet" />
+    </fragment>
     <fragment
         android:id="@+id/profileFragment"
         android:name="ir.androidir.todoapp.ui.profile.ProfileFragment"

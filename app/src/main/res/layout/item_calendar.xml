@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="26dp"
+    android:layout_height="26dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
+    android:layout_marginStart="6dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/todayShape"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:strokeColor="@color/md_theme_primary"
+        app:cardCornerRadius="24dp"
+        android:visibility="gone"/>
+
+    <View
+        android:id="@+id/selectedCircle"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/checked_day"/>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txtDay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="1" />
+
+
+</FrameLayout>
+
+

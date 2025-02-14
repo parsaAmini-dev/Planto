@@ -6,6 +6,7 @@ import ir.androidir.todoapp.utils.constatns.HOUR_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.MINUTE_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.MONTH_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.YEAR_TO_MILLISECONDS
+import ir.androidir.todoapp.utils.ext.debugLog
 import kotlinx.parcelize.Parcelize
 import java.util.Calendar
 
@@ -17,7 +18,7 @@ data class SimpleDate(
     var year: Int = 0,
     var min: Int = 0,
     var hour: Int = 0
-) :Parcelable {
+) : Parcelable, Comparable<Any> {
     fun isNow(): Boolean =
         this.year == now.year && this.month == now.month && this.day == now.day
 
@@ -31,7 +32,7 @@ data class SimpleDate(
         return time
     }
 
-    fun isDateNone(): Boolean = day == 0 && month == 0 && year == 0 && min == 0 && hour == 0
+    fun isDateNone(): Boolean = day == 0 && month == 0 && year == 0
 
     operator fun minus(value: SimpleDate): SimpleDate =
         SimpleDate(
@@ -70,4 +71,12 @@ data class SimpleDate(
             )
         }
     }
+
+    override fun compareTo(other: Any): Int =
+        when {
+            this.isDateNone() -> -2
+            this.isAfter(other as SimpleDate) -> 1
+            this.isBefore(other) -> -1
+            else -> 0
+        }
 }

@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.base
+package ir.androidir.todoapp.ui.base.view
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -48,6 +48,10 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
         super.onViewCreated(view, savedInstanceState)
         viewModel.observeEvents()
 
+        if (findNavController().previousBackStackEntry?.destination?.id == R.id.calenderFragment) {
+            viewModel.dateFilter = null
+            viewModel.triggerRefresh()
+        }
 
         observeRefreshTrigger()
         clickEvents()
@@ -57,7 +61,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
     }
 
     private fun observeRefreshTrigger() = viewModel.refreshTrigger.observeForever {
-        if (it) onObserveRefreshTrigger()      // If statement prevents recycler views to be loaded twice
+        if (it) onObserveRefreshTrigger()
     }
 
     private fun initAdapters() {

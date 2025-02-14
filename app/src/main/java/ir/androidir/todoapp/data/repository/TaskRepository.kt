@@ -15,8 +15,10 @@ import ir.androidir.todoapp.domain.info.TaskInfo
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.utils.ext.filterCategory
+import ir.androidir.todoapp.utils.ext.filterDate
 import ir.androidir.todoapp.utils.ext.isNull
 import ir.androidir.todoapp.utils.ext.sortTasks
+import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 import ir.androidir.todoapp.utils.simpleDate.isAfter
 import ir.androidir.todoapp.utils.simpleDate.isBefore
 import ir.androidir.todoapp.utils.simpleDate.now
@@ -33,6 +35,8 @@ class TaskRepository(
         )
     )
     override var filterCategory: UiCategory? = null
+    override var dateFilter: SimpleDate? = null
+
 
     override suspend fun getTaskInfo(): TaskInfo {
         val dataList = getAll()
@@ -90,9 +94,9 @@ class TaskRepository(
                     else {
                         when {
                             it.date.isNow() -> today = true
+                            it.date.isDateNone() -> future = true
                             it.date.isBefore(now) -> past = true
                             it.date.isAfter(now) -> future = true
-                            it.date.isDateNone() -> future = true
                         }
                     }
                 }
@@ -130,8 +134,10 @@ class TaskRepository(
 
     override suspend fun markTask(id: Int, value: Boolean) = dataSource.markTask(id, value)
     override suspend fun checkTask(id: Int, value: Boolean) = dataSource.checkTask(id, value)
+    override suspend fun getRawData(): List<TaskModel> = dataSource.getAll()
     override suspend fun getAll(): List<UiTask> =
-        dataSource.getAll().map { it.toUi() }.filterCategory(filterCategory).sortTasks()
+        dataSource.getAll().map { it.toUi() }.filterCategory(filterCategory).filterDate(dateFilter)
+            .sortTasks()
     override suspend fun getItem(id: Int): TaskModel =
         if ((id) > 0) dataSource.getItem(id) else TaskModel()        // make a new item if the passed id is < 0
     override suspend fun add(model: TaskModel) = dataSource.add(model)

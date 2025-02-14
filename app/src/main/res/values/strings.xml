@@ -50,4 +50,5 @@
     <string name="change_this_category">Change This Category</string>
     <string name="see_tasks">See tasks</string>
     <string name="update_category">Update category</string>
+    <string name="without_date">Without Date</string>
 </resources>

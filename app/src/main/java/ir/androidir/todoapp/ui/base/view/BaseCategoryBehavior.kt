@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.base
+package ir.androidir.todoapp.ui.base.view
 
 import ir.androidir.todoapp.ui.category.CategoryViewModel
 

@@ -41,3 +41,13 @@ internal val listColor = arrayListOf(
     R.color.white,
     R.color.black
 )
+
+internal val WeekDays = listOf(
+    "ش",
+    "ی",
+    "د",
+    "س",
+    "چ",
+    "پ",
+    "ج"
+)

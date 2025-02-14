@@ -2,6 +2,7 @@ package ir.androidir.todoapp.ui.dialog
 
 import android.content.Context
 import ir.androidir.todoapp.ui.alarm.IShowTimePickerDialog
+import ir.androidir.todoapp.ui.calender.component.PickDateDialog
 import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.category.dialog.CategoryOnClickDialog
 import ir.androidir.todoapp.ui.category.dialog.PickCategoryDialog
@@ -9,6 +10,7 @@ import ir.androidir.todoapp.ui.dialog.ui.buildChinesePhoneDialog
 import ir.androidir.todoapp.ui.dialog.ui.buildSimpleDialog
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.event.dialogEvents.CategoryOnClickEvent
+import ir.androidir.todoapp.ui.event.dialogEvents.PickDateEvent
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 
 class DialogServiceImpl(
@@ -29,4 +31,7 @@ class DialogServiceImpl(
 
     override fun showCategoryOnClickDialog(context: Context, event: CategoryOnClickEvent) =
         CategoryOnClickDialog(event, context).show()
+
+    override fun showDatePicker(context: Context, event: PickDateEvent) =
+        PickDateDialog(event, context).show()
 }

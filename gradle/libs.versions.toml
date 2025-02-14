@@ -19,6 +19,7 @@ navigationSafeArgsGradlePlugin = "2.8.4"
 navigationUiKtx = "2.8.4"
 pagingRuntimeKtx = "3.3.4"
 room = "2.6.1"
+time4jExt = "4.8-2021a"
 workRuntimeKtxVersion = "2.10.0"
 
 [libraries]
@@ -41,6 +42,8 @@ androidx-activity = { group = "androidx.activity", name = "activity", version.re
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 navigation-fragment-ktx = { module = "androidx.navigation:navigation-fragment-ktx", version.ref = "navigationFragmentKtxVersion" }
 room = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+time4j-android = { module = "net.time4j:time4j-android", version.ref = "time4jExt" }
+time4j-ext = { module = "net.time4j:time4j-ext", version.ref = "time4jExt" }
 work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtxVersion" }
 
 [plugins]

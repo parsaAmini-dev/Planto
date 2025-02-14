@@ -76,4 +76,7 @@ dependencies {
 
     //WorkManager =>
     implementation( libs.work.runtime.ktx)
+
+    //Jalali date =>
+    implementation(libs.time4j.android)
 }

@@ -10,13 +10,11 @@ import ir.androidir.todoapp.databinding.FragmentTasksBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
 import ir.androidir.todoapp.domain.enums.BottomNavFragment.Tasks
 import ir.androidir.todoapp.domain.enums.RadioState
-import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.ui.base.BaseTasksFragment
-import ir.androidir.todoapp.ui.base.BaseViewBehaviour
+import ir.androidir.todoapp.ui.base.view.BaseViewBehaviour
 import ir.androidir.todoapp.ui.component.TaskRadioManager
+import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
-import ir.androidir.todoapp.utils.ext.openAddBsh
 import ir.androidir.todoapp.utils.ext.unit
 
 class TasksFragment : BaseViewBehaviour.BaseTasksFragment() {
@@ -49,7 +47,7 @@ class TasksFragment : BaseViewBehaviour.BaseTasksFragment() {
     }
 
     override fun clickEvents() {
-        binding.fabAdd.setOnClickListener { openAddBsh() }
+        binding.fabAdd.setOnClickListener { findNavController().navigate(R.id.addTaskBottomSheet) }
 
         binding.layoutTop.txtSeeAll.setOnClickListener {
             viewModel.radioState = RadioState.All

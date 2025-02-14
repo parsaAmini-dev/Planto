@@ -9,8 +9,8 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentFilterCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
-import ir.androidir.todoapp.ui.adapter.CategoryAdapter
-import ir.androidir.todoapp.ui.base.BaseViewBehaviour
+import ir.androidir.todoapp.ui.adapter.recyclers.CategoryAdapter
+import ir.androidir.todoapp.ui.base.view.BaseViewBehaviour
 import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent

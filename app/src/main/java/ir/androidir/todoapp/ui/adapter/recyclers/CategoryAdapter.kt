@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.adapter
+package ir.androidir.todoapp.ui.adapter.recyclers
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -9,9 +9,11 @@ import ir.androidir.todoapp.databinding.ItemCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
 import ir.androidir.todoapp.utils.callback.CategoryDiffCallback
+import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.views.getString
 import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.ext.views.setColorCompat
+import java.util.Calendar
 
 class CategoryAdapter(
     private val event: CategoryEvent,
@@ -21,13 +23,19 @@ class CategoryAdapter(
     inner class CategoryViewHolder(private val binding: ItemCategoryBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
+        private var time = 0L
+
+        init {
+            time = Calendar.getInstance().timeInMillis
+        }
+
         fun bindData(item: UiCategory) {
             binding.txtCategory.text =
                 if (item.id != 0) item.name else getString(R.string.no_category)
             binding.imgCategory.setColorCompat(item.picColor)
             binding.itemCount.text = item.tasksCount.toString()
 
-            binding.imgDelete.isGone(item.id == 0 || !deleteAvailable)      // NoCategory cannot be delete
+            binding.imgDelete.isGone(item.id == 0 || !deleteAvailable)      // "NoCategory" cannot be delete
 
             itemView.setOnClickListener {
                 event.onClicked(item)

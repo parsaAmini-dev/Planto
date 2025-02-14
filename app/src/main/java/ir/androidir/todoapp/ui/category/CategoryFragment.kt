@@ -10,8 +10,8 @@ import androidx.navigation.fragment.findNavController
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
-import ir.androidir.todoapp.ui.adapter.CategoryAdapter
-import ir.androidir.todoapp.ui.base.BaseViewBehaviour
+import ir.androidir.todoapp.ui.adapter.recyclers.CategoryAdapter
+import ir.androidir.todoapp.ui.base.view.BaseViewBehaviour
 import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.event.BottomNavEvent
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent

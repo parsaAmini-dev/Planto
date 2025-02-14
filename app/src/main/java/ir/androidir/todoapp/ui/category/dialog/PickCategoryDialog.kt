@@ -8,8 +8,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.lifecycle.lifecycleScope
 import ir.androidir.todoapp.databinding.DialogPickCategoryBinding
 import ir.androidir.todoapp.domain.model.UiCategory
-import ir.androidir.todoapp.ui.adapter.CategoryAdapter
-import ir.androidir.todoapp.ui.base.BaseViewBehaviour
+import ir.androidir.todoapp.ui.adapter.recyclers.CategoryAdapter
+import ir.androidir.todoapp.ui.base.view.BaseViewBehaviour
 import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.event.adapterEvents.CategoryEvent
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
@@ -21,7 +21,7 @@ class PickCategoryDialog(
     private val viewModel: CategoryViewModel,
     private val event: PickCategoryEvent,
     context: Context
-) : AlertDialog(context), CategoryEvent,BaseViewBehaviour.BaseCategoryBehavior {
+) : AlertDialog(context), CategoryEvent, BaseViewBehaviour.BaseCategoryBehavior {
     private val binding = DialogPickCategoryBinding.inflate(layoutInflater)
 
     override fun onCreate(savedInstanceState: Bundle?) {

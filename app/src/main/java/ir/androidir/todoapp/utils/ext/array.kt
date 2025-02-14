@@ -9,6 +9,7 @@ import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiNote
 import ir.androidir.todoapp.domain.model.UiTask
+import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 
 fun <T> List<T>.toArrayList(): ArrayList<T> = ArrayList(this)
 
@@ -34,6 +35,7 @@ fun List<NoteModel>.toUiNoteList(): List<UiNote> {
 
 fun List<UiTask>.sortTasks(): List<UiTask> = this.sortedBy {
     it.isMarked
+    it.date
 }.reversed().toArrayList()
 
 fun List<UiTask>.filterCategory(filter: UiCategory?): List<UiTask> = if (filter.isNotNull()) {
@@ -42,3 +44,8 @@ fun List<UiTask>.filterCategory(filter: UiCategory?): List<UiTask> = if (filter.
     lst
 } else this
 
+fun List<UiTask>.filterDate(date: SimpleDate?): List<UiTask> = if (date.isNotNull()) {
+    val lst = arrayListOf<UiTask>()
+    this.forEach { if (it.date == date) lst.add(it) }
+    lst
+} else this

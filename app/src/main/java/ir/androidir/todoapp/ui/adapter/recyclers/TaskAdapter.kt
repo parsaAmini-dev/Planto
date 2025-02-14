@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.adapter
+package ir.androidir.todoapp.ui.adapter.recyclers
 
 import android.view.LayoutInflater
 import android.view.View
@@ -7,24 +7,31 @@ import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.RecyclerView
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.ItemTaskBinding
+import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.databinding.isMarked
 import ir.androidir.todoapp.ui.databinding.isNoteAvailable
 import ir.androidir.todoapp.ui.databinding.setCheckedState
-import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.utils.callback.TaskCallback
+import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.views.getString
 import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.ext.views.setTextColorCompat
 import ir.androidir.todoapp.utils.simpleDate.isBefore
 import ir.androidir.todoapp.utils.simpleDate.now
 import ir.androidir.todoapp.utils.simpleDate.toDateString
+import java.util.Calendar
 
 class TaskAdapter(
     private val taskEvent: TaskEvent
 ) : PagingDataAdapter<UiTask, TaskAdapter.TaskViewHolder>(TaskCallback) {
     inner class TaskViewHolder(private val binding: ItemTaskBinding) :
         RecyclerView.ViewHolder(binding.root) {
+
+            private var time = 0L
+        init {
+            time = Calendar.getInstance().timeInMillis
+        }
 
         fun bindData(item: UiTask,position: Int) {
             // init views =>
@@ -40,7 +47,7 @@ class TaskAdapter(
 
             // If task time is over(Task is in the past)
             if (item.date.isBefore(now) && !item.isDone) {
-                binding.txtDueDate.setTextColorCompat(R.color.high_attention)
+                binding.txtDueDate.setTextColorCompat(R.color.md_theme_error)
                 binding.alarm.isGone(true)
             }
 

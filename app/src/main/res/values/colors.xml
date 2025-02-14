@@ -2,9 +2,7 @@
     <!--    Theme created by M3 theme builder   -->
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="faded_red">#DABA1A1A</color>
     <color name="checked_box">#862D3135</color>
-    <color name="high_attention">#B71C1C</color>
 
     <!--Category colors =>   -->
     <color name="blue1">#00B8D4</color>

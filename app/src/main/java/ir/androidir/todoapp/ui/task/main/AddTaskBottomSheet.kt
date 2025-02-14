@@ -13,16 +13,20 @@ import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
+import ir.androidir.todoapp.utils.ext.debugLog
+import ir.androidir.todoapp.utils.ext.isNotNull
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.views.showKeyboard
+import ir.androidir.todoapp.utils.simpleDate.now
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
 class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
     private lateinit var binding: FragmentAddTaskBinding
-    private var thisCategory = UiCategory()
+    private var thisCategory = UiCategory(0)
     private val taskViewModel: TaskViewModel by activityViewModel()
     private val dialogService: IDialogService by inject()
+    private var taskDate = now
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -36,11 +40,18 @@ class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.textInputLayout.editText?.showKeyboard()    // set focus on edit text as soon as bsh opened
-        thisCategory.name = getString(R.string.no_category)     // default category for all tasks is "No Category"
-        binding.txtCategory.text = getString(R.string.no_category)
+        thisCategory =
+            taskViewModel.categoryFilter ?: UiCategory(0, getString(R.string.no_category))
+        binding.txtCategory.text =
+            taskViewModel.categoryFilter?.name ?: getString(R.string.no_category)
 
 
+        checkArguments()
         clickers()
+    }
+
+    private fun checkArguments() = AddTaskBottomSheetArgs.fromBundle(requireArguments()).data.let {
+        if (it.isNotNull()) taskDate = it!!
     }
 
     /**set click events for views **/
@@ -68,8 +79,9 @@ class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent {
 
     private fun makeTask(): TaskModel = TaskModel(
         title = binding.textInputLayout.editText?.text.toString(),
-        categoryName = thisCategory.name.ifEmpty { getString(R.string.all) },
-        categoryId = thisCategory.id
+        categoryName = thisCategory.name.ifEmpty { getString(R.string.no_category) },
+        categoryId = thisCategory.id,
+        date = taskDate
     )
 
     override fun onPickCategory(category: UiCategory) = setCategory(category)

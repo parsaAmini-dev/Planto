@@ -21,6 +21,7 @@ import ir.androidir.todoapp.domain.intent.IntentManager
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.utils.ext.launchOnIO
+import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 import kotlinx.coroutines.flow.Flow
 
 class TaskViewModel(
@@ -45,6 +46,12 @@ class TaskViewModel(
         taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
 
     var needsToRefresh = false
+
+    var dateFilter: SimpleDate? = null      // null means no filter
+        set(value) {
+            taskRepository.dateFilter = value      // set the date filter in repository so data will be filtered
+            field = value
+        }
 
     /**observing liveData is only possible on main thread**/
     @MainThread
@@ -107,6 +114,6 @@ class TaskViewModel(
 
     private suspend fun refreshCategoryTasks(task: TaskModel, pastCategoryId: Int? = null) =
         categoryRepository.refreshCategoryTasks(
-            taskRepository.getAll().map { it.toEntity() }, task.categoryId, pastCategoryId, task.id
+            taskRepository.getRawData(), task.categoryId, pastCategoryId, task.id
         )
 }

@@ -8,7 +8,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import ir.androidir.todoapp.databinding.FragmentPickColorBinding
-import ir.androidir.todoapp.ui.adapter.ColorAdapter
+import ir.androidir.todoapp.ui.adapter.recyclers.ColorAdapter
 import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.event.adapterEvents.ColorEvent
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter

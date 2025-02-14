@@ -1,3 +1,5 @@
 package ir.androidir.todoapp.ui.event.adapterEvents
 
-interface ColorEvent :BaseEvent<Int>
+import ir.androidir.todoapp.ui.base.event.BaseClickEvent
+
+interface ColorEvent : BaseClickEvent<Int>
