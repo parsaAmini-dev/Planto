@@ -5,8 +5,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
-import ir.androidir.todoapp.background.alarm.IAlarmService
 import ir.androidir.todoapp.background.alarm.AlarmServiceImpl
+import ir.androidir.todoapp.background.alarm.IAlarmService
 import ir.androidir.todoapp.data.local.database.AppDataBase
 import ir.androidir.todoapp.data.local.localDatasource.CategoryLocalDataSource
 import ir.androidir.todoapp.data.local.localDatasource.ICategoryLocalDataSource
@@ -22,8 +22,6 @@ import ir.androidir.todoapp.data.repository.NoteRepository
 import ir.androidir.todoapp.data.repository.TaskRepository
 import ir.androidir.todoapp.di.databaseservice.DatabaseServiceImpl
 import ir.androidir.todoapp.di.databaseservice.IDatabaseService
-import ir.androidir.todoapp.ui.dialog.DialogServiceImpl
-import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.di.paging.PagingProvider
 import ir.androidir.todoapp.domain.intent.IntentManager
 import ir.androidir.todoapp.domain.intent.IntentManagerImpl
@@ -36,9 +34,12 @@ import ir.androidir.todoapp.ui.alarm.IShowTimePickerDialog
 import ir.androidir.todoapp.ui.alarm.ShowTimePickerDialogImpl
 import ir.androidir.todoapp.ui.category.CategoryViewModel
 import ir.androidir.todoapp.ui.component.TaskRadioManager
+import ir.androidir.todoapp.ui.dialog.DialogServiceImpl
+import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.message.ISnackBarService
 import ir.androidir.todoapp.ui.message.SnackBarServiceImpl
 import ir.androidir.todoapp.ui.note.NoteViewModel
+import ir.androidir.todoapp.ui.runtime.AppSettings
 import ir.androidir.todoapp.ui.suggestion.SuggestionsViewModel
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.constatns.ALARM_CHANEL
@@ -54,6 +55,8 @@ class Application : Application() {
         super.onCreate()
         ApplicationStarter.initialize(this, true)
         setupNotificationManager()
+        AppSettings.setAppTheme(this)
+
 
 
         val myModules = module {

@@ -116,7 +116,7 @@ class AddTaskBottomSheet : BottomSheetDialogFragment(), PickCategoryEvent, PickD
 
     private fun makeTask(): TaskModel = TaskModel(
         title = binding.textInputLayout.editText?.text.toString(),
-        categoryName = thisCategory.name.ifEmpty { getString(R.string.no_category) },
+        categoryName = thisCategory.name,
         categoryId = thisCategory.id,
         date = taskDate
     )

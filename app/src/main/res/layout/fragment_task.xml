@@ -71,6 +71,7 @@
                     android:layout_height="wrap_content"
                     android:background="@null"
                     android:src="@drawable/ic_category"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -153,8 +154,7 @@
                         android:layout_marginStart="4dp"
                         android:layout_marginEnd="4dp"
                         android:text="@string/disband"
-                        android:textColor="@color/md_theme_onSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textColor="@color/md_theme_onSurfaceVariant" />
 
                 </com.google.android.material.card.MaterialCardView>
 
@@ -164,6 +164,7 @@
                     android:layout_height="wrap_content"
                     android:background="@null"
                     android:src="@drawable/ic_calender"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -236,6 +237,7 @@
                     android:layout_height="wrap_content"
                     android:background="@null"
                     android:src="@drawable/ic_alarm"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -255,7 +257,6 @@
                     android:id="@+id/materialCardView2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
                     android:layout_marginEnd="16dp"
                     android:layout_marginBottom="8dp"
                     app:cardBackgroundColor="@color/md_theme_surfaceVariant"
@@ -297,108 +298,107 @@
                         android:layout_marginStart="4dp"
                         android:layout_marginEnd="4dp"
                         android:text="@string/disband"
-                        android:textColor="@color/md_theme_onSurfaceVariant"
-                        android:textSize="12sp" />
+                        android:textColor="@color/md_theme_onSurfaceVariant" />
 
                 </com.google.android.material.card.MaterialCardView>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-            <com.google.android.material.divider.MaterialDivider
-                android:id="@+id/divider2"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"
-                app:layout_constraintEnd_toEndOf="@+id/view"
-                app:layout_constraintStart_toStartOf="@+id/view"
-                app:layout_constraintTop_toBottomOf="@+id/calenderLayout" />
+<!--            <com.google.android.material.divider.MaterialDivider-->
+<!--                android:id="@+id/divider2"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="1dp"-->
+<!--                android:layout_marginStart="16dp"-->
+<!--                android:layout_marginTop="16dp"-->
+<!--                android:layout_marginEnd="16dp"-->
+<!--                app:layout_constraintEnd_toEndOf="@+id/view"-->
+<!--                app:layout_constraintStart_toStartOf="@+id/view"-->
+<!--                app:layout_constraintTop_toBottomOf="@+id/calenderLayout" />-->
 
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/noteLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/divider3">
+<!--            <androidx.constraintlayout.widget.ConstraintLayout-->
+<!--                android:id="@+id/noteLayout"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginStart="16dp"-->
+<!--                android:layout_marginTop="16dp"-->
+<!--                app:layout_constraintStart_toStartOf="parent"-->
+<!--                app:layout_constraintTop_toBottomOf="@+id/divider3">-->
 
-                <androidx.appcompat.widget.AppCompatImageButton
-                    android:id="@+id/appCompatImageButton5"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@null"
-                    android:src="@drawable/ic_note"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+<!--                <androidx.appcompat.widget.AppCompatImageButton-->
+<!--                    android:id="@+id/appCompatImageButton5"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:background="@null"-->
+<!--                    android:src="@drawable/ic_note"-->
+<!--                    app:layout_constraintStart_toStartOf="parent"-->
+<!--                    app:layout_constraintTop_toTopOf="parent" />-->
 
-                <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/textView4"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="@string/note"
-                    android:textColor="@color/md_theme_onSurface"
-                    android:textSize="16sp"
-                    app:layout_constraintBottom_toBottomOf="@+id/appCompatImageButton5"
-                    app:layout_constraintStart_toEndOf="@+id/appCompatImageButton5"
-                    app:layout_constraintTop_toTopOf="@+id/appCompatImageButton5" />
+<!--                <com.google.android.material.textview.MaterialTextView-->
+<!--                    android:id="@+id/textView4"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginStart="8dp"-->
+<!--                    android:text="@string/note"-->
+<!--                    android:textColor="@color/md_theme_onSurface"-->
+<!--                    android:textSize="16sp"-->
+<!--                    app:layout_constraintBottom_toBottomOf="@+id/appCompatImageButton5"-->
+<!--                    app:layout_constraintStart_toEndOf="@+id/appCompatImageButton5"-->
+<!--                    app:layout_constraintTop_toTopOf="@+id/appCompatImageButton5" />-->
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/materialCardView3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="16dp"
-                    app:cardBackgroundColor="@color/md_theme_surfaceVariant"
-                    app:cardCornerRadius="12dp"
-                    app:contentPadding="4dp"
-                    app:layout_constraintBottom_toBottomOf="@+id/textView4"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/textView4"
-                    app:strokeWidth="0dp">
+<!--                <com.google.android.material.card.MaterialCardView-->
+<!--                    android:id="@+id/materialCardView3"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginEnd="16dp"-->
+<!--                    app:cardBackgroundColor="@color/md_theme_surfaceVariant"-->
+<!--                    app:cardCornerRadius="12dp"-->
+<!--                    app:contentPadding="4dp"-->
+<!--                    app:layout_constraintBottom_toBottomOf="@+id/textView4"-->
+<!--                    app:layout_constraintEnd_toEndOf="parent"-->
+<!--                    app:layout_constraintTop_toTopOf="@+id/textView4"-->
+<!--                    app:strokeWidth="0dp">-->
 
-                    <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/txtNote"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:layout_marginEnd="4dp"
-                        android:text="@string/none"
-                        android:textColor="@color/md_theme_onSurfaceVariant"
-                        android:textStyle="bold" />
+<!--                    <com.google.android.material.textview.MaterialTextView-->
+<!--                        android:id="@+id/txtNote"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:layout_marginStart="4dp"-->
+<!--                        android:layout_marginEnd="4dp"-->
+<!--                        android:text="@string/none"-->
+<!--                        android:textColor="@color/md_theme_onSurfaceVariant"-->
+<!--                        android:textStyle="bold" />-->
 
-                </com.google.android.material.card.MaterialCardView>
+<!--                </com.google.android.material.card.MaterialCardView>-->
 
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/noteDisbandLayout"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    app:cardBackgroundColor="@color/md_theme_surfaceVariant"
-                    app:cardCornerRadius="8dp"
-                    app:contentPadding="2dp"
-                    app:layout_constraintBottom_toBottomOf="@+id/textView4"
-                    app:layout_constraintStart_toEndOf="@+id/textView4"
-                    app:layout_constraintTop_toTopOf="@+id/textView4"
-                    app:strokeWidth="0dp">
+<!--                <com.google.android.material.card.MaterialCardView-->
+<!--                    android:id="@+id/noteDisbandLayout"-->
+<!--                    android:layout_width="wrap_content"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_marginStart="16dp"-->
+<!--                    app:cardBackgroundColor="@color/md_theme_surfaceVariant"-->
+<!--                    app:cardCornerRadius="8dp"-->
+<!--                    app:contentPadding="2dp"-->
+<!--                    app:layout_constraintBottom_toBottomOf="@+id/textView4"-->
+<!--                    app:layout_constraintStart_toEndOf="@+id/textView4"-->
+<!--                    app:layout_constraintTop_toTopOf="@+id/textView4"-->
+<!--                    app:strokeWidth="0dp">-->
 
-                    <com.google.android.material.textview.MaterialTextView
-                        android:id="@+id/txtDisband"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:layout_marginEnd="4dp"
-                        android:text="@string/disband"
-                        android:textColor="@color/md_theme_onSurfaceVariant"
-                        android:textSize="12sp" />
+<!--                    <com.google.android.material.textview.MaterialTextView-->
+<!--                        android:id="@+id/txtDisband"-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:layout_marginStart="4dp"-->
+<!--                        android:layout_marginEnd="4dp"-->
+<!--                        android:text="@string/disband"-->
+<!--                        android:textColor="@color/md_theme_onSurfaceVariant"-->
+<!--                        android:textSize="12sp" />-->
 
-                </com.google.android.material.card.MaterialCardView>
+<!--                </com.google.android.material.card.MaterialCardView>-->
 
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+<!--            </androidx.constraintlayout.widget.ConstraintLayout>-->
 
         </LinearLayout>
 
@@ -407,11 +407,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="16dp"
-            android:tint="@color/md_theme_onBackground"
             app:layout_constraintBottom_toBottomOf="@+id/toolBarTask"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/toolBarTask"
-            app:srcCompat="@drawable/ic_delete" />
+            app:srcCompat="@drawable/ic_delete"
+            app:tint="@color/md_theme_onBackground" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

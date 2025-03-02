@@ -20,9 +20,6 @@
             android:id="@+id/action_mainFragment_to_suggestionFragment"
             app:destination="@id/suggestionFragment" />
         <action
-            android:id="@+id/action_mainFragment_to_categoryFragment"
-            app:destination="@id/categoryFragment" />
-        <action
             android:id="@+id/action_tasksFragment_to_allTasksFragment"
             app:destination="@id/allTasksFragment" />
     </fragment>
@@ -105,11 +102,6 @@
             android:id="@+id/action_calenderFragment_to_addTaskBottomSheet"
             app:destination="@id/addTaskBottomSheet" />
     </fragment>
-    <fragment
-        android:id="@+id/profileFragment"
-        android:name="ir.androidir.todoapp.ui.profile.ProfileFragment"
-        android:label="fragment_profile"
-        tools:layout="@layout/fragment_category" />
     <dialog
         android:id="@+id/addCategoryFragment"
         android:name="ir.androidir.todoapp.ui.category.bsh.AddCategoryBottomSheet"

@@ -6,12 +6,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.paging.PagingData
 import androidx.recyclerview.widget.RecyclerView
 import ir.androidir.todoapp.databinding.AdapterTaskLayoutBinding
-import ir.androidir.todoapp.ui.databinding.setRecyclerVisibility
-import ir.androidir.todoapp.ui.databinding.setShrinkExpand
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.ui.adapter.recyclers.TaskAdapter
 import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
+import ir.androidir.todoapp.ui.adapter.recyclers.TaskAdapter
+import ir.androidir.todoapp.ui.databinding.setRecyclerVisibility
+import ir.androidir.todoapp.ui.databinding.setShrinkExpand
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.ext.launchOnIO
@@ -38,11 +38,11 @@ class TasksLayoutAdapter(
         fun bindData(header: String, taskLayouts: TaskLayouts) {
             // Init header =>
             binding.header.title.text = header
-            binding.header.setShrinkExpand(
-                binding.root.context,
-                binding.recycler,
-                taskLayouts
-            )
+//            binding.header.setShrinkExpand(
+//                binding.root.context,
+//                binding.recycler,
+//                taskLayouts
+//            )
 
             // Init RecyclerView =>
             val adapter = TaskAdapter(taskEvent)

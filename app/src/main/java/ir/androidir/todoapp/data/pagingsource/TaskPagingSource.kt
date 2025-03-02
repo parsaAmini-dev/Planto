@@ -18,8 +18,7 @@ class TaskPagingSource(
         val page = params.key ?: STARTING_KEY
 
         return try {
-            val entities =
-                taskRepository.getAll()
+            val entities = taskRepository.getAll()
 
             LoadResult.Page(
                 data = entities,

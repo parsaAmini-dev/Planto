@@ -13,35 +13,32 @@ import ir.androidir.todoapp.ui.databinding.isNoteAvailable
 import ir.androidir.todoapp.ui.databinding.setCheckedState
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.utils.callback.TaskCallback
-import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.views.getString
 import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.ext.views.setTextColorCompat
 import ir.androidir.todoapp.utils.simpleDate.isBefore
 import ir.androidir.todoapp.utils.simpleDate.now
 import ir.androidir.todoapp.utils.simpleDate.toDateString
-import java.util.Calendar
 
 class TaskAdapter(
-    private val taskEvent: TaskEvent
+    private val taskEvent: TaskEvent,
+    private val isShrink: Boolean = false
 ) : PagingDataAdapter<UiTask, TaskAdapter.TaskViewHolder>(TaskCallback) {
+
     inner class TaskViewHolder(private val binding: ItemTaskBinding) :
         RecyclerView.ViewHolder(binding.root) {
-
-            private var time = 0L
-        init {
-            time = Calendar.getInstance().timeInMillis
-        }
 
         fun bindData(item: UiTask,position: Int) {
             // init views =>
             binding.checkBoxDone.isChecked = item.isDone
             binding.txtName.text = item.title
-            binding.txtCategory.text = item.category ?: getString(R.string.no_category)
+            binding.txtCategory.text =
+                if (item.category.isNullOrBlank() || item.categoryId == 0) getString(R.string.no_category) else item.category
             binding.isNoteAvailable(item.note)
             binding.isMarked(item.isMarked, item.isDone)
             binding.setCheckedState(item.isDone, item.isMarked)
-            binding.alarm.visibility = if (item.alarm) View.VISIBLE else View.GONE
+            binding.alarm.visibility =
+                if (item.alarm && !item.isDone && !item.date.isBefore(now)) View.VISIBLE else View.GONE
             binding.txtDueDate.text = item.date.toDateString()
             binding.txtDueDate.isGone(item.date.isNow() || item.date.isDateNone())
 
@@ -84,4 +81,9 @@ class TaskAdapter(
 
     override fun onBindViewHolder(holder: TaskViewHolder, position: Int) =
         holder.bindData(getItem(position)!!,position)
+
+    override fun getItemCount(): Int {
+        return if (isShrink) 1
+        else super.getItemCount()
+    }
 }

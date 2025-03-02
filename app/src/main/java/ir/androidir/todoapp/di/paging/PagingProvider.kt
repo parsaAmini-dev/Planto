@@ -9,7 +9,7 @@ import ir.androidir.todoapp.domain.model.UiCategory
 
 object PagingProvider {
     /**PagingSources need to be reloaded/invalidated.Coin cannot do that properly so we have to provide them manually **/
-    fun provideTaskPagingSource(repository: ITaskRepository, state: RadioState) =
+    fun provideTaskPagingSource(repository: ITaskRepository) =
         TaskPagingSource(repository)
 
     fun provideCategoryPagingSource(repository: ICategoryRepository) =

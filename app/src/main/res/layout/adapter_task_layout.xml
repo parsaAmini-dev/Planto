@@ -6,6 +6,7 @@
     android:orientation="vertical">
 
     <include
+        android:visibility="gone"
         android:id="@+id/header"
         layout="@layout/task_header"
         android:layout_width="wrap_content"

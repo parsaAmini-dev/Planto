@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="PersianAppTheme" parent="AppTheme">
-        <item name="android:fontFamily">@font/rubik_persian</item>
+        <item name="android:fontFamily">@font/persian_font</item>
     </style>
 
-    <string name="app_name">ToDoApp</string>
+    <string name="app_name">پلنتو</string>
     <string name="due_date">زمان انجام</string>
     <string name="none">هیچی</string>
     <string name="alarm_and_timer">زمانبندی و هشدار</string>
@@ -14,5 +14,63 @@
     <string name="input_task">کار جدید را وارد کنید</string>
     <string name="no_category">بدون دسته بندی</string>
     <string name="suggestions">پیشنهاد ها</string>
-
+    <string name="categories">دسته بندی ها</string>
+    <string name="add_category">افزودن دسته بندی</string>
+    <string name="alarm">هشدار</string>
+    <string name="all">همه</string>
+    <string name="doing">درحال انجام</string>
+    <string name="done">انجام شده</string>
+    <string name="today">امروز</string>
+    <string name="future">آینده</string>
+    <string name="previous">گذشته</string>
+    <string name="all_tasks">همه کارها</string>
+    <string name="doing_tasks">درحال انجام</string>
+    <string name="done_tasks">انجام شده</string>
+    <string name="see_all">دیدن همه</string>
+    <string name="this_month_tasks">کار های اخیر</string>
+    <string name="ok">تایید</string>
+    <string name="task_added">کار اضافه شد!</string>
+    <string name="delete_task">آیا از حذف این کار مطمعن هستید؟</string>
+    <string name="are_you_sure">آیا مطمعنید؟</string>
+    <string name="available">قابل دسترس</string>
+    <string name="newTask">کار جدید</string>
+    <string name="home">خانه</string>
+    <string name="profile">پروفایل</string>
+    <string name="calender">تقویم</string>
+    <string name="disband">لغو</string>
+    <string name="failed_to_set_an_alarm">تنظیم هشدار ناموفق بود!</string>
+    <string name="try_again">تلاش دوباره</string>
+    <string name="please_enter_a_valid_time">لطفا یک زمان درست وارد کنید</string>
+    <string name="task_due_date_is_in_the_past">زمان انجام کار گذشته است</string>
+    <string name="task_date_is_unavailable">زمان انجام کار نامشخص است</string>
+    <string name="category_name">اسم دسته بندی…</string>
+    <string name="category_added">دسته بندی اضافه شد!</string>
+    <string name="task_alarm">وقتشه یه کاری انجام بدی!</string>
+    <string name="cancel">لغو</string>
+    <string name="not_now">الان نه</string>
+    <string name="open_setting">بازکردن تنظیمات</string>
+    <string name="chinese_phone_guide">برای بهبود عملکرد هشدار, لطفا بر دکمه "بازکردن تنظیمات" بزنید و در لیست باز شده این اپ را فعال کنید.</string>
+    <string name="delete_category">آیا از حذف دسته بندی مطمعن هستید؟</string>
+    <string name="change_this_category">تغییر دسته بندی</string>
+    <string name="see_tasks">دیدن کار ها</string>
+    <string name="update_category">تغییر دسته بندی</string>
+    <string name="without_date">بدون تاریخ</string>
+    <string name="settings">تنظیمات</string>
+    <string name="language">زبان</string>
+    <string name="theme">رنگ بندی</string>
+    <string name="app_guide">راهنما برنامه</string>
+    <string name="about_creator">درباره سازنده</string>
+    <string name="open_drawer">باز کردن کشو</string>
+    <string name="close_drawer">بستن کشو</string>
+    <string name="choose_a_language">انتخاب زبان</string>
+    <string name="persian">فارسی</string>
+    <string name="english">English</string>
+    <string name="select">انتخاب</string>
+    <string name="light">روز</string>
+    <string name="dark">شب</string>
+    <string name="color">رنگ :</string>
+    <string name="app_programmer">برنامه نویس :</string>
+    <string name="parsa_amini">پارسا امینی</string>
+    <string name="email">ایمیل :</string>
+    <string name="no_task_text">هنوز کاری وارد نکردی!\nدکمه + رو فشار بده تا کار اضافه کنی</string>
 </resources>

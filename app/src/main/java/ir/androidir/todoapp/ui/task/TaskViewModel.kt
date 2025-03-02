@@ -8,7 +8,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import ir.androidir.todoapp.background.alarm.IAlarmService
-import ir.androidir.todoapp.data.local.database.mapper.TaskMapper.toEntity
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.repository.ICategoryRepository
 import ir.androidir.todoapp.data.repository.ITaskRepository
@@ -43,7 +42,7 @@ class TaskViewModel(
     val refreshTrigger: LiveData<Boolean> = _refreshTrigger
 
     var recyclerItems: Flow<PagingData<UiTask>> =
-        taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
+        taskPager(viewModelScope, taskRepository, pagingProvider)
 
     var needsToRefresh = false
 
@@ -62,7 +61,7 @@ class TaskViewModel(
                 // Update paging items in order to show new items
                 viewModelScope.launchOnIO { setRecyclerVisibilities() }
                 recyclerItems =
-                    taskPager(viewModelScope, taskRepository, radioState, pagingProvider)
+                    taskPager(viewModelScope, taskRepository, pagingProvider)
                 _refreshTrigger.value = false // Reset trigger
             }
         }

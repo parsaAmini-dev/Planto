@@ -30,6 +30,7 @@ class CategoryAdapter(
         }
 
         fun bindData(item: UiCategory) {
+            debugLog("item = $item")
             binding.txtCategory.text =
                 if (item.id != 0) item.name else getString(R.string.no_category)
             binding.imgCategory.setColorCompat(item.picColor)

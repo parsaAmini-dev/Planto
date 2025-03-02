@@ -29,6 +29,7 @@ import ir.androidir.todoapp.ui.message.ISnackBarService
 import ir.androidir.todoapp.ui.task.TaskViewModel
 import ir.androidir.todoapp.utils.DelayCounter
 import ir.androidir.todoapp.utils.constatns.DAY_TO_MILLISECONDS
+import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.isDeviceChinese
@@ -104,10 +105,10 @@ open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
             taskItem.date = SimpleDate()    // zero for all fields means "without date"
             ui.setDateUi()
         }
-        noteDisbandLayout.setOnClickListener {
-            taskItem.noteId = -1
-            ui.setNoteUi()
-        }
+//        noteDisbandLayout.setOnClickListener {
+//            taskItem.noteId = -1
+//            ui.setNoteUi()
+//        }
     }
 
     private fun deleteTask() = lifecycleScope.launchOnIO { viewModel.deleteItem(taskItem.id ?: -1) }
@@ -190,6 +191,8 @@ open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
     override fun onPickCategory(category: UiCategory) {
         // Save old category id before changing it
         val oldCategory = taskItem.categoryId
+
+        debugLog("category = $category")
 
         taskItem.categoryName = category.name
         taskItem.categoryId = category.id

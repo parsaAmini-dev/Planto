@@ -29,6 +29,20 @@
             app:layout_constraintTop_toBottomOf="@id/layout_top"
             android:layout_marginTop="16dp"/>
 
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/txtNoTasks"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/no_task_text"
+            android:textSize="18sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layout_top"
+            app:layout_constraintVertical_bias="0.38" />
+
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/fabAdd"
             android:layout_width="wrap_content"
@@ -40,6 +54,18 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:useCompatPadding="true" />
+
+        <ImageView
+            android:id="@+id/imgSpiderWeb"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:visibility="gone"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintBottom_toTopOf="@+id/txtNoTasks"
+            app:layout_constraintEnd_toEndOf="@+id/txtNoTasks"
+            app:layout_constraintStart_toStartOf="@+id/txtNoTasks"
+            app:srcCompat="@drawable/ic_spider_web" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -4,9 +4,6 @@ import ir.androidir.todoapp.R
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.databinding.FragmentTaskBinding
 import ir.androidir.todoapp.utils.TextFormats.alarmFormat
-import ir.androidir.todoapp.utils.availableTxt
-import ir.androidir.todoapp.utils.ext.isNotNull
-import ir.androidir.todoapp.utils.ext.isNull
 import ir.androidir.todoapp.utils.ext.views.isGone
 import ir.androidir.todoapp.utils.ext.views.setHomeButton
 import ir.androidir.todoapp.utils.ext.views.setNone
@@ -28,7 +25,7 @@ class TaskFragmentUi(
         setTitleUi()
         setCategoryUi()
         setAlarmUi()
-        setNoteUi()
+//        setNoteUi()
         setDateUi()
         setToolbar()
     }
@@ -38,7 +35,10 @@ class TaskFragmentUi(
     }
 
     internal fun setCategoryUi() = binding.apply {
-        txtCategory.text = _taskItem.categoryName ?: _context.getString(R.string.no_category)
+        txtCategory.text = if (_taskItem.categoryName.isNullOrBlank() || _taskItem.categoryId == 0)
+            _context.getString(R.string.no_category)
+        else
+            _taskItem.categoryName
     }
 
     internal fun setAlarmUi() = binding.apply {
@@ -49,10 +49,10 @@ class TaskFragmentUi(
         alarmDisbandLayout.isGone(_taskItem.isAlarmNull())
     }
 
-    internal fun setNoteUi() = binding.apply {
-        noteDisbandLayout.isGone(_taskItem.noteId.isNull())
-        txtNote.text = availableTxt(_taskItem.noteId.isNotNull(), _context)
-    }
+//    internal fun setNoteUi() = binding.apply {
+//        noteDisbandLayout.isGone(_taskItem.noteId.isNull())
+//        txtNote.text = availableTxt(_taskItem.noteId.isNotNull(), _context)
+//    }
 
     internal fun setDateUi() = binding.apply {
         if (_taskItem.date.isDateNone()) binding.txtDate.setNone()

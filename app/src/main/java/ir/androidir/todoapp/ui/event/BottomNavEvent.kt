@@ -19,13 +19,14 @@ object BottomNavEvent {
         fragment: BottomNavFragment,
         lifecycle: LifecycleOwner
     ) {
+        navigationEnabled(true)
         _fragment.observe(lifecycle) {
             if (it != fragment) {
                 controller.apply {
                     when (it ?: BottomNavFragment.Tasks) {
                         BottomNavFragment.Tasks -> this.navigate(R.id.tasksFragment)
                         BottomNavFragment.Calendar -> this.navigate(R.id.calenderFragment)
-                        BottomNavFragment.Profile -> this.navigate(R.id.profileFragment)
+                        BottomNavFragment.Categories -> this.navigate(R.id.categoryFragment)
                     }
                 }
             }

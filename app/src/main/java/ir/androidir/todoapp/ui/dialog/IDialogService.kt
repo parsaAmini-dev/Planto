@@ -1,6 +1,8 @@
 package ir.androidir.todoapp.ui.dialog
 
 import android.content.Context
+import ir.androidir.todoapp.domain.enums.Language
+import ir.androidir.todoapp.domain.enums.Themes
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.event.dialogEvents.CategoryOnClickEvent
 import ir.androidir.todoapp.ui.event.dialogEvents.PickDateEvent
@@ -18,4 +20,8 @@ interface IDialogService {
     fun showChineseManufacturerDialog(context: Context,event: () -> Unit)
     fun showCategoryOnClickDialog(context: Context,event: CategoryOnClickEvent)
     fun showDatePicker(context: Context,event: PickDateEvent)
+    fun showLanguageDialog(context: Context, event: Language.() -> Unit)
+    fun showThemeDialog(context: Context, event: Themes.() -> Unit)
+    fun showAboutCreatorDialog(context: Context)
+    fun showAppGuideDialog(context: Context)
 }

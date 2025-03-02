@@ -1,6 +1,8 @@
 package ir.androidir.todoapp.utils.ext
 
+import ir.androidir.todoapp.domain.enums.Language
 import ir.androidir.todoapp.domain.enums.TaskLayouts
+import ir.androidir.todoapp.domain.enums.Themes
 
 fun String.safeSubstring(range: Int) :String =
     if (this.length >= range)
@@ -23,3 +25,15 @@ fun String.ifNotBlank(block: String.() -> Unit) {
     if (this.isNotBlank()) block()
 }
 
+fun String.toLanguage(): Language = when (this) {
+    "en" -> Language.En
+    "fa" -> Language.Fa
+    else -> throw IllegalStateException("Language for this string doesn't exist")
+}
+
+fun String.toTheme(): Themes = when (this) {
+    "light" -> Themes.Light
+    "dark" -> Themes.Dark
+    "default" -> Themes.Default
+    else -> throw IllegalStateException("Theme for this string doesn't exist")
+}

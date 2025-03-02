@@ -9,6 +9,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.FragmentCategoryBinding
+import ir.androidir.todoapp.domain.enums.BottomNavFragment.Calendar
+import ir.androidir.todoapp.domain.enums.BottomNavFragment.Categories
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.ui.adapter.recyclers.CategoryAdapter
 import ir.androidir.todoapp.ui.base.view.BaseViewBehaviour
@@ -46,12 +48,10 @@ class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCatego
         // Fetch new data before showing recycler view
         fetchNewData(categoryViewModel)
 
-        // BottomNavigation is not available in this fragment
-        BottomNavEvent.navigationEnabled(false)
+        BottomNavEvent.setupEvent(findNavController(), Categories, viewLifecycleOwner)
 
         refreshEvents()
         initAdapter()
-        setToolbar()
         binding.FabAdd.setOnClickListener { addCategory() }
     }
 
@@ -63,9 +63,6 @@ class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCatego
 
     private fun addCategory() =
         findNavController().navigate(R.id.actionAddCategory)
-
-    private fun setToolbar() =
-        binding.materialToolbar2.setHomeButton { findNavController().popBackStack() }
 
     private fun initAdapter() = lifecycleScope.launchOnIO {
         categoryViewModel.recyclerItems.collectLatest {

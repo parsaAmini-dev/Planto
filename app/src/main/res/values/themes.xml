@@ -2,7 +2,7 @@
     <!--    Theme created by M3 theme builder   -->
     <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
         <item name="android:textColor">@color/md_theme_onSurface</item>
-        <item name="android:fontFamily">@font/open_sans_english</item>
+        <item name="android:fontFamily">@font/english_font</item>
 
         <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>

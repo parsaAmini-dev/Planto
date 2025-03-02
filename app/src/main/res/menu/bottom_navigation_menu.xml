@@ -14,5 +14,4 @@
         android:id="@+id/categories"
         android:icon="@drawable/ic_category"
         android:title="@string/categories"/>
-
 </menu>

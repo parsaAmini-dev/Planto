@@ -16,15 +16,14 @@ import kotlinx.coroutines.flow.Flow
 val taskPager: (
     scope: CoroutineScope,
     repo: ITaskRepository,
-    state: RadioState,
     pagingProvider: PagingProvider
 ) -> Flow<PagingData<UiTask>> =
-    { scope, repo, state, provider ->
+    { scope, repo, provider ->
         Pager(config = PagingConfig(
             pageSize = PAGE_SIZE, enablePlaceholders = false
         ),
             pagingSourceFactory = {
-                provider.provideTaskPagingSource(repo, state)
+                provider.provideTaskPagingSource(repo)
             }).flow.cachedIn(scope)
     }
 

@@ -10,12 +10,12 @@ import ir.androidir.todoapp.utils.ext.views.setTextColorCompat
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 
 private val uncheckedMarkedColor = R.color.md_theme_primary
-private val uncheckedUnMarkedColor = R.color.black
+private val uncheckedUnMarkedColor = R.color.md_theme_onSurface
 private val checkedBookmarkColor = R.color.checked_box
 
 fun ItemTaskBinding.isNoteAvailable(value: Boolean) {
     this.imgNote.isGone(!value)
-    this.dividerNote.isGone(!value)
+//    this.dividerNote.isGone(!value)
 }
 
 @SuppressLint("SetTextI18n")

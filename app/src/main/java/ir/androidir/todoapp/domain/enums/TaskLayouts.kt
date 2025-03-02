@@ -1,8 +1,11 @@
 package ir.androidir.todoapp.domain.enums
 
+import android.content.Context
+import ir.androidir.todoapp.R
+
 /**All task layouts that is available in the TasksFragment **/
 enum class TaskLayouts {
-    Today, Past, Future, DoneTasks;
+    Today, Future,Past, DoneTasks;
 
     fun toBoolean(): Boolean = this == DoneTasks
     fun toTaskTime(): TaskTime = when (this) {
@@ -11,11 +14,13 @@ enum class TaskLayouts {
         Future -> TaskTime.Future
         else -> throw IllegalStateException("cannot cast this TaskLayout to TaskTime")
     }
-
-    fun toRecyclerPosition(): Int = when (this) {
-        Today -> 0
-        Past -> 1
-        Future -> 2
-        DoneTasks -> 3
+    fun getHeader(locale: Language,context: Context) : String = when(locale){
+        Language.En -> this.name
+        Language.Fa -> when(this) {
+            Today -> context.getString(R.string.today)
+            Past -> context.getString(R.string.previous)
+            Future -> context.getString(R.string.future)
+            DoneTasks -> context.getString(R.string.done_tasks)
+        }
     }
 }

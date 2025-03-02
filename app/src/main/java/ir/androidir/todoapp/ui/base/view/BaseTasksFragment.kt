@@ -7,6 +7,8 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import androidx.paging.PagingData
+import androidx.recyclerview.widget.ConcatAdapter
 import ir.androidir.todoapp.R
 import ir.androidir.todoapp.databinding.IncludeFilterBinding
 import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
@@ -14,23 +16,30 @@ import ir.androidir.todoapp.databinding.TaskRecyclersBinding
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.ui.adapter.layoutsAdadpter.TasksLayoutAdapter
+import ir.androidir.todoapp.ui.adapter.HeaderAdapter
+import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
+import ir.androidir.todoapp.ui.adapter.recyclers.TaskAdapter
 import ir.androidir.todoapp.ui.component.TaskRadioManager
 import ir.androidir.todoapp.ui.databinding.setUpRadio
 import ir.androidir.todoapp.ui.databinding.setUpReviewBoxes
 import ir.androidir.todoapp.ui.dialog.IDialogService
+import ir.androidir.todoapp.ui.event.TaskHeaderEvent
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
+import ir.androidir.todoapp.utils.ext.debugLog
+import ir.androidir.todoapp.utils.ext.isNotNull
+import ir.androidir.todoapp.utils.ext.isNull
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import ir.androidir.todoapp.utils.ext.views.setMyAdapter
-import ir.androidir.todoapp.utils.taskHeadersList
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 
-/**This class is the base of all classes THAT show a LIST of tasks.**/
-abstract class BaseTasksFragment : Fragment(), TaskEvent {
+/**This class is the base of all classes that show a LIST of tasks.**/
+abstract class BaseTasksFragment : Fragment(), TaskEvent, TaskHeaderEvent {
     /**Note: binding in this class is only for task recycler views**/
     private lateinit var recyclersBinding: TaskRecyclersBinding
     val viewModel: TaskViewModel by activityViewModel()
@@ -48,7 +57,7 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
         super.onViewCreated(view, savedInstanceState)
         viewModel.observeEvents()
 
-        if (findNavController().previousBackStackEntry?.destination?.id == R.id.calenderFragment) {
+        if (viewModel.dateFilter.isNotNull()) {
             viewModel.dateFilter = null
             viewModel.triggerRefresh()
         }
@@ -69,20 +78,21 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
             viewModel.setRecyclersVisibility()
             launchOnMain {
                 viewModel.visibleRecyclers.observe(requireActivity()) {
-                    val (availableLayouts, size) = calculateRecyclersSize(it)
+                    val concatAdapter = ConcatAdapter()
+                    recyclersBinding.root.setMyAdapter(concatAdapter)
 
-                    val adapter = TasksLayoutAdapter(
-                        taskHeadersList(recyclersBinding.root.context, availableLayouts),    // view context is safer to user in some cases
-                        viewModel,
-                        lifecycleScope,
-                        lifecycle,
-                        this@BaseTasksFragment,
-                        size,
-                        availableLayouts
-                    )
+                    val visibleLayouts = arrayListOf<TaskLayouts>()
+                    it.forEach { layout -> if (layout.value) visibleLayouts.add(layout.key) }
+                    visibleLayouts.sort()
+
+                    visibleLayouts.forEach { layout ->
+                        val taskAdapter = TaskAdapter(this@BaseTasksFragment)
+                        concatAdapter.addAdapter(HeaderAdapter(layout))
+                        concatAdapter.addAdapter(taskAdapter)
+                        submitAdapterData(adapter = taskAdapter, taskLayouts = layout)
+                    }
 
 
-                    recyclersBinding.root.setMyAdapter(adapter)
                     onAdaptersInit()
                 }
 
@@ -93,6 +103,20 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
                 }
                 }
             }
+    }
+
+    private fun submitAdapterData(
+        data: Flow<PagingData<UiTask>> = viewModel.recyclerItems,
+        adapter: TaskAdapter,
+        taskLayouts: TaskLayouts
+    ) {
+        lifecycleScope.launchOnIO {
+            data.collectLatest {
+                TaskAdapterBuilder.setUpAdapter(
+                    adapter, taskLayouts, it, lifecycleScope, lifecycle
+                )
+            }
+        }
     }
 
     private fun calculateRecyclersSize(taskLayouts: Map<TaskLayouts, Boolean>): Pair<MutableList<TaskLayouts>, Int> {
@@ -174,8 +198,13 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent {
         pickCategoryEvent.onPickCategory(viewModel.categoryFilter)
 
         pickCategoryEvent.pickCategoryClicked.observe(viewLifecycleOwner) {
-            filterInclude.txt.text = it?.name
-                ?: if (it?.id == 0) getString(R.string.no_category) else getString(R.string.all_tasks)
+            filterInclude.txt.text =
+                when {
+                    it.isNull() -> getString(R.string.all_tasks)
+                    it?.id == 0 -> getString(R.string.no_category)
+                    else -> it?.name
+                }
+
             viewModel.categoryFilter = it
             viewModel.triggerRefresh()
             setReviewBoxesCount(radio)

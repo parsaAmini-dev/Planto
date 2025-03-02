@@ -4,22 +4,20 @@ import android.content.Context
 import android.view.LayoutInflater
 import androidx.appcompat.app.AlertDialog
 import ir.androidir.todoapp.R
-import ir.androidir.todoapp.databinding.GuideChinesePhoneBinding
 
 fun buildChinesePhoneDialog(
     context: Context,
     event: () -> Unit
 ) {
-    val dialog = AlertDialog.Builder(context).create()
-    val dialogBinding = GuideChinesePhoneBinding.inflate(LayoutInflater.from(context))
-
-    dialog.setView(dialogBinding.root)
+    val builder = AlertDialog.Builder(context)
+        .setMessage(context.getString(R.string.chinese_phone_guide))
+        .setPositiveButton(context.getString(R.string.open_setting)) { dialog, _ ->
+            dialog.dismiss()
+            event()
+        }
+        .setCancelable(true)
+        .setNegativeButton(context.getString(R.string.cancel)) { dialog, _ -> dialog.dismiss() }
+    val dialog = builder.create()
     dialog.window?.setBackgroundDrawableResource(R.drawable.dialog_corners)
     dialog.show()
-
-    dialogBinding.btnCancel.setOnClickListener { dialog.dismiss() }
-    dialogBinding.btnOk.setOnClickListener {
-        dialog.dismiss()
-        event()
-    }
 }
