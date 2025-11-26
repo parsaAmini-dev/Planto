@@ -8,17 +8,11 @@ import androidx.recyclerview.widget.RecyclerView
 import ir.androidir.todoapp.databinding.AdapterTaskLayoutBinding
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.model.UiTask
-import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
 import ir.androidir.todoapp.ui.adapter.recyclers.TaskAdapter
-import ir.androidir.todoapp.ui.databinding.setRecyclerVisibility
-import ir.androidir.todoapp.ui.databinding.setShrinkExpand
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
-import ir.androidir.todoapp.utils.ext.launchOnIO
-import ir.androidir.todoapp.utils.ext.views.setMyAdapter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.collectLatest
 
 /**This adapter shows a list of TaskAdapters and a header for each one **/
 class TasksLayoutAdapter(
@@ -37,7 +31,7 @@ class TasksLayoutAdapter(
 
         fun bindData(header: String, taskLayouts: TaskLayouts) {
             // Init header =>
-            binding.header.title.text = header
+//            binding.header.title.text = header
 //            binding.header.setShrinkExpand(
 //                binding.root.context,
 //                binding.recycler,
@@ -45,11 +39,11 @@ class TasksLayoutAdapter(
 //            )
 
             // Init RecyclerView =>
-            val adapter = TaskAdapter(taskEvent)
-            binding.recycler.setMyAdapter(adapter)
-            submitAdapterData(adapter = adapter, taskLayouts = taskLayouts)
-            val allRecyclers = viewModel.visibleRecyclers.value!!
-            binding.setRecyclerVisibility(allRecyclers[taskLayouts]!!)
+//            val adapter = TaskAdapter(taskEvent)
+//            binding.recycler.setMyAdapter(adapter)
+//            submitAdapterData(adapter = adapter, taskLayouts = taskLayouts)
+//            val allRecyclers = viewModel.visibleRecyclers.value!!
+//            binding.setRecyclerVisibility(allRecyclers[taskLayouts]!!)
         }
 
         private fun submitAdapterData(
@@ -57,13 +51,13 @@ class TasksLayoutAdapter(
             adapter: TaskAdapter,
             taskLayouts: TaskLayouts
         ) {
-            scope.launchOnIO {
-                data.collectLatest {
-                    TaskAdapterBuilder.setUpAdapter(
-                        adapter, taskLayouts, it, scope, lifecycle
-                    )
-                }
-            }
+//            scope.launchOnIO {
+//                data.collectLatest {
+//                    TaskAdapterBuilder.setUpAdapter(
+//                        adapter, taskLayouts, it, scope, lifecycle
+//                    )
+//                }
+//            }
         }
     }
 

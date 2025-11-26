@@ -70,4 +70,15 @@
     <string name="email">Email :</string>
     <string name="parsa12amini_gmail_com" translatable="false">parsa12amini@gmail.com</string>
     <string name="no_task_text">No tasks here!\nClick on + to add a task</string>
+    <string name="task_repetition">Task Repetition</string>
+    <string name="saturday">Sat</string>
+    <string name="sunday">Sun</string>
+    <string name="monday">Mon</string>
+    <string name="tuesday">Tue</string>
+    <string name="wednesday">Wed</string>
+    <string name="thursday">Thu</string>
+    <string name="friday">Fri</string>
+    <string name="select_all">select all</string>
+    <string name="cancel_all">cancel all</string>
+    <string name="set">Set</string>
 </resources>

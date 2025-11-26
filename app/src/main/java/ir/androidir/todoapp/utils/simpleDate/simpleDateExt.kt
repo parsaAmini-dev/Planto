@@ -1,5 +1,6 @@
 package ir.androidir.todoapp.utils.simpleDate
 
+import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.enums.TaskTime
 import ir.androidir.todoapp.domain.enums.TaskTime.Future
 import ir.androidir.todoapp.domain.enums.TaskTime.Past
@@ -50,10 +51,10 @@ fun SimpleDate.isDateRight(date: TaskTime): Boolean = when (date) {
     Future -> this.isAfter(now) || this.isDateNone()
 }
 
-fun SimpleDate.toTaskTime(): TaskTime = when {
-    this == now -> Present
-    this.isBefore(now) -> Past
-    else -> Future
+fun SimpleDate.toTaskLayout(): TaskLayouts = when {
+    this == now -> TaskLayouts.Today
+    this.isBefore(now) -> TaskLayouts.Past
+    else -> TaskLayouts.Future
 }
 
 fun SimpleDate.getMonthName() = when (month) {

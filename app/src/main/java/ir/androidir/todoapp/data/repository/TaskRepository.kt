@@ -11,7 +11,7 @@ import ir.androidir.todoapp.domain.enums.RadioState.All
 import ir.androidir.todoapp.domain.enums.RadioState.Doing
 import ir.androidir.todoapp.domain.enums.RadioState.Done
 import ir.androidir.todoapp.domain.enums.TaskLayouts
-import ir.androidir.todoapp.domain.info.TaskInfo
+import ir.androidir.todoapp.domain.model.TaskInfo
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.utils.ext.filterCategory

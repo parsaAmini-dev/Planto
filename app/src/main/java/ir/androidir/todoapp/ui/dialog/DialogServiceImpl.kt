@@ -17,6 +17,9 @@ import ir.androidir.todoapp.ui.dialog.ui.buildSimpleDialog
 import ir.androidir.todoapp.ui.event.bshEvents.PickCategoryEvent
 import ir.androidir.todoapp.ui.event.dialogEvents.CategoryOnClickEvent
 import ir.androidir.todoapp.ui.event.dialogEvents.PickDateEvent
+import ir.androidir.todoapp.ui.event.dialogEvents.TaskRepetitionEvent
+import ir.androidir.todoapp.ui.task.main.TaskRepetitionDialog
+import ir.androidir.todoapp.utils.calendar.Days
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 
 class DialogServiceImpl(
@@ -24,12 +27,17 @@ class DialogServiceImpl(
     private val timePicker: IShowTimePickerDialog
 ) : IDialogService {
     override fun showDeleteDialog(context: Context, txt: String, onDelete: () -> Unit) =
-        buildSimpleDialog(context,txt) { onDelete() }
+        buildSimpleDialog(context, txt) { onDelete() }
 
     override fun showPickCategoryDialog(context: Context, event: PickCategoryEvent) =
         PickCategoryDialog(categoryViewModel, event, context).show()
 
-    override fun showTimePicker(min: Int, hour: Int, context: Context, onPick: SimpleDate.() -> Unit) =
+    override fun showTimePicker(
+        min: Int,
+        hour: Int,
+        context: Context,
+        onPick: SimpleDate.() -> Unit
+    ) =
         timePicker.showTimePickerDialog(min, hour, context, onPick)
 
     override fun showChineseManufacturerDialog(context: Context, event: () -> Unit) =
@@ -52,4 +60,11 @@ class DialogServiceImpl(
 
     override fun showAppGuideDialog(context: Context) =
         AppGuideDialog(context).show()
+
+    override fun showTaskRepetitionDialog(
+        context: Context,
+        event: TaskRepetitionEvent,
+        defValue: List<Days>
+    ) =
+        TaskRepetitionDialog(context, event, defValue).show()
 }

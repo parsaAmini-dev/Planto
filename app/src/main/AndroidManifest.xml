@@ -21,11 +21,7 @@
         <receiver
             android:name=".background.broadcast.module.AlarmBroadcast"
             android:enabled="true"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
+            android:exported="false"/>
 
         <activity
             android:name=".ui.runtime.MainActivity"

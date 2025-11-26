@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import ir.androidir.todoapp.background.alarm.IAlarmService
+import ir.androidir.todoapp.data.TaskRepetitionService
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.data.repository.ICategoryRepository
 import ir.androidir.todoapp.data.repository.ITaskRepository
@@ -17,8 +18,10 @@ import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.RadioState.All
 import ir.androidir.todoapp.domain.enums.TaskLayouts
 import ir.androidir.todoapp.domain.intent.IntentManager
+import ir.androidir.todoapp.domain.model.TaskRepetition
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
+import ir.androidir.todoapp.ui.adapter.recyclers.TaskAdapter
 import ir.androidir.todoapp.utils.ext.launchOnIO
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
 import kotlinx.coroutines.flow.Flow
@@ -26,15 +29,17 @@ import kotlinx.coroutines.flow.Flow
 class TaskViewModel(
     private val taskRepository: ITaskRepository,
     private val categoryRepository: ICategoryRepository,
-    private val pagingProvider: PagingProvider,
     private val alarmService: IAlarmService,
-    private val intentManager: IntentManager
+    private val pagingProvider: PagingProvider,
+    private val intentManager: IntentManager,
+    private val taskRepetition: TaskRepetitionService
 ) : ViewModel() {
     val visibleRecyclers: LiveData<Map<TaskLayouts, Boolean>> get() = taskRepository.visibleRecyclers
     var radioState = All
-    var categoryFilter: UiCategory? = null      // null means no filter or all categories
+    var categoryFilter: UiCategory? = null      // null means no filter(all categories shown)
         set(value) {
-            taskRepository.filterCategory = value      // set the category filter in repository so data will be filtered
+            // set the category filter in repository so data will be filtered
+            taskRepository.filterCategory = value
             field = value
         }
 
@@ -48,9 +53,12 @@ class TaskViewModel(
 
     var dateFilter: SimpleDate? = null      // null means no filter
         set(value) {
-            taskRepository.dateFilter = value      // set the date filter in repository so data will be filtered
+            taskRepository.dateFilter =
+                value      // set the date filter in repository so data will be filtered
             field = value
         }
+
+    val taskAdapters = mutableMapOf<TaskLayouts, TaskAdapter>()
 
     /**observing liveData is only possible on main thread**/
     @MainThread
@@ -77,7 +85,10 @@ class TaskViewModel(
 
     suspend fun markTask(item: UiTask) = taskRepository.markTask(item.id, item.isMarked)
 
-    suspend fun checkTask(item: UiTask) = taskRepository.checkTask(item.id, item.isDone)
+    suspend fun checkTask(item: UiTask) = taskRepository.checkTask(item.id, item.isDone).also {
+        if (item.date.onRepeat)
+            taskRepetition.adjustTaskRepetition(TaskRepetition(item.id, item.date.repetitionRule))
+    }
 
     fun triggerRefresh() = _refreshTrigger.postValue(true)
 
@@ -115,4 +126,8 @@ class TaskViewModel(
         categoryRepository.refreshCategoryTasks(
             taskRepository.getRawData(), task.categoryId, pastCategoryId, task.id
         )
+
+    suspend fun getLastId(): Int =
+        taskRepository.getRawData().maxOf { it.id ?: 0 }
+
 }

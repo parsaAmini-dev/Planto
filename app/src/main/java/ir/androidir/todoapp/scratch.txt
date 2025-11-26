@@ -1,8 +1,9 @@
 What To Do :
-task states(like done,doing) [done]
-task time line(past,present,future)  [done]
-make all layouts coordinator [cancel]
-clean up repositories
-calendar view [done]
-do ui layout logic for all views
-task recyclers
+\/make all layouts coordinator [cancel]
+/task states(like done,doing) [done]
+/task time line(past,present,future)  [done]
+/task recyclers [done ig]
+/calendar view [done]
+
+*clean up repositories
+*do ui layout logic for all views

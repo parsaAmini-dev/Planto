@@ -55,4 +55,14 @@
     <style name="RadioButton" parent="Widget.Material3.CompoundButton.CheckBox">
         <item name="buttonTint">@color/checked_box</item>
     </style>
+
+    <style name="ToggleButtonDays">
+        <item name="android:layout_width">42dp</item>
+        <item name="android:layout_height">42dp</item>
+        <item name="android:background">@drawable/range_toggle_primary</item>
+        <item name="android:textColor">@color/md_theme_onPrimary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
 </resources>

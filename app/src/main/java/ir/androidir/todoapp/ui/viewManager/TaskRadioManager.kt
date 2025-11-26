@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.ui.component
+package ir.androidir.todoapp.ui.viewManager
 
 import android.view.View
 import android.widget.TextView
@@ -12,7 +12,6 @@ import ir.androidir.todoapp.domain.enums.RadioState.All
 import ir.androidir.todoapp.domain.enums.RadioState.Companion.getOpposites
 import ir.androidir.todoapp.domain.enums.RadioState.Doing
 import ir.androidir.todoapp.domain.enums.RadioState.Done
-import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.isNotNull
 import ir.androidir.todoapp.utils.ext.views.setTextColorCompat
 

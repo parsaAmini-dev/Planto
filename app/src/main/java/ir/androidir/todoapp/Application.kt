@@ -7,6 +7,8 @@ import android.content.Context
 import android.os.Build
 import ir.androidir.todoapp.background.alarm.AlarmServiceImpl
 import ir.androidir.todoapp.background.alarm.IAlarmService
+import ir.androidir.todoapp.data.TaskRepetitionService
+import ir.androidir.todoapp.data.TaskRepetitionServiceImpl
 import ir.androidir.todoapp.data.local.database.AppDataBase
 import ir.androidir.todoapp.data.local.localDatasource.CategoryLocalDataSource
 import ir.androidir.todoapp.data.local.localDatasource.ICategoryLocalDataSource
@@ -33,7 +35,7 @@ import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
 import ir.androidir.todoapp.ui.alarm.IShowTimePickerDialog
 import ir.androidir.todoapp.ui.alarm.ShowTimePickerDialogImpl
 import ir.androidir.todoapp.ui.category.CategoryViewModel
-import ir.androidir.todoapp.ui.component.TaskRadioManager
+import ir.androidir.todoapp.ui.viewManager.TaskRadioManager
 import ir.androidir.todoapp.ui.dialog.DialogServiceImpl
 import ir.androidir.todoapp.ui.dialog.IDialogService
 import ir.androidir.todoapp.ui.message.ISnackBarService
@@ -78,7 +80,8 @@ class Application : Application() {
             single<IPermissionService> { PermissionServiceImpl() }
             single<ISnackBarService> { SnackBarServiceImpl() }
             single<IAlarmService> { AlarmServiceImpl() }
-            viewModel { TaskViewModel(get(),get(),get(),get(),get()) }
+            single<TaskRepetitionService> { TaskRepetitionServiceImpl(get()) }
+            viewModel { TaskViewModel(get(),get(),get(),get(),get(),get()) }
             viewModel { CategoryViewModel(get(),get(),get()) }
             viewModel { NoteViewModel(get()) }
             viewModel { SuggestionsViewModel() }

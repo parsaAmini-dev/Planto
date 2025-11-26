@@ -18,11 +18,11 @@ class CategoryOnClickDialog(private val event: CategoryOnClickEvent, context: Co
         setContentView(binding.root)
 
         binding.txtUpdate.setOnClickListener {
-            event.onClick(true)
+            event.onClicked(true)
             dismiss()
         }
         binding.txtSeeTasks.setOnClickListener {
-            event.onClick(false)
+            event.onClicked(false)
             dismiss()
         }
     }

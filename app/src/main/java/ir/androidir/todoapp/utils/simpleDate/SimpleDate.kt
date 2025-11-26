@@ -1,12 +1,12 @@
 package ir.androidir.todoapp.utils.simpleDate
 
 import android.os.Parcelable
+import ir.androidir.todoapp.utils.calendar.Days
 import ir.androidir.todoapp.utils.constatns.DAY_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.HOUR_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.MINUTE_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.MONTH_TO_MILLISECONDS
 import ir.androidir.todoapp.utils.constatns.YEAR_TO_MILLISECONDS
-import ir.androidir.todoapp.utils.ext.debugLog
 import kotlinx.parcelize.Parcelize
 import java.util.Calendar
 
@@ -17,8 +17,11 @@ data class SimpleDate(
     var month: Int = 0,
     var year: Int = 0,
     var min: Int = 0,
-    var hour: Int = 0
+    var hour: Int = 0,
+    var onRepeat: Boolean = false,
+    var repetitionRule: List<Days> = listOf()
 ) : Parcelable, Comparable<Any> {
+
     fun isNow(): Boolean =
         this.year == now.year && this.month == now.month && this.day == now.day
 
@@ -48,7 +51,9 @@ data class SimpleDate(
         this.month + value.month,
         this.year + value.year,
         this.min + value.min,
-        this.hour + value.hour
+        this.hour + value.hour,
+        this.onRepeat || value.onRepeat,
+        this.repetitionRule + value.repetitionRule
     )
 
     fun isNow(dateOnly: Boolean = false): Boolean {
@@ -79,4 +84,9 @@ data class SimpleDate(
             this.isBefore(other) -> -1
             else -> 0
         }
+
+    constructor(repetition: Boolean, rule: List<Days>) : this() {
+        onRepeat = repetition
+        repetitionRule = rule
+    }
 }

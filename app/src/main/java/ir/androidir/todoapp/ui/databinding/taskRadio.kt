@@ -1,10 +1,9 @@
 package ir.androidir.todoapp.ui.databinding
 
 import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
-import ir.androidir.todoapp.domain.info.TaskInfo
-import ir.androidir.todoapp.ui.component.TaskRadioManager
+import ir.androidir.todoapp.domain.model.TaskInfo
+import ir.androidir.todoapp.ui.viewManager.TaskRadioManager
 import ir.androidir.todoapp.domain.enums.RadioState
-import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.launchOnMain
 import kotlinx.coroutines.CoroutineScope
 

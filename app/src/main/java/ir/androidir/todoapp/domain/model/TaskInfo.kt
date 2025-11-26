@@ -1,4 +1,4 @@
-package ir.androidir.todoapp.domain.info
+package ir.androidir.todoapp.domain.model
 
 data class TaskInfo(
     val totalCount: Int,

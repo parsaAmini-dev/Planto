@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.appcompat.widget.AppCompatToggleButton
+        android:id="@+id/btnSaturday"
+        style="@style/ToggleButtonDays"
+        android:checked="false"
+        android:textOff="@string/saturday"
+        android:textOn="@string/saturday"
+        app:layout_constraintBottom_toBottomOf="@+id/btnSunday"
+        app:layout_constraintEnd_toStartOf="@+id/btnSunday"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/btnSunday" />
+
+    <androidx.appcompat.widget.AppCompatToggleButton
+        android:id="@+id/btnSunday"
+        style="@style/ToggleButtonDays"
+        android:textOff="@string/sunday"
+        android:textOn="@string/sunday"
+        app:layout_constraintBottom_toBottomOf="@+id/btnMonday"
+        app:layout_constraintEnd_toStartOf="@+id/btnMonday"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/btnSaturday"
+        app:layout_constraintTop_toTopOf="@+id/btnMonday"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <androidx.appcompat.widget.AppCompatToggleButton
+        android:id="@+id/btnMonday"
+        style="@style/ToggleButtonDays"
+        android:textOff="@string/monday"
+        android:textOn="@string/monday"
+        app:layout_constraintBottom_toBottomOf="@+id/btnTuesday"
+        app:layout_constraintEnd_toStartOf="@+id/btnTuesday"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/btnSunday"
+        app:layout_constraintTop_toTopOf="@+id/btnTuesday"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <androidx.appcompat.widget.AppCompatToggleButton
+        android:id="@+id/btnTuesday"
+        style="@style/ToggleButtonDays"
+        android:checked="false"
+        android:textOff="@string/tuesday"
+        android:textOn="@string/tuesday"
+        app:layout_constraintBottom_toBottomOf="@+id/btnWednesday"
+        app:layout_constraintEnd_toStartOf="@+id/btnWednesday"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/btnMonday"
+        app:layout_constraintTop_toTopOf="@+id/btnWednesday"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <androidx.appcompat.widget.AppCompatToggleButton
+        android:id="@+id/btnWednesday"
+        style="@style/ToggleButtonDays"
+        android:checked="false"
+        android:textOff="@string/wednesday"
+        android:textOn="@string/wednesday"
+        app:layout_constraintBottom_toBottomOf="@+id/btnThursday"
+        app:layout_constraintEnd_toStartOf="@+id/btnThursday"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/btnTuesday"
+        app:layout_constraintTop_toTopOf="@+id/btnThursday"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <androidx.appcompat.widget.AppCompatToggleButton
+        android:id="@+id/btnThursday"
+        style="@style/ToggleButtonDays"
+        android:checked="false"
+        android:textOff="@string/thursday"
+        android:textOn="@string/thursday"
+        app:layout_constraintBottom_toBottomOf="@+id/btnFriday"
+        app:layout_constraintEnd_toStartOf="@+id/btnFriday"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/btnWednesday"
+        app:layout_constraintTop_toTopOf="@+id/btnFriday"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <androidx.appcompat.widget.AppCompatToggleButton
+        android:id="@+id/btnFriday"
+        style="@style/ToggleButtonDays"
+        android:checked="false"
+        android:textOff="@string/friday"
+        android:textOn="@string/friday"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/btnThursday"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

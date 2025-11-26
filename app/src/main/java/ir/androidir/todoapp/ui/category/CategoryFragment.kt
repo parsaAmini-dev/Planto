@@ -73,19 +73,20 @@ class CategoryFragment : Fragment(), CategoryEvent, BaseViewBehaviour.BaseCatego
     }
 
     override fun onClicked(item: UiCategory) {
+        val category = item
         if (item.id != 0){
             dialogService.showCategoryOnClickDialog(requireContext(), object : CategoryOnClickEvent {
-                override fun onClick(update: Boolean) {
-                    if (update)
-                        findNavController().navigate(CategoryFragmentDirections.actionAddCategory(item.id))
+                override fun onClicked(item: Boolean) {
+                    if (item)
+                        findNavController().navigate(CategoryFragmentDirections.actionAddCategory(category.id))
                     else {
-                        taskViewModel.categoryFilter = item
+                        taskViewModel.categoryFilter = category
                         findNavController().navigate(R.id.allTasksFragment)
                     }
                 }
             })
         } else {
-            taskViewModel.categoryFilter = item
+            taskViewModel.categoryFilter = item.apply { name = getString(R.string.no_category) }
             findNavController().navigate(R.id.allTasksFragment)
         }
     }

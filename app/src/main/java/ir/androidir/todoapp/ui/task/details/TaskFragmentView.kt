@@ -10,7 +10,7 @@ import ir.androidir.todoapp.utils.ext.views.setNone
 import ir.androidir.todoapp.utils.simpleDate.toDateString
 
 /**This class manage all ui changes for TaskFragment(Any ui event shouldn't be in this class) **/
-class TaskFragmentUi(
+class TaskFragmentView(
     private val binding: FragmentTaskBinding,
     taskItem: TaskModel,
     private val newItem: Boolean,

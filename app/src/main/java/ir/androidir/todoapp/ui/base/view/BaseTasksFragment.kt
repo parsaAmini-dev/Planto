@@ -10,6 +10,7 @@ import androidx.navigation.fragment.findNavController
 import androidx.paging.PagingData
 import androidx.recyclerview.widget.ConcatAdapter
 import ir.androidir.todoapp.R
+import ir.androidir.todoapp.data.TaskLayoutsCondition.getTaskLayouts
 import ir.androidir.todoapp.databinding.IncludeFilterBinding
 import ir.androidir.todoapp.databinding.IncludeTaskRadioBinding
 import ir.androidir.todoapp.databinding.TaskRecyclersBinding
@@ -19,7 +20,7 @@ import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.ui.adapter.HeaderAdapter
 import ir.androidir.todoapp.ui.adapter.adapterBuilder.TaskAdapterBuilder
 import ir.androidir.todoapp.ui.adapter.recyclers.TaskAdapter
-import ir.androidir.todoapp.ui.component.TaskRadioManager
+import ir.androidir.todoapp.ui.viewManager.TaskRadioManager
 import ir.androidir.todoapp.ui.databinding.setUpRadio
 import ir.androidir.todoapp.ui.databinding.setUpReviewBoxes
 import ir.androidir.todoapp.ui.dialog.IDialogService
@@ -27,7 +28,6 @@ import ir.androidir.todoapp.ui.event.TaskHeaderEvent
 import ir.androidir.todoapp.ui.event.adapterEvents.TaskEvent
 import ir.androidir.todoapp.ui.event.bshEvents.FilterCategoryEvent
 import ir.androidir.todoapp.ui.task.TaskViewModel
-import ir.androidir.todoapp.utils.ext.debugLog
 import ir.androidir.todoapp.utils.ext.isNotNull
 import ir.androidir.todoapp.utils.ext.isNull
 import ir.androidir.todoapp.utils.ext.launchOnIO
@@ -86,10 +86,23 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent, TaskHeaderEvent {
                     visibleLayouts.sort()
 
                     visibleLayouts.forEach { layout ->
-                        val taskAdapter = TaskAdapter(this@BaseTasksFragment)
-                        concatAdapter.addAdapter(HeaderAdapter(layout))
-                        concatAdapter.addAdapter(taskAdapter)
-                        submitAdapterData(adapter = taskAdapter, taskLayouts = layout)
+                        concatAdapter.addAdapter(
+                            HeaderAdapter(
+                                layout,
+                                event = this@BaseTasksFragment
+                            )
+                        )
+
+                        val isExpanded = getTaskLayouts(layout)
+                        if (isExpanded) {
+                            val taskAdapter = TaskAdapter(
+                                this@BaseTasksFragment, layout
+                            )
+                            viewModel.taskAdapters[layout] = taskAdapter
+
+                            concatAdapter.addAdapter(taskAdapter)
+                            submitAdapterData(adapter = taskAdapter, taskLayouts = layout)
+                        }
                     }
 
 
@@ -101,8 +114,8 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent, TaskHeaderEvent {
                     viewModel.needsToRefresh = false
                     viewModel.changeAdapterState(RadioState.All)
                 }
-                }
             }
+        }
     }
 
     private fun submitAdapterData(
@@ -128,37 +141,50 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent, TaskHeaderEvent {
         return Pair(availableLayouts, size)
     }
 
-    override fun onBookmarkClicked(item: UiTask, position: Int) {
-        lifecycleScope.launchOnIO {
-            viewModel.markTask(item)
-            viewModel.triggerRefresh()
-        }
+    override fun onBookmarkClicked(
+        item: UiTask,
+        position: Int,
+        layout: TaskLayouts
+    ) {
+        lifecycleScope.launchOnIO { viewModel.markTask(item) }
+        viewModel.taskAdapters[layout]?.refresh()
         bookmarkEvent(item)
     }
 
-    override fun onCheckClicked(item: UiTask) {
-        lifecycleScope.launchOnIO {
-            viewModel.checkTask(item)
-            viewModel.triggerRefresh()
-            checkEvent(item)
-        }
+    override fun onCheckClicked(item: UiTask, position: Int, from: TaskLayouts, to: TaskLayouts) {
+        lifecycleScope.launchOnIO { viewModel.checkTask(item) }
+        viewModel.taskAdapters[from]?.refresh()
+        viewModel.taskAdapters[to]?.refresh()
+
+        // Adapters' itemCounts don't change right away after refreshing them
+        // So we change itemCount manually to prevent conflicts
+        if (viewModel.taskAdapters[from]!!.itemCount - 1 < 1 ||
+            (viewModel.taskAdapters[to]?.itemCount ?: 1) == 1
+        ) initAdapters()
+
+        checkEvent(item)
     }
 
     override fun onClicked(item: UiTask) = clickOnTaskEvent(item)
 
     override fun onDelete(id: Int) =
         dialogService.showDeleteDialog(requireContext(), getString(R.string.delete_task)) {
-        lifecycleScope.launchOnIO {
-            viewModel.deleteItem(id)
-            viewModel.triggerRefresh()
-        }
-    }.also { deleteEvent(id) }
+            lifecycleScope.launchOnIO {
+                viewModel.deleteItem(id)
+                viewModel.triggerRefresh()
+            }
+        }.also { deleteEvent(id) }
+
+    override fun onHeaderChange(expanded: Boolean, adapter: TaskLayouts) {
+        initAdapters()
+    }
 
     /**events for the child classes **/
     open fun viewCreated(view: View, savedInstanceState: Bundle?) {}
     abstract fun createView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): Pair<View, TaskRecyclersBinding>
+
     abstract fun clickOnTaskEvent(item: UiTask)
 
     /**All fragments extending this class must write all of their click events(such as buttons,fab...)in this function**/
@@ -212,7 +238,8 @@ abstract class BaseTasksFragment : Fragment(), TaskEvent, TaskHeaderEvent {
     }
 
     /**set the number of tasks in each radio state.**/
-    open fun setReviewBoxesCount(taskRadioInclude :IncludeTaskRadioBinding) = lifecycleScope.launchOnMain {
-        taskRadioInclude.setUpReviewBoxes(viewModel.getTaskInfo(), lifecycleScope)
-    }
+    open fun setReviewBoxesCount(taskRadioInclude: IncludeTaskRadioBinding) =
+        lifecycleScope.launchOnMain {
+            taskRadioInclude.setUpReviewBoxes(viewModel.getTaskInfo(), lifecycleScope)
+        }
 }

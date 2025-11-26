@@ -41,12 +41,12 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 @SuppressLint("SetTextI18n")
 open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
     private lateinit var binding: FragmentTaskBinding
-    private lateinit var ui: TaskFragmentUi
+    private lateinit var _view: TaskFragmentView
     private var newItem = false
     private var taskItem = TaskModel()
         set(value) {
             if (value.id == 0) newItem = true   // id 0 represents new item
-            ui.updateTaskItem(value)
+            _view.updateTaskItem(value)
             field = value
         }
     private val viewModel: TaskViewModel by viewModel()
@@ -62,7 +62,7 @@ open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
         BottomNavEvent.navigationEnabled(false)     //BottomNav shouldn't be visible in this fragment
 
         binding = FragmentTaskBinding.inflate(layoutInflater)
-        ui = TaskFragmentUi(binding, taskItem, newItem) { findNavController().popBackStack() }
+        _view = TaskFragmentView(binding, taskItem, newItem) { findNavController().popBackStack() }
         return binding.root
     }
 
@@ -79,7 +79,7 @@ open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
     private fun setTaskItem() = lifecycleScope.launchOnIO {
         val id = TaskFragmentArgs.fromBundle(requireArguments()).itemId
         taskItem = viewModel.getTaskItem(id)
-        launchOnMain { ui.setUi() }
+        launchOnMain { _view.setUi() }
     }
 
     private fun clickEvents() = binding.apply {
@@ -99,11 +99,11 @@ open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
         alarmDisbandLayout.setOnClickListener {
             taskItem.alarm =
                 Pair(-1, -1)       // negative number for all fields means "without alarm"
-            ui.setAlarmUi()
+            _view.setAlarmUi()
         }
         dateDisbandLayout.setOnClickListener {
             taskItem.date = SimpleDate()    // zero for all fields means "without date"
-            ui.setDateUi()
+            _view.setDateUi()
         }
 //        noteDisbandLayout.setOnClickListener {
 //            taskItem.noteId = -1
@@ -157,7 +157,7 @@ open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
                 // Set an alarm if given time is valid,if not show a snackBar
                 if (delay >= 0) {
                     taskItem.alarm = Pair(this.hour, this.min)
-                    ui.setAlarmUi()
+                    _view.setAlarmUi()
                     viewModel.setTaskAlarm(delay, requireActivity(), taskItem)
                 } else {
                     val failureReason: AlarmFailure = when {
@@ -192,11 +192,9 @@ open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
         // Save old category id before changing it
         val oldCategory = taskItem.categoryId
 
-        debugLog("category = $category")
-
         taskItem.categoryName = category.name
         taskItem.categoryId = category.id
-        ui.setCategoryUi()
+        _view.setCategoryUi()
 
         // Some values(Like this one) should be updated as soon as possible
         // in order to avoid conflicts with other parts of the app
@@ -219,6 +217,6 @@ open class TaskFragment : Fragment(), PickCategoryEvent, PickDateEvent {
     // Pick date event
     override fun onClicked(item: SimpleDate) {
         taskItem.date = item
-        ui.setDateUi()
+        _view.setDateUi()
     }
 }

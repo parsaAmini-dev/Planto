@@ -5,7 +5,7 @@ import ir.androidir.todoapp.data.local.database.model.CategoryModel
 import ir.androidir.todoapp.data.local.database.model.TaskModel
 import ir.androidir.todoapp.domain.enums.RadioState
 import ir.androidir.todoapp.domain.enums.TaskLayouts
-import ir.androidir.todoapp.domain.info.TaskInfo
+import ir.androidir.todoapp.domain.model.TaskInfo
 import ir.androidir.todoapp.domain.model.UiCategory
 import ir.androidir.todoapp.domain.model.UiTask
 import ir.androidir.todoapp.utils.simpleDate.SimpleDate
